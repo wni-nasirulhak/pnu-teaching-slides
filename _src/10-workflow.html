@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="th" style="--accent: #f97316; --accent-2: #fb923c; --accent-soft: rgba(249,115,22,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>10 · Workflow & การส่งงาน — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="81" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>บทที่ 10 · Workflow</div>
+        <h1 class="headline"><span class="hl">Workflow</span> &amp; การส่งงาน</h1>
+        <p class="sub">ทำงานกับ AI แบบ<b>ปี 3</b> vs <b>ปี 4</b> · แบ่ง feature เป็น branch · ส่งงานผ่าน PR แล้ว<b>อธิบายได้</b></p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">โค้ดดีแค่ไหน push ตรงเข้า main ก็พังทั้งห้อง</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 2 · ปี 3 — Pair Programmer ════════ -->
+      <div id="year3" class="scene clip" data-composition-id="year3" data-start="8" data-duration="8" data-label="ปี 3">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-users" /></svg>ปี 3 · Pair Programmer</div>
+        <h1 class="headline sm">อาจารย์โชว์ → เด็กทำ → <span class="hl">review</span></h1>
+        <div class="flow">
+          <div class="node s1">อาจารย์ demo<small>เขียน feature พร้อม Windsurf โชว์ accept / reject</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node">เด็กทำต่อ<small>feature ถัดไป โดยมี AI เป็นคู่</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">Claude review<small>ส่งโค้ดให้ review ก่อน commit</small></div>
+        </div>
+        <div class="footer"><span class="dot"></span> เน้นคุมมือ + เข้าใจทุก suggestion ที่ AI เสนอ</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 3 · ปี 4 — Agentic ════════ -->
+      <div id="year4" class="scene clip" data-composition-id="year4" data-start="16" data-duration="8" data-label="ปี 4">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-bot" /></svg>ปี 4 · Agentic</div>
+        <h1 class="headline sm">describe → ดู plan → approve → <span class="hl">review</span></h1>
+        <div class="flow">
+          <div class="node">Describe<small>บอก feature ที่ต้องทำใน Antigravity</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s2">ดู Plan<small>pause ดูแผนที่ agent วาง — พลาดอะไรไหม</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">Approve + Review<small>ดู agent ทำจริง → review output ด้วย Claude</small></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ปล่อยให้ agent ทำ แต่เราคุม plan + output เสมอ</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 4 · MEME · โปรเจคไม่มี deadline ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="24" data-duration="7" data-label="มีม: ไม่มี deadline">
+        <div class="memetag">// ก่อนเข้าเรื่องส่งงาน</div>
+        <img class="memeimg" alt="ความสุขของคนทำโปรเจคที่ยังไม่มี deadline บีบคอ" data-meme="โปรเจคไม่มี deadline.jpg" />
+        <div class="memecap">เทอมนี้มี deadline จริง — เริ่มที่ branch ของตัวเองให้ถูกก่อน <span class="tag">1 feature = 1 branch</span></div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 5 · โจทย์เดียวกันทุกกลุ่ม ════════ -->
+      <div id="features" class="scene clip" data-composition-id="features" data-start="31" data-duration="9" data-label="โจทย์เดียวกัน">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>โจทย์เดียวกันทุกกลุ่ม</div>
+        <h1 class="headline sm">ทุกกลุ่มเริ่มจาก<span class="hl">ฐานเดียวกัน</span> — เติม 6 TODO(G)</h1>
+        <div class="chips">
+          <div class="chip s1"><svg class="ic"><use href="#ic-layout" /></svg>G1 · Kanban</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-upload" /></svg>G2 · อัปโหลดไฟล์</div>
+          <div class="chip s4"><svg class="ic"><use href="#ic-chat" /></svg>G3 · Comment</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-alert" /></svg>G4 · Notification</div>
+          <div class="chip s3"><svg class="ic"><use href="#ic-loader" /></svg>G5 · Progress</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-book" /></svg>G6 · รายงาน %</div>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-branch" /></svg>
+          <div><div class="lbl">เริ่มเหมือนกัน แล้วค่อยต่างกัน</div><div class="body">ทุกกลุ่มแตก branch จาก starter ชุดเดียวกัน · เติม baseline 6 จุดให้ครบก่อน → แล้วแข่งกันที่ <b>extensions (Part B)</b></div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> โจทย์ + scope อยู่ใน project-scope.md · จุดที่ต้องเติม workshop-tasks.md</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 6 · git flow (codewin · bash) ════════ -->
+      <div id="gitflow" class="scene clip" data-composition-id="gitflow" data-start="40" data-duration="9" data-label="git flow">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>ขั้นตอนส่งงาน</div>
+        <h1 class="headline sm">branch → commit → push → <span class="hl">Pull Request</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">~/pnu-project-tracker $</span>
+            <span class="lang">bash</span>
+          </div>
+<pre><span class="row"><span class="c"># อัปเดต main ให้ล่าสุดก่อนแตก branch</span></span><span class="row"><span class="f">git</span> checkout main <span class="op">&amp;&amp;</span> <span class="f">git</span> pull</span><span class="row focus"><span class="f">git</span> checkout -b feature/notification</span><span class="row"><span class="c"># ...เขียนโค้ด — commit เล็กๆ สื่อความ...</span></span><span class="row"><span class="f">git</span> add . <span class="op">&amp;&amp;</span> <span class="f">git</span> commit -m <span class="s">"feat: notify advisor on submit"</span></span><span class="row"><span class="f">git</span> push -u origin feature/notification</span><span class="row"><span class="c"># เปิด Pull Request พร้อม Review &amp; Justify note</span></span><span class="row"><span class="f">gh</span> pr create --fill</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> ห้าม push ตรงเข้า main — ทุกอย่างผ่าน PR</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 7 · เกณฑ์ผ่าน + กับดัก ════════ -->
+      <div id="submission" class="scene clip" data-composition-id="submission" data-start="49" data-duration="9" data-label="เกณฑ์ส่งงาน">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>งานจะผ่าน ต้องมี 3 อย่าง</div>
+        <h1 class="headline sm">ผ่าน = โค้ดดี + justify + <span class="hl">อธิบายได้</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-check" /></svg>โค้ดทำงานได้ + ไม่พัง feature เดิมของกลุ่มอื่น</li>
+          <li><svg class="ic"><use href="#ic-chat" /></svg>PR มี Review &amp; Justify: AI เสนออะไร เราเลือกอะไร ทำไม</li>
+          <li><svg class="ic"><use href="#ic-book" /></svg>อธิบายโค้ดที่ส่งได้ทุกบรรทัดเมื่อถูกสุ่มถาม</li>
+        </ul>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">กับดักที่หักคะแนนแน่</div><div class="body">push ตรงเข้า <b>main</b> ทำพังกลุ่มอื่น · ไม่มี AI usage note ใน PR · <b>อธิบายโค้ดตัวเองไม่ได้</b> = เสียคะแนน demo + AI ethics (copy = 0)</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> เชื่อมโยงกับจริยธรรม AI บท 09</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 8 · การให้คะแนน (อิง scoring-sheet.md จริง) ════════ -->
+      <div id="grading" class="scene clip" data-composition-id="grading" data-start="58" data-duration="8" data-label="คะแนน">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>เกณฑ์ให้คะแนน · 100</div>
+        <h1 class="headline sm">แบ่งเป็น <span class="hl">4 ส่วน</span> — รันได้อย่างเดียวไม่พอ</h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-check" /></svg><b>Required /40</b> — login 3 roles · เติม G1–G6 ครบ · flow ครบวงจร · admin</li>
+          <li><svg class="ic"><use href="#ic-rocket" /></svg><b>Extensions /30</b> — feature ต่อยอด ตาม tier × ตัวประกอบคุณภาพ (cap 30)</li>
+          <li><svg class="ic"><use href="#ic-code" /></svg><b>Code quality /10</b> — ตาม pattern repo · reuse design-system · ไม่ทำของเดิมพัง</li>
+          <li><svg class="ic"><use href="#ic-chat" /></svg><b>Demo + AI ethics /20</b> — อธิบายโค้ดตัวเองได้ · มี AI usage note ใน PR</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> เกณฑ์เต็มจาก scoring-sheet.md (โหมดแข่ง) · เจาะลึกในบท 11</div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 9 · MEME · deploy วันนี้ ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="66" data-duration="7" data-label="มีม: deploy วันนี้">
+        <div class="memetag">// ก่อน Demo Day</div>
+        <img class="memeimg" alt="ความตื่นเต้นปนหวาดเสียวตอนจะ deploy งานในวันเดดไลน์" data-meme="deploy วันนี้น่ะ.jpg" />
+        <div class="memecap">merge ก่อน Demo Day ต้องไม่ทำ main พัง — review &amp; justify ให้ครบก่อนกด <span class="tag">PR ผ่านแล้วค่อย deploy</span></div>
+        <div class="pageno">10</div>
+      </div>
+
+      <!-- ════════ 10 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="73" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-bot" /></svg>ปี 3 คุมมือ (pair) · ปี 4 คุม plan + output (agentic)</li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg>1 feature = 1 branch = 1 Pull Request — ห้ามแตะ main ตรงๆ</li>
+          <li><svg class="ic"><use href="#ic-cap" /></svg>ผ่าน = โค้ดดี + justify การใช้ AI + อธิบายได้ทุกบรรทัด</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 11 Lab Workshop</div>
+        <div class="quip">commit เล็กๆ วันนี้ = อธิบายงานตัวเองได้ในวันสอบ 🌿</div>
+        <div class="pageno">10</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: หลังจากรู้ทั้งเทคนิคทั้งกติกาแล้วทั้งเทคนิคและกติกาแล้ว บทนี้เราจะคุยเรื่อง workflow การทำงานจริง ว่าปี 3 กับปี 4 ใช้ AI ต่างกันยังไง และงานทุกชิ้นควรถูกส่งผ่าน branch กับ pull request แบบไหน\nCue: เน้นคำว่า workflow จริง"
+                      },
+                      {
+                              "sceneId": "year3",
+                              "notes": "Script: ปี 3 ผมมอง AI เป็น pair programmer คือผม demo แนวทางก่อน นักศึกษาทำตามและทำต่อ แล้วจากนั้นใช้ Claude หรือเครื่องมือคล้ายกันช่วย review ก่อน commit จุดสำคัญคือทุก suggestion ที่รับมาต้องเข้าใจว่ามันแก้อะไร\nCue: ไล่ flow demo → do → review"
+                      },
+                      {
+                              "sceneId": "year4",
+                              "notes": "Script: ปี 4 จะปล่อยให้ทำงานแบบ agentic ได้มากขึ้น เช่นอธิบาย feature แล้วให้ agent วางแผนและลงมือหลายไฟล์ แต่คนต้องหยุดดู plan ก่อน approve และต้อง review output หลังมันทำเสร็จ นี่คือการคุมงานด้วยการคุมระดับ abstraction ที่สูงขึ้น\nCue: ย้ำ pause ที่ plan"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้โปรเจคไม่มี deadline ใช้เตือนว่าเทอมนี้มี deadline จริง และ workflow ที่ดีเริ่มตั้งแต่แตก branch ให้ถูกตั้งแต่วันแรก ถ้าเริ่มมั่วตั้งแต่ push แรก งานรวมกลุ่มจะปวดหัวตอน merge แน่นอน\nCue: ผูกมุกกับ discipline เรื่อง branch"
+                      },
+                      {
+                              "sceneId": "features",
+                              "notes": "Script: เวิร์กช็อปนี้ทุกกลุ่มทำโจทย์เดียวกัน เริ่มจาก starter ชุดเดียวกัน ทุกกลุ่มต้องเติม 6 จุด TODO(G1-G6) ให้ครบเป็น baseline ก่อน แล้วค่อยไปแข่งกันที่ extensions ว่าใครต่อยอดได้ดีกว่า ไม่ใช่ต่างกลุ่มต่างฟีเจอร์\nCue: ย้ำ โจทย์เดียวกันทุกกลุ่ม"
+                      },
+                      {
+                              "sceneId": "gitflow",
+                              "notes": "Script: คำสั่งหลักที่อยากให้ลองทำเป็นที่ต้องทำเป็นคือ pull จาก main แล้วสร้าง branch ใหม่ด้วยชื่อสื่อความหมาย commit ให้เล็กและชัด แล้วจากนั้น push branch ตัวเองและเปิด PR สิ่งที่ห้ามทำคือ push เข้า main ตรงๆ เพราะเท่ากับข้ามด่าน review ทั้งหมด\nCue: ชี้ `checkout -b feature/...`"
+                      },
+                      {
+                              "sceneId": "submission",
+                              "notes": "Script: งานที่จะผ่านจริงๆต้องมีอย่างน้อยสามอย่าง คือไม่ทำของเดิมพัง มี Review and Justify ใน PR และเจ้าของงานอธิบายได้ทุกบรรทัด กับดักที่มันทำให้ตกง่ายคือ push ผิดที่ ไม่มี usage note หรือถามแล้วตอบไม่ได้ว่าโค้ดส่วนนี้ทำอะไร\nCue: เน้น pass criteria และ trap"
+                      },
+                      {
+                              "sceneId": "grading",
+                              "notes": "Script: คะแนนเต็ม 100 แบ่งเป็นสี่ส่วนตาม scoring-sheet จริง — required 40 ทำให้ระบบครบ scope, extensions 30 คือ feature ต่อยอด, code quality 10 ดูว่าโค้ดเข้ากับ pattern เดิม, อีก 20 คือ demo กับ AI ethics ที่ต้องอธิบายโค้ดตัวเองได้ เพราะงั้นแค่รันได้ไม่พอ ต้องอธิบายได้ด้วย\nCue: ชี้ 4 ส่วน 40/30/10/20"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้ deploy วันนี้คือคำเตือนก่อน Demo Day ว่า merge เข้า main ต้องระวังมาก ถ้า main พัง หนึ่งกลุ่มอาจมันทำให้ทั้งห้องเสียเวลาได้ เพราะงั้น review กับ justify ก่อน merge ไม่ใช่งานเอกสาร แต่คือเครื่องมือคุมความเสี่ยง\nCue: เน้น main must stay healthy"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ workflow คือปี 3 คุมมือ ปี 4 คุม plan กับ output งานทุกชิ้นต้องผ่าน branch และ PR และคำว่าผ่านไม่ได้แปลว่าแค่รันได้ แต่ต้อง justify และอธิบายได้ด้วย พร้อมแล้วบทสุดท้ายเราจะเอาทุกอย่างไปลองในแล็บจริง\nCue: โยงไป lab workshop"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

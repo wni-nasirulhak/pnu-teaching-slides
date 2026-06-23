@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="th" style="--accent: #10b981; --accent-2: #34d399; --accent-soft: rgba(16,185,129,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>02 · ติดตั้งเครื่องมือ — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="88" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-wrench" /></svg>บทที่ 02 · ติดตั้งเครื่องมือ</div>
+        <h1 class="headline">ติดตั้ง <span class="hl">เครื่องมือ</span><br />ให้พร้อมก่อนเขียนโค้ด</h1>
+        <p class="sub">2 ฝั่ง: เครื่องมือ<b>เขียนโค้ด</b> + เครื่องมือ <b>AI</b> · ติดตั้งครั้งเดียว ใช้ได้ทั้งคอร์ส</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">ตั้งเครื่องให้พร้อมก่อน เดี๋ยวค่อยไปลุยโค้ด</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 2 · 2 ฝั่ง ════════ -->
+      <div id="sides" class="scene clip" data-composition-id="sides" data-start="8" data-duration="8" data-label="2 ฝั่ง">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>ภาพรวม</div>
+        <h1 class="headline sm">เครื่องมือแบ่งเป็น <span class="hl">2 ฝั่ง</span></h1>
+        <div class="grid2">
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-code" /></svg></div>
+            <div class="tag">ฝั่งเขียนโค้ด</div>
+            <h3>Node · Git · VS Code</h3>
+            <p>รันโปรเจค · เก็บประวัติโค้ด · เป็น editor หลักที่ AI ฝังตัวอยู่</p>
+          </div>
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-bot" /></svg></div>
+            <div class="tag">ฝั่ง AI</div>
+            <h3>Claude · Windsurf · Antigravity</h3>
+            <p>ช่วยเขียน ดีบั๊ก รีวิว · เลือกใช้ตามระดับ ปี 3 / ปี 4</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> ติดตั้งฝั่งโค้ดให้เสร็จก่อน</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 3 · เครื่องมือฝั่งโค้ด 3 ตัว ════════ -->
+      <div id="codetools" class="scene clip" data-composition-id="codetools" data-start="16" data-duration="9" data-label="เครื่องมือโค้ด">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-wrench" /></svg>ฝั่งเขียนโค้ด · 3 ตัว</div>
+        <h1 class="headline sm">แต่ละตัว<span class="hl">ทำหน้าที่</span>อะไร</h1>
+        <div class="grid3">
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-terminal" /></svg></div>
+            <div class="tag">Node.js 18+</div>
+            <h3>รัน JavaScript</h3>
+            <p>รัน backend + frontend · มาพร้อม npm สำหรับติดตั้ง package</p>
+          </div>
+          <div class="iconcard amber">
+            <div class="ichead"><svg class="ic"><use href="#ic-branch" /></svg></div>
+            <div class="tag">Git</div>
+            <h3>เก็บประวัติโค้ด</h3>
+            <p>commit · branch · merge · พื้นฐานการแบ่งงานเป็น feature branch</p>
+          </div>
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-layout" /></svg></div>
+            <div class="tag">VS Code</div>
+            <h3>Editor หลัก</h3>
+            <p>ฟรี · เป็นบ้านที่ Windsurf / Antigravity ฝังตัวทำงาน</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> ดาวน์โหลดจากเว็บทางการของแต่ละตัว</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 4 · ขั้นตอนติดตั้ง (flow) ════════ -->
+      <div id="install" class="scene clip" data-composition-id="install" data-start="25" data-duration="8" data-label="ขั้นตอนติดตั้ง">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-upload" /></svg>ติดตั้งตามลำดับ</div>
+        <h1 class="headline sm">4 ขั้น แล้ว<span class="hl">พร้อม</span>เขียนโค้ด</h1>
+        <div class="flow">
+          <div class="node s3">ลง Node.js<small>nodejs.org · LTS</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node">ลง VS Code<small>code.visualstudio.com</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s2">ลง Git<small>git-scm.com</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s1">clone repo<small>แล้ว npm install</small></div>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">ทำไมเรียงแบบนี้</div><div class="body">ลง Node ก่อน เพราะ <b>npm</b> มากับ Node · ลง Git ทีหลังได้ แต่ต้องมีก่อน clone starter repo ที่อาจารย์เตรียมให้</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> Starter repo อาจารย์ scaffold มาให้ครบ</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 5 · MEME · Stack Overflow ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="33" data-duration="7" data-label="มีม: Stack Overflow">
+        <div class="memetag">// ก่อนจะถาม AI เป็น</div>
+        <img class="memeimg" alt="คนถูพื้นไปก๊อปโค้ดจาก Stack Overflow มาแปะ" data-meme="stack overflow.jpg" />
+        <div class="memecap">ลงเครื่องมือเสร็จแล้ว ขั้นต่อไปคือเลิกก๊อปมั่ว แล้วหัดใช้ให้เป็น <span class="tag">เข้าใจก่อนแปะ</span></div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 6 · เช็คความพร้อม (codewin) ════════ -->
+      <div id="verify" class="scene clip" data-composition-id="verify" data-start="40" data-duration="9" data-label="เช็คความพร้อม">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>เช็คว่าพร้อม</div>
+        <h1 class="headline sm">เปิด terminal พิมพ์ <span class="hl">คำสั่งจริง</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">~/pnu-project-tracker</span>
+            <span class="lang">bash</span>
+          </div>
+<pre><span class="row"><span class="f">node</span> -v          <span class="c"># ต้องขึ้น v18 ขึ้นไป</span></span><span class="row"><span class="f">git</span> --version    <span class="c"># ขึ้นเวอร์ชัน = ลง Git แล้ว</span></span><span class="row"><span class="c"># สร้างโปรเจค Vite ใหม่ (ลองเล่นได้)</span></span><span class="row"><span class="f">npm</span> create vite<span class="op">@</span>latest my-app</span><span class="row"></span><span class="row"><span class="c"># หรือ clone starter repo ของคอร์ส</span></span><span class="row"><span class="f">git</span> clone &lt;repo-url&gt; <span class="op">&amp;&amp;</span> <span class="k">cd</span> backend</span><span class="row"><span class="f">npm</span> install</span><span class="row focus"><span class="f">npm</span> run setup    <span class="c"># generate + migrate + seed</span></span><span class="row"><span class="f">npm</span> run dev      <span class="c"># API ที่ :4000 = พร้อม</span></span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> รันได้ทั้ง 3 = เครื่องพร้อมแล้ว</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 7 · AI ปี 3 ════════ -->
+      <div id="ai3" class="scene clip" data-composition-id="ai3" data-start="49" data-duration="8" data-label="AI ปี 3">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-sparkles" /></svg>เครื่องมือ AI · ปี 3</div>
+        <h1 class="headline sm">AI เป็น <span class="hl">Pair Programmer</span></h1>
+        <div class="grid2">
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-code" /></svg></div>
+            <div class="tag">Windsurf · ฟรีไม่จำกัด</div>
+            <h3>autocomplete หลัก</h3>
+            <p>ลงบน VS Code · suggestion ไม่มีโควต้า · ทั้งห้องใช้พร้อมกันได้</p>
+          </div>
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-chat" /></svg></div>
+            <div class="tag">Claude.ai · ฟรี</div>
+            <h3>review &amp; debug</h3>
+            <p>เอาโค้ดไปถาม · ให้อธิบาย concept · ฝึกเขียน prompt ที่ดี</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> Demo ในแล็บด้วย Windsurf</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 8 · AI ปี 4 ════════ -->
+      <div id="ai4" class="scene clip" data-composition-id="ai4" data-start="57" data-duration="8" data-label="AI ปี 4">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-rocket" /></svg>เครื่องมือ AI · ปี 4</div>
+        <h1 class="headline sm">AI เป็น <span class="hl">Agentic Assistant</span></h1>
+        <div class="grid2">
+          <div class="iconcard amber">
+            <div class="ichead"><svg class="ic"><use href="#ic-bot" /></svg></div>
+            <div class="tag">Antigravity · Free Preview</div>
+            <h3>สั่งระดับ feature</h3>
+            <p>AI วางแผน · เขียน · รันเทอร์มินัล · ทดสอบเองครบในตัวเดียว</p>
+          </div>
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-target" /></svg></div>
+            <div class="tag">Claude.ai · ฟรี</div>
+            <h3>design &amp; architecture</h3>
+            <p>เขียน requirement · review architecture · ตรวจ plan ที่ agent วางไว้</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> ดูแผนของ AI ก่อน approve เสมอ</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 9 · ทางเลือก Copilot ════════ -->
+      <div id="copilot" class="scene clip" data-composition-id="copilot" data-start="65" data-duration="8" data-label="หมายเหตุ Copilot">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-cap" /></svg>ทางเลือก</div>
+        <h1 class="headline sm">มีอีเมล <span class="hl">.edu</span>? ใช้ Copilot ได้</h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-alert" /></svg>ตั้งแต่ มิ.ย. 2026 Copilot เปลี่ยนเป็น <b>usage-based billing</b> — แบบฟรีให้ chat/agent นิดเดียว</li>
+          <li><svg class="ic"><use href="#ic-check" /></svg><b>Copilot Student ฟรี</b> + completion ไม่จำกัด — มี .edu ใช้แทน Windsurf ได้</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> เลือกตัวที่เหมาะกับเครื่องตัวเอง</div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 10 · MEME · หัดใช้ AI ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="73" data-duration="7" data-label="มีม: หัดใช้ AI">
+        <div class="memetag">// เครื่องมือพร้อมแล้ว</div>
+        <img class="memeimg" alt="คนกำลังหัดใช้ AI อย่างจริงจัง" data-meme="หัดใช้ AI - sofwan.png" />
+        <div class="memecap">ลง AI ครบแล้ว ที่เหลือคือ<b>หัดใช้</b>ให้คล่อง — เครื่องมือดีแต่คนต้องเก่งด้วย <span class="tag">ฝึกใช้ทุกวัน</span></div>
+        <div class="pageno">02</div>
+      </div>
+
+      <!-- ════════ 11 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="80" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-wrench" /></svg>ฝั่งโค้ด: Node + Git + VS Code — ลงครั้งเดียวใช้ทั้งคอร์ส</li>
+          <li><svg class="ic"><use href="#ic-terminal" /></svg>เช็คด้วย <b>node -v</b> / <b>git --version</b> / <b>npm run dev</b></li>
+          <li><svg class="ic"><use href="#ic-bot" /></svg>ฝั่ง AI: ปี 3 Windsurf · ปี 4 Antigravity · Claude ทุกปี</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 03 สถาปัตยกรรม</div>
+        <div class="quip">เครื่องมือพร้อม สมองพร้อม ลุยได้ 🛠️</div>
+        <div class="pageno">02</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค บทนี้เป็นเรื่องเครื่องมือที่ต้องใช้ทั้งคอร์ส ผมแยกให้ชัดเลยว่ามีสองฝั่ง ฝั่งหนึ่งคือเครื่องมือเขียนโค้ด อีกฝั่งคือเครื่องมือ AI และเราต้องทำฝั่งโค้ดให้พร้อมก่อนเสมอ\nCue: เน้นคำว่าใช้ทั้งคอร์ส"
+                      },
+                      {
+                              "sceneId": "sides",
+                              "notes": "Script: ฝั่งโค้ดของเราเองคือ Node, Git และ VS Code ส่วนฝั่ง AI คือ Claude, Windsurf และ Antigravity เหตุผลที่ต้องแยกแบบนี้แหละเพราะถ้าพื้นฐานการรันโปรเจคยังไม่พร้อม ต่อให้ AI เสนออะไรมา เราก็ตรวจหรือใช้งานต่อไม่ได้อยู่ดี\nCue: แบ่งซ้ายขวาให้ชัด"
+                      },
+                      {
+                              "sceneId": "codetools",
+                              "notes": "Script: เอาง่ายๆ Node ทำหน้าที่รัน JavaScript ฝั่งเครื่องเราและมี npm ติดมาด้วย Git ใช้เก็บประวัติและทำงานเป็น branch ส่วน VS Code คือ editor หลักที่เราจะใช้ดูโค้ด แก้โค้ด และเชื่อมกับเครื่องมือ AI หลายตัว\nCue: ย้ำหน้าที่ของแต่ละเครื่องมือ"
+                      },
+                      {
+                              "sceneId": "install",
+                              "notes": "Script: เรื่องลำดับติดตั้งสำคัญ เริ่มจาก Node ก่อนเพราะ npm จะตามมา แล้วจากนั้นลง VS Code และ Git แล้วค่อย clone repo และติดตั้ง dependency ถ้าเรียงผิด เช่นรีบเปิดโปรเจคก่อนมี Node เราจะเจอ error ที่จริงๆ แล้วไม่ใช่ปัญหาของโค้ดเลย\nCue: ไล่ตามลำดับ 1 2 3 4"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ Stack Overflow ก๊อปโค้ดมั่วเตือนว่าเครื่องมือพร้อมไม่ได้แปลว่าใช้เป็น ถ้าเห็น error แล้วรีบก๊อปคำตอบมาแปะทันที เราอาจแก้อาการโดยไม่เข้าใจสาเหตุ และสุดท้ายมันทำให้ปัญหาซ้อนกว่าเดิม\nCue: ใช้มุกเป็นคำเตือนเรื่อง copy-paste"
+                      },
+                      {
+                              "sceneId": "verify",
+                              "notes": "Script: หลังติดตั้งแล้วต้องเช็กให้เป็นนิสัย เช่น `node -v` ดูว่า Node ใช้ได้ `git --version` ดูว่า Git พร้อม และลองรันคำสั่งสร้างหรือเปิดโปรเจคจริงเพื่อพิสูจน์ว่าเครื่องทำงานครบ ถ้าผ่านขั้นนี้ เราจะมั่นใจว่าปัญหาที่เจอหลังจากนี้เป็นเรื่องโปรเจค ไม่ใช่เรื่อง environment\nCue: ชี้ทีละคำสั่ง โดยเน้น `setup`"
+                      },
+                      {
+                              "sceneId": "ai3",
+                              "notes": "Script: ถ้าเป็นปี 3 ผมแนะนำให้ใช้ AI แบบ pair programmer คือถาม concept ให้ช่วย review ช่วย debug แต่ยังต้องคุมรายละเอียดเอง Windsurf ช่วยเรื่อง autocomplete ใน editor ได้เยอะ ส่วน Claude ใช้ดีเวลาอยากอธิบายโค้ดหรือถามเชิงเหตุผล\nCue: ผูกปี 3 กับ pair programmer"
+                      },
+                      {
+                              "sceneId": "ai4",
+                              "notes": "Script: ปี 4 จะขยับไปอีกระดับ คือใช้ AI แบบ agentic มากขึ้น เช่นสั่งเป็น feature ให้ช่วยวางแผน แก้หลายไฟล์ และรันทดสอบให้ แต่หลักการยังเหมือนเดิม คือปล่อยให้มันทำงานได้มากขึ้น โดยคนต้องคุมแผนและคุมผลลัพธ์\nCue: ชี้คำว่า plan และ output"
+                      },
+                      {
+                              "sceneId": "copilot",
+                              "notes": "Script: ถ้าใครมีอีเมลนักศึกษาและเข้าถึง GitHub Copilot Student ได้ ก็ใช้แทน Windsurf ได้ในบางงาน แต่ผมอยากให้ลองทุกคนเข้าใจก่อนว่าบางบริการมีเรื่องโควตาหรือ billing เพราะงั้นเลือกเครื่องมือโดยดูทั้งความสามารถและข้อจำกัดการเอาไปใช้งานจริง\nCue: เตือนเรื่อง usage-based billing"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้หัดใช้ AI สรุปดีมากว่าเครื่องมือจะเก่งแค่ไหน คนใช้ก็ยังต้องฝึก ถ้าไม่ฝึกตั้งคำถาม ไม่ฝึกอ่านคำตอบ และไม่ฝึกตรวจของที่ได้กลับมา AI ก็ไม่ได้ช่วยให้เราพัฒนาเร็วขึ้นจริง\nCue: ดึงกลับเข้าคำว่า practice"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ บทนี้คือทำฝั่งโค้ดให้พร้อมก่อน เช็กด้วยคำสั่งจริง แล้วค่อยเลือกเครื่องมือ AI ตามระดับชั้นและลักษณะงาน พอเครื่องพร้อมแล้ว บทถัดไปเราจะเริ่มมองสถาปัตยกรรมของระบบว่ามันแบ่งชั้นยังไง\nCue: สรุปเป็นลำดับพร้อมใช้งาน"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

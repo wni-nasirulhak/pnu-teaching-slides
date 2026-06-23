@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01 · รู้จัก Tracker — นำเสนอ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/hyperframes-player.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/slideshow/hyperframes-slideshow.global.js"></script>
+    <style>
+      :root { --accent: #22d3ee; --accent-2: #38bdf8; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; }
+      .hubbar { position: fixed; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #0e1326; border-bottom: 1px solid rgba(148,163,184,.18); z-index: 10; }
+      .hubbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .hubbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,.22); transition: background .15s, color .15s, border-color .15s; }
+      .hubbar a:hover { background: rgba(99,102,241,.16); color: #fff; border-color: var(--accent); }
+      .hubbar .title { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+      .hubbar .title .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+      .hubbar .spacer { flex: 1; }
+      .hubbar .muted { color: #475569; font-size: 14px; padding: 7px 13px; }
+      .prog { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+      .prog .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; }
+      .prog .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+      .prog .count { font-size: 13px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+      .stage { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; }
+      hyperframes-slideshow { display: block; position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="hubbar">
+      <a href="../">☰ ทุกบท</a>
+      <span class="title"><span class="d"></span>01 · รู้จัก Tracker</span>
+      <div class="prog">
+        <div class="track"><div class="bar" id="pbar"></div></div>
+        <div class="count" id="pcount">1 / 10</div>
+      </div>
+      <span class="spacer"></span>
+      <a href="../00-overview/present">‹ ก่อนหน้า</a>
+      <a href="../02-tooling-setup/present">ถัดไป ›</a>
+    </div>
+    <div class="stage">
+      <hyperframes-slideshow tabindex="0">
+        <hyperframes-player interactive style="position: absolute; inset: 0" src="index.html"></hyperframes-player>
+        <script type="application/hyperframes-slideshow+json">
+{
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค บทนี้เราจะทำความรู้จักโปรเจคหลักของทั้งคอร์สก่อน ถ้าสรุประบบนี้ให้เหลือประโยคเดียว มันคือระบบที่ตอบคำถามว่าแต่ละกลุ่มตอนนี้อยู่ตรงไหนของโปรเจค\nCue: เน้นชื่อโปรเจคและประโยคสรุป"
+                      },
+                      {
+                              "sceneId": "problem",
+                              "notes": "Script: ลองนึกภาพตามนะเวลามีหลายกลุ่มส่งงานพร้อมกัน อาจารย์ต้องเปิดหลายแชต หลายไฟล์ หลายเวอร์ชัน แล้วพยายามจำว่าใครส่งอะไรไปแล้ว ปัญหาจริงเลยไม่ได้มีแค่เก็บไฟล์ แต่คือการมองภาพรวมไม่ออก\nCue: ไล่ pain point ทีละข้อ"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: สไลด์นี้เตือนว่าอย่าเริ่มจากสร้างระบบเพราะอยากสร้าง แต่ต้องเริ่มจากปัญหาก่อน เหมือนทำเว็บขายของแต่สุดท้ายขายไม่ได้ แปลว่าของที่สร้างอาจทำงานได้ แต่ไม่ตอบโจทย์คนใช้จริง\nCue: ใช้มุกเป็นสะพานกลับไปคำว่า problem-first"
+                      },
+                      {
+                              "sceneId": "solution",
+                              "notes": "Script: ทางแก้ของเราคือ stage pipeline ให้ทุกโปรเจคเดินเป็นลำดับขั้นเหมือนกัน ผ่านขั้นนี้แล้วค่อยไปขั้นถัดไป แบบนี้แหละทั้งนักศึกษาและอาจารย์จะเห็นตรงกันว่าตอนนี้งานอยู่จุดไหน และขั้นต่อไปคืออะไร\nCue: ชี้คำว่า pipeline"
+                      },
+                      {
+                              "sceneId": "roles",
+                              "notes": "Script: ในระบบนี้มี 4 บทบาทหลัก คือ advisor, student, group และ admin แต่บทบาทที่เป็นศูนย์กลางที่สุดคือ advisor เพราะเป็นคนตรวจ อนุมัติ หรือขอแก้งาน ส่วน student คือคนส่งงาน และ admin คือคนดูแลโครงสร้างระบบ\nCue: ไล่บทบาททีละตัว"
+                      },
+                      {
+                              "sceneId": "stages7",
+                              "notes": "Script: เราเริ่มต้นด้วย 7 stage ตั้งแต่ proposal ไปจนถึง defense เพื่อให้มีโครงมาตรฐานก่อน แต่จุดสำคัญคือ stage เหล่านี้ไม่ได้ศักดิ์สิทธิ์ตายตัว Admin ปรับได้ถ้าหลักสูตรหรือภาควิชาต้องการ flow ต่างออกไป\nCue: นับ stage และย้ำว่าเป็น template"
+                      },
+                      {
+                              "sceneId": "statusflow",
+                              "notes": "Script: ทีนี้นอกจากมี stage แล้ว แต่ละ stage ยังมี status ภายในอีกชั้นหนึ่ง เช่นยังไม่เริ่ม กำลังทำ ส่งแล้ว ผ่าน หรือขอแก้ ตรงสถานะนี้แหละที่มันทำให้ระบบติดตามความคืบหน้าได้ละเอียดกว่าการรู้แค่ว่าอยู่ stage ไหน\nCue: เน้นลูกศร NEEDS_REVISION วนกลับ"
+                      },
+                      {
+                              "sceneId": "whosees",
+                              "notes": "Script: จริงๆ แล้ว advisor กับ student ไม่ต้องเห็นข้อมูลมุมมองเดียวกัน Advisor ต้องเห็นภาพรวมแบบ Kanban ว่าทุกกลุ่มกองอยู่ตรงไหน ส่วน student ต้องเห็น timeline ของกลุ่มตัวเองชัดๆ ว่าต้องทำอะไรต่อ นี่คือแนวคิดของ UX ที่เราจะสร้างต่อในบท frontend\nCue: เทียบมุมมอง advisor กับ student"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้ตามหาเกมไม่เจอในสไลด์นี้ใช้แทนภาพอาจารย์ตามหาว่ากลุ่มไหนถึงไหนตอนยังไม่มีระบบ พอหัวเราะจบให้จำเลยว่าถ้าต้องตามหางานด้วยความจำหรือแชต แปลว่าระบบติดตามยังไม่ดีพอ\nCue: เชื่อมมุกกลับเข้าคำว่า tracker"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ บทนี้มี 3 เรื่อง คือระบบนี้ตอบคำถามเดียวให้ชัด มี 4 บทบาทหลัก และใช้ 7 stage ควบคู่กับ status pipeline เพื่อบอกความคืบหน้า เมื่อเข้าใจภาพโปรเจคแล้ว บทถัดไปเราจะติดตั้งเครื่องมือให้พร้อมเริ่มทำจริง\nCue: สรุป 3 ข้อให้ห้องจำ"
+                      }
+              ]
+      }
+        </script>
+      </hyperframes-slideshow>
+    </div>
+    <script>
+      function focusDeck(){ var s=document.querySelector('hyperframes-slideshow'); if(s) s.focus(); }
+      setTimeout(focusDeck, 700);
+      document.querySelector('.stage').addEventListener('click', focusDeck);
+      (function(){
+        var N = 10, i = 0;
+        var bar = document.getElementById('pbar'), cnt = document.getElementById('pcount');
+        function render(){ bar.style.width = ((i+1)/N*100) + '%'; cnt.textContent = (i+1) + ' / ' + N; }
+        var NEXT = { 'ArrowRight':1, ' ':1, 'Spacebar':1, 'PageDown':1 };
+        var PREV = { 'ArrowLeft':1, 'Backspace':1, 'PageUp':1 };
+        window.addEventListener('keydown', function(e){
+          if (NEXT[e.key]) { i = Math.min(N-1, i+1); render(); }
+          else if (PREV[e.key]) { i = Math.max(0, i-1); render(); }
+          else if (e.key === 'Home') { i = 0; render(); }
+          else if (e.key === 'End') { i = N-1; render(); }
+        }, true);
+        render();
+      })();
+    </script>
+  </body>
+</html>

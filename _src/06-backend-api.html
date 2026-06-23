@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th" style="--accent: #6366f1; --accent-2: #818cf8; --accent-soft: rgba(99,102,241,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>06 · Backend API & State Machine — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="92" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-server" /></svg>บทที่ 06 · หัวใจของระบบ</div>
+        <h1 class="headline">Backend API +<br /><span class="hl">State Machine</span></h1>
+        <p class="sub">โครงสร้าง Express · กฎการเดินของ stage · ทำไม<b>สถานะ</b>ถึงเปลี่ยนมั่วไม่ได้</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">ทั้งระบบหมุนรอบคำถามเดียว: ใครเปลี่ยนสถานะนี้ได้บ้าง</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 2 · 3 ชั้นใน backend ════════ -->
+      <div id="layers" class="scene clip" data-composition-id="layers" data-start="8" data-duration="9" data-label="3 ชั้น backend">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>ภายใน backend</div>
+        <h1 class="headline sm">request วิ่งผ่าน <span class="hl">3 ชั้น</span></h1>
+        <div class="flow">
+          <div class="node s1">Route<small>กำหนด path + สิทธิ์</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s2">Controller<small>ตรรกะ + validate</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">Prisma<small>อ่าน/เขียน DB</small></div>
+        </div>
+        <p class="sub">แยกชั้นแบบนี้ = อ่านง่าย แก้ง่าย · แบ่งให้นักศึกษาทำกันคนละชั้นได้</p>
+        <div class="footer"><span class="dot"></span> โฟลเดอร์ routes/ และ controllers/</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 3 · กายวิภาค endpoint (codewin: asyncHandler) ════════ -->
+      <div id="anatomy" class="scene clip" data-composition-id="anatomy" data-start="17" data-duration="9" data-label="กายวิภาค endpoint">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-code" /></svg>1 endpoint ประกอบด้วยอะไร</div>
+        <h1 class="headline sm">route ผูก controller ผ่าน <span class="hl">asyncHandler</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/src/lib/http.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="c">// Small HTTP helpers.</span></span><span class="row"></span><span class="row focus"><span class="c">// Wraps an async handler so thrown errors hit the error middleware.</span></span><span class="row"><span class="k">export const</span> <span class="f">asyncHandler</span> <span class="op">=</span> (fn) <span class="op">=&gt;</span> (req, res, next) <span class="op">=&gt;</span></span><span class="row">  <span class="ty">Promise</span>.<span class="f">resolve</span>(<span class="f">fn</span>(req, res, next)).<span class="f">catch</span>(next);</span><span class="row"></span><span class="row"><span class="c">// router.post("/:id/transition", authRequired,</span></span><span class="row"><span class="c">//   asyncHandler(transitionProjectStage));</span></span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> ไม่ต้อง try/catch ทุก handler — error เด้งเข้า middleware กลางเอง</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 4 · MEME · tester ส่งยิ้ม ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="26" data-duration="7" data-label="มีม: tester ส่งยิ้ม">
+        <div class="memetag">// ก่อนเข้ากฎ state machine</div>
+        <img class="memeimg" alt="tester ยิ้มกริ่ม ส่งงานกลับมาพร้อมบั๊กเพียบ" data-meme="tester ส่งยิ้ม - nazir.png" />
+        <div class="memecap">API ที่ไม่มีกฎ = ใครกดอะไรก็ได้ แล้ว tester จะยิ้มแบบนี้ <span class="tag">ใส่กฎก่อนเดี๋ยวเจอ</span></div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 5 · 5 สถานะ ════════ -->
+      <div id="states" class="scene clip" data-composition-id="states" data-start="33" data-duration="9" data-label="5 สถานะ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>State machine</div>
+        <h1 class="headline sm">นักศึกษาทำ → ส่ง → <span class="hl">อาจารย์ตัดสิน</span></h1>
+        <div class="flow">
+          <div class="node s1">IN_PROGRESS<small>student</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s2">SUBMITTED<small>student</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">APPROVED<small>advisor</small></div>
+        </div>
+        <p class="sub">ไม่ผ่าน → <b>NEEDS_REVISION</b> (advisor) → กลับไป IN_PROGRESS · ก่อนเริ่มคือ NOT_STARTED</p>
+        <div class="footer"><span class="dot"></span> แต่ละลูกศรมีกฎว่าใครทำได้</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 6 · ตาราง transition ════════ -->
+      <div id="ttable" class="scene clip" data-composition-id="ttable" data-start="42" data-duration="9" data-label="ตาราง transition">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>กฎใน constants.js</div>
+        <h1 class="headline sm">transition ไหน <span class="hl">ใครทำได้</span></h1>
+        <div class="chips">
+          <div class="chip s1"><svg class="ic"><use href="#ic-circle" /></svg>NOT_STARTED → IN_PROGRESS · student</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-upload" /></svg>IN_PROGRESS → SUBMITTED · student</div>
+          <div class="chip s3"><svg class="ic"><use href="#ic-check" /></svg>SUBMITTED → APPROVED · advisor</div>
+          <div class="chip s4"><svg class="ic"><use href="#ic-revise" /></svg>SUBMITTED → NEEDS_REVISION · advisor</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-loader" /></svg>NEEDS_REVISION → IN_PROGRESS · student</div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">กับดักที่เจอบ่อย</div><div class="body">นักศึกษากด <b>APPROVED</b> ให้ตัวเอง → โดนปฏิเสธทันที เพราะ role ไม่มีสิทธิ์</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> เดินข้ามขั้น เช่น IN_PROGRESS → APPROVED ก็ไม่ได้</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 7 · STAGE_TRANSITIONS + canTransition (codewin) ════════ -->
+      <div id="machine" class="scene clip" data-composition-id="machine" data-start="51" data-duration="9" data-label="โค้ด state machine">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>constants.js</div>
+        <h1 class="headline sm">กฎการเดินเขียนเป็น <span class="hl">ตารางเดียว</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/src/constants.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="c">// แต่ละ key บอกว่าสถานะนี้ไปต่อที่ไหนได้บ้าง</span></span><span class="row"><span class="k">export const</span> <span class="ty">STAGE_TRANSITIONS</span> <span class="op">=</span> {</span><span class="row">  [<span class="ty">STAGE_STATUS</span>.NOT_STARTED]<span class="op">:</span> [<span class="ty">STAGE_STATUS</span>.IN_PROGRESS],</span><span class="row">  [<span class="ty">STAGE_STATUS</span>.IN_PROGRESS]<span class="op">:</span> [<span class="ty">STAGE_STATUS</span>.SUBMITTED],</span><span class="row">  [<span class="ty">STAGE_STATUS</span>.SUBMITTED]<span class="op">:</span> [<span class="ty">STAGE_STATUS</span>.APPROVED, <span class="ty">STAGE_STATUS</span>.NEEDS_REVISION],</span><span class="row">  [<span class="ty">STAGE_STATUS</span>.NEEDS_REVISION]<span class="op">:</span> [<span class="ty">STAGE_STATUS</span>.IN_PROGRESS, <span class="ty">STAGE_STATUS</span>.SUBMITTED],</span><span class="row">  [<span class="ty">STAGE_STATUS</span>.APPROVED]<span class="op">:</span> [],  <span class="c">// terminal — โปรเจคเลื่อนขั้นต่อ</span></span><span class="row">};</span><span class="row"></span><span class="row focus"><span class="k">export function</span> <span class="f">canTransition</span>(from, to) {</span><span class="row">  <span class="k">return</span> (<span class="ty">STAGE_TRANSITIONS</span>[from] <span class="op">||</span> []).<span class="f">includes</span>(to);</span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> เพิ่มสถานะใหม่ = แก้ตารางนี้ที่เดียว</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 8 · 2 ด่าน 409/403 (codewin) ════════ -->
+      <div id="gates" class="scene clip" data-composition-id="gates" data-start="60" data-duration="9" data-label="2 ด่าน 409/403">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>หัวใจในโค้ด</div>
+        <h1 class="headline sm">เช็ค <span class="hl">2 ด่าน</span> ก่อนเปลี่ยนสถานะ</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">controllers/projectStages.controller.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="k">function</span> <span class="f">roleMayTransition</span>(role, from, to) {</span><span class="row">  <span class="k">if</span> (role <span class="op">===</span> <span class="ty">ROLES</span>.ADMIN) <span class="k">return</span> <span class="k">true</span>;</span><span class="row">  <span class="k">const</span> key <span class="op">=</span> <span class="s">`${from}-&gt;${to}`</span>;</span><span class="row">  <span class="k">if</span> (role <span class="op">===</span> <span class="ty">ROLES</span>.STUDENT) <span class="k">return</span> <span class="ty">STUDENT_TRANSITIONS</span>.<span class="f">has</span>(key);</span><span class="row">  <span class="k">if</span> (role <span class="op">===</span> <span class="ty">ROLES</span>.ADVISOR) <span class="k">return</span> <span class="ty">ADVISOR_TRANSITIONS</span>.<span class="f">has</span>(key);</span><span class="row">  <span class="k">return</span> <span class="k">false</span>;</span><span class="row">}</span><span class="row focus"><span class="c">// ด่าน 1: transition ถูกตาม state machine ไหม</span></span><span class="row"><span class="k">if</span> (!<span class="f">canTransition</span>(from, to)) <span class="k">throw new</span> <span class="ty">HttpError</span>(<span class="r">409</span>, ...);</span><span class="row"><span class="c">// ด่าน 2: role นี้มีสิทธิ์ทำ transition นี้ไหม</span></span><span class="row"><span class="k">if</span> (!<span class="f">roleMayTransition</span>(req.user.role, from, to)) <span class="k">throw new</span> <span class="ty">HttpError</span>(<span class="r">403</span>, ...);</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> 409 = ผิดกฎ state · 403 = ผิดสิทธิ์ role</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 9 · MEME · บั๊กรอดสายตา tester ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="69" data-duration="7" data-label="มีม: บั๊กรอดสายตา tester">
+        <div class="memetag">// 2 ด่านยังไม่พอเสมอ</div>
+        <img class="memeimg" alt="งงว่าทำไมบั๊กนี้ถึงรอดสายตา tester ไปได้" data-meme="ทำไหมบัคนี้ถึงรอดสายตา tester ไปได้.jpg" />
+        <div class="memecap">มีกฎครบแล้วบั๊กก็ยังหลุดได้ ถ้าลืมเทสต์ทาง edge <span class="tag">เทสต์ transition ทุกเส้น</span></div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 10 · เลื่อนขั้นอัตโนมัติ ════════ -->
+      <div id="advance" class="scene clip" data-composition-id="advance" data-start="76" data-duration="8" data-label="เลื่อนขั้นอัตโนมัติ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-rocket" /></svg>เมื่อ APPROVED</div>
+        <h1 class="headline sm">ผ่านแล้วเลื่อนขั้นให้ <span class="hl">อัตโนมัติ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-check" /></svg>บันทึก approvedAt + เขียน feedback ของอาจารย์</li>
+          <li><svg class="ic"><use href="#ic-target" /></svg>หา stage ถัดไป → ตั้งเป็น IN_PROGRESS · อัปเดต currentStage ของโปรเจค</li>
+          <li><svg class="ic"><use href="#ic-flag" /></svg>ถ้าเป็น stage สุดท้าย → โปรเจคกลายเป็น COMPLETED</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ทั้งหมดอยู่ใน prisma.$transaction เดียว</div>
+        <div class="pageno">06</div>
+      </div>
+
+      <!-- ════════ 11 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="84" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-layout" /></svg>3 ชั้น: Route → Controller → Prisma · ผูกกันด้วย asyncHandler</li>
+          <li><svg class="ic"><use href="#ic-shield" /></svg>เปลี่ยนสถานะต้องผ่าน 2 ด่าน: กฎ state machine (409) + สิทธิ์ role (403)</li>
+          <li><svg class="ic"><use href="#ic-rocket" /></svg>APPROVED = เลื่อน stage ถัดไป (หรือจบโปรเจค) อัตโนมัติใน transaction</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 07 Frontend React</div>
+        <div class="quip">กฎอยู่ที่ backend เสมอ — frontend แค่ช่วยให้กดง่ายขึ้น</div>
+        <div class="pageno">06</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: บทนี้ถือว่าเป็นหัวใจของระบบที่สุด เพราะระบบติดตามความคืบหน้าจะมีค่าได้ก็ต่อเมื่อกฎการเปลี่ยนสถานะถูกต้อง คำถามหลักที่เราจะตอบคือใครเปลี่ยนสถานะอะไรได้ และเปลี่ยนเมื่อไร\nCue: เน้นคำว่า state machine"
+                      },
+                      {
+                              "sceneId": "layers",
+                              "notes": "Script: ในฝั่ง backend เราแยก route, controller และ Prisma access ออกจากกัน Route รับ request Controller ตัดสินกฎและประมวลผล ส่วน Prisma ใช้คุยกับฐานข้อมูล การแยกชั้นแบบนี้แหละช่วยให้เราอ่านและทดสอบ logic ได้เป็นส่วนๆ\nCue: ชี้สามชั้นซ้ำอีกครั้งในบริบท backend"
+                      },
+                      {
+                              "sceneId": "anatomy",
+                              "notes": "Script: route แต่ละตัวจริงๆมักไม่ทำงานหนักเอง มันแค่ผูก path เข้ากับ controller และห่อด้วย `asyncHandler` เพื่อส่ง error เข้าระบบกลาง แบบนี้แหละเราไม่ต้องเขียน try/catch ซ้ำทุกฟังก์ชัน และโค้ดอ่านง่ายขึ้นมาก\nCue: ชี้คำว่า `asyncHandler`"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ tester ส่งยิ้มตีความได้ว่า ถ้า API ไม่มีกฎ ใครจะกดอะไรเมื่อไรก็ได้ นั่นแปลว่าระบบพร้อมเปิดช่อง bug เต็มไปหมด เพราะงั้นหลังจากขำเสร็จ ให้มองต่อเลยว่ากฎสถานะคือสิ่งที่กันความมั่วนี้\nCue: โยงมุกเข้ากฎ transition"
+                      },
+                      {
+                              "sceneId": "states",
+                              "notes": "Script: state หลักของ stage มีห้าตัว และไม่ใช่ทุกคนจะเดินได้ทุกลูกศร นักศึกษามีหน้าที่ดันงานไปข้างหน้าด้วยการทำและส่ง ส่วนอาจารย์มีหน้าที่อนุมัติหรือขอแก้ ตรงการแยกบทบาทบนลูกศรนี่แหละที่มันทำให้ระบบสะท้อนโลกจริง\nCue: ชี้ว่าแต่ละลูกศรเป็นของใคร"
+                      },
+                      {
+                              "sceneId": "ttable",
+                              "notes": "Script: สไลด์นี้อยากให้ลองจำว่าไม่ใช่ทุก from-state จะไปได้ทุก to-state เรากำหนด transition ที่อนุญาตไว้ชัดเจน เช่น student ไม่มีสิทธิ์กด APPROVED เอง และไม่มีใครข้ามขั้นตามใจชอบ ถ้าไม่ล็อกกฎนี้ ระบบจะเสียความหมายทันที\nCue: ย้ำข้อห้ามสองข้อ"
+                      },
+                      {
+                              "sceneId": "machine",
+                              "notes": "Script: ถ้าดูในโค้ดจริง เราเก็บกฎสถานะไว้ใน `STAGE_TRANSITIONS` แล้วใช้ `canTransition` เช็กว่า from ไป to ได้ไหม ข้อดีคือถ้าต้องเพิ่มหรือแก้กฎในอนาคต เรามีจุดแก้จุดเดียว ไม่ต้องกระจาย if/else หลายไฟล์\nCue: ชี้ map และฟังก์ชันเช็ก"
+                      },
+                      {
+                              "sceneId": "gates",
+                              "notes": "Script: ใน controller เรามีสองด่านสำคัญ ด่านแรกเช็กว่ากฎสถานะอนุญาตไหม ถ้าผิดตอบ 409 ด่านที่สองเช็กว่า role นี้มีสิทธิ์ทำ action นี้ไหม ถ้าไม่มีตอบ 403 ผ่านสองด่านนี้ก่อนค่อยเขียนฐานข้อมูล นี่คือการกัน bug และกัน abuse พร้อมกัน\nCue: เน้นเลข 409 กับ 403"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้เตือนว่าแม้มีกฎสองชั้นแล้ว บั๊กก็ยังหลุดได้ถ้าเราไม่ทดสอบ edge case เช่นลองส่ง transition แปลกๆ หรือลอง role ที่ไม่ควรผ่าน เพราะงั้น logic ดีต้องมาคู่กับ test ที่ดี\nCue: ดึงกลับเข้าคำว่า edge case"
+                      },
+                      {
+                              "sceneId": "advance",
+                              "notes": "Script: ทีนี้กรณี APPROVED ไม่ได้จบแค่เปลี่ยน status แต่ยังอาจบันทึกเวลาอนุมัติ เก็บ feedback และเปิด stage ถัดไปเป็น `IN_PROGRESS` ถ้าเป็นขั้นสุดท้ายก็ปิดโปรเจคทั้งหมด การทำทั้งหมดใน transaction เดียวช่วยกันข้อมูลค้างครึ่งทาง\nCue: เน้นคำว่า transaction"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ บทนี้คือ backend มีสามชั้น กฎสถานะถูกเก็บเป็น state machine และการเปลี่ยนสถานะจริงผ่านสองด่านคือ validity กับ permission เมื่อใจกลางระบบชัดแล้ว เราจะพาไปดูว่าฝั่ง frontend เรียกและแสดงสิ่งเหล่านี้ยังไง\nCue: โยงจาก backend ไป frontend"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

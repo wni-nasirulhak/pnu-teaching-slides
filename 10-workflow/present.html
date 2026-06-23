@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>10 · Workflow & การส่งงาน — นำเสนอ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/hyperframes-player.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/slideshow/hyperframes-slideshow.global.js"></script>
+    <style>
+      :root { --accent: #f97316; --accent-2: #fb923c; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; }
+      .hubbar { position: fixed; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #0e1326; border-bottom: 1px solid rgba(148,163,184,.18); z-index: 10; }
+      .hubbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .hubbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,.22); transition: background .15s, color .15s, border-color .15s; }
+      .hubbar a:hover { background: rgba(99,102,241,.16); color: #fff; border-color: var(--accent); }
+      .hubbar .title { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+      .hubbar .title .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+      .hubbar .spacer { flex: 1; }
+      .hubbar .muted { color: #475569; font-size: 14px; padding: 7px 13px; }
+      .prog { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+      .prog .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; }
+      .prog .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+      .prog .count { font-size: 13px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+      .stage { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; }
+      hyperframes-slideshow { display: block; position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="hubbar">
+      <a href="../">☰ ทุกบท</a>
+      <span class="title"><span class="d"></span>10 · Workflow & การส่งงาน</span>
+      <div class="prog">
+        <div class="track"><div class="bar" id="pbar"></div></div>
+        <div class="count" id="pcount">1 / 10</div>
+      </div>
+      <span class="spacer"></span>
+      <a href="../09-ai-ethics/present">‹ ก่อนหน้า</a>
+      <a href="../11-lab-workshop/present">ถัดไป ›</a>
+    </div>
+    <div class="stage">
+      <hyperframes-slideshow tabindex="0">
+        <hyperframes-player interactive style="position: absolute; inset: 0" src="index.html"></hyperframes-player>
+        <script type="application/hyperframes-slideshow+json">
+{
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: หลังจากรู้ทั้งเทคนิคทั้งกติกาแล้วทั้งเทคนิคและกติกาแล้ว บทนี้เราจะคุยเรื่อง workflow การทำงานจริง ว่าปี 3 กับปี 4 ใช้ AI ต่างกันยังไง และงานทุกชิ้นควรถูกส่งผ่าน branch กับ pull request แบบไหน\nCue: เน้นคำว่า workflow จริง"
+                      },
+                      {
+                              "sceneId": "year3",
+                              "notes": "Script: ปี 3 ผมมอง AI เป็น pair programmer คือผม demo แนวทางก่อน นักศึกษาทำตามและทำต่อ แล้วจากนั้นใช้ Claude หรือเครื่องมือคล้ายกันช่วย review ก่อน commit จุดสำคัญคือทุก suggestion ที่รับมาต้องเข้าใจว่ามันแก้อะไร\nCue: ไล่ flow demo → do → review"
+                      },
+                      {
+                              "sceneId": "year4",
+                              "notes": "Script: ปี 4 จะปล่อยให้ทำงานแบบ agentic ได้มากขึ้น เช่นอธิบาย feature แล้วให้ agent วางแผนและลงมือหลายไฟล์ แต่คนต้องหยุดดู plan ก่อน approve และต้อง review output หลังมันทำเสร็จ นี่คือการคุมงานด้วยการคุมระดับ abstraction ที่สูงขึ้น\nCue: ย้ำ pause ที่ plan"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้โปรเจคไม่มี deadline ใช้เตือนว่าเทอมนี้มี deadline จริง และ workflow ที่ดีเริ่มตั้งแต่แตก branch ให้ถูกตั้งแต่วันแรก ถ้าเริ่มมั่วตั้งแต่ push แรก งานรวมกลุ่มจะปวดหัวตอน merge แน่นอน\nCue: ผูกมุกกับ discipline เรื่อง branch"
+                      },
+                      {
+                              "sceneId": "features",
+                              "notes": "Script: เวิร์กช็อปนี้ทุกกลุ่มทำโจทย์เดียวกัน เริ่มจาก starter ชุดเดียวกัน ทุกกลุ่มต้องเติม 6 จุด TODO(G1-G6) ให้ครบเป็น baseline ก่อน แล้วค่อยไปแข่งกันที่ extensions ว่าใครต่อยอดได้ดีกว่า ไม่ใช่ต่างกลุ่มต่างฟีเจอร์\nCue: ย้ำ โจทย์เดียวกันทุกกลุ่ม"
+                      },
+                      {
+                              "sceneId": "gitflow",
+                              "notes": "Script: คำสั่งหลักที่อยากให้ลองทำเป็นที่ต้องทำเป็นคือ pull จาก main แล้วสร้าง branch ใหม่ด้วยชื่อสื่อความหมาย commit ให้เล็กและชัด แล้วจากนั้น push branch ตัวเองและเปิด PR สิ่งที่ห้ามทำคือ push เข้า main ตรงๆ เพราะเท่ากับข้ามด่าน review ทั้งหมด\nCue: ชี้ `checkout -b feature/...`"
+                      },
+                      {
+                              "sceneId": "submission",
+                              "notes": "Script: งานที่จะผ่านจริงๆต้องมีอย่างน้อยสามอย่าง คือไม่ทำของเดิมพัง มี Review and Justify ใน PR และเจ้าของงานอธิบายได้ทุกบรรทัด กับดักที่มันทำให้ตกง่ายคือ push ผิดที่ ไม่มี usage note หรือถามแล้วตอบไม่ได้ว่าโค้ดส่วนนี้ทำอะไร\nCue: เน้น pass criteria และ trap"
+                      },
+                      {
+                              "sceneId": "grading",
+                              "notes": "Script: คะแนนเต็ม 100 แบ่งเป็นสี่ส่วนตาม scoring-sheet จริง — required 40 ทำให้ระบบครบ scope, extensions 30 คือ feature ต่อยอด, code quality 10 ดูว่าโค้ดเข้ากับ pattern เดิม, อีก 20 คือ demo กับ AI ethics ที่ต้องอธิบายโค้ดตัวเองได้ เพราะงั้นแค่รันได้ไม่พอ ต้องอธิบายได้ด้วย\nCue: ชี้ 4 ส่วน 40/30/10/20"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้ deploy วันนี้คือคำเตือนก่อน Demo Day ว่า merge เข้า main ต้องระวังมาก ถ้า main พัง หนึ่งกลุ่มอาจมันทำให้ทั้งห้องเสียเวลาได้ เพราะงั้น review กับ justify ก่อน merge ไม่ใช่งานเอกสาร แต่คือเครื่องมือคุมความเสี่ยง\nCue: เน้น main must stay healthy"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ workflow คือปี 3 คุมมือ ปี 4 คุม plan กับ output งานทุกชิ้นต้องผ่าน branch และ PR และคำว่าผ่านไม่ได้แปลว่าแค่รันได้ แต่ต้อง justify และอธิบายได้ด้วย พร้อมแล้วบทสุดท้ายเราจะเอาทุกอย่างไปลองในแล็บจริง\nCue: โยงไป lab workshop"
+                      }
+              ]
+      }
+        </script>
+      </hyperframes-slideshow>
+    </div>
+    <script>
+      function focusDeck(){ var s=document.querySelector('hyperframes-slideshow'); if(s) s.focus(); }
+      setTimeout(focusDeck, 700);
+      document.querySelector('.stage').addEventListener('click', focusDeck);
+      (function(){
+        var N = 10, i = 0;
+        var bar = document.getElementById('pbar'), cnt = document.getElementById('pcount');
+        function render(){ bar.style.width = ((i+1)/N*100) + '%'; cnt.textContent = (i+1) + ' / ' + N; }
+        var NEXT = { 'ArrowRight':1, ' ':1, 'Spacebar':1, 'PageDown':1 };
+        var PREV = { 'ArrowLeft':1, 'Backspace':1, 'PageUp':1 };
+        window.addEventListener('keydown', function(e){
+          if (NEXT[e.key]) { i = Math.min(N-1, i+1); render(); }
+          else if (PREV[e.key]) { i = Math.max(0, i-1); render(); }
+          else if (e.key === 'Home') { i = 0; render(); }
+          else if (e.key === 'End') { i = N-1; render(); }
+        }, true);
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="th" style="--accent: #d946ef; --accent-2: #e879f9; --accent-soft: rgba(217,70,239,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>08 · Prompt ให้เป็น — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="80" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-chat" /></svg>บทที่ 08 · Prompt Engineering</div>
+        <h1 class="headline">Prompt <span class="hl">ให้เป็น</span></h1>
+        <p class="sub">AI ตอบดีเท่ากับ <b>context</b> ที่เราให้ · prompt สั้นไม่ใช่ prompt ดี — prompt ที่<b>ครบ</b>คือ prompt ดี</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">garbage in, garbage out — AI ก็เหมือนกัน</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 2 · Context checklist ════════ -->
+      <div id="checklist" class="scene clip" data-composition-id="checklist" data-start="8" data-duration="9" data-label="Context checklist">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>ก่อนกด Enter ทุกครั้ง</div>
+        <h1 class="headline sm">บอก context ให้<span class="hl">ครบ 4 อย่าง</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-wrench" /></svg><b>Stack + เวอร์ชัน</b> — "Express + Prisma (SQLite), ESM module"</li>
+          <li><svg class="ic"><use href="#ic-code" /></svg><b>ไฟล์/ที่อยู่</b> — แปะโค้ดจริง หรือบอก path ที่จะให้แก้</li>
+          <li><svg class="ic"><use href="#ic-target" /></svg><b>เป้าหมาย</b> — ของจริงตอนนี้เป็นยังไง vs อยากได้แบบไหน</li>
+          <li><svg class="ic"><use href="#ic-alert" /></svg><b>error เต็มๆ</b> — copy ทั้ง stack trace อย่าเล่าย่อ</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> A4 cheatsheet แจกในคาบ — แปะไว้ข้างจอ</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 3 · MEME · AI ฟรีคำตอบมั่ว ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="17" data-duration="7" data-label="มีม: context น้อย ได้ของมั่ว">
+        <div class="memetag">// ถาม 1 บรรทัด ตอบมั่ว 100 บรรทัด</div>
+        <img class="memeimg" alt="คนผิดหวังเพราะถาม AI สั้นๆ แล้วได้คำตอบที่มั่วใช้ไม่ได้" data-meme="ai ฟรีคำตอบมั่ว.jpg" />
+        <div class="memecap">context น้อย = คำตอบมั่ว ไม่ใช่ AI โง่ <span class="tag">ป้อน context ให้ครบก่อน</span></div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 4 · ขั้นออกแบบ ════════ -->
+      <div id="design" class="scene clip" data-composition-id="design" data-start="24" data-duration="9" data-label="ตอนออกแบบ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>เฟส 1 · วิเคราะห์ &amp; ออกแบบ</div>
+        <h1 class="headline sm">ขอ<span class="hl">แผนก่อน</span> — อย่าเพิ่งให้เขียนโค้ด</h1>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div>
+            <div class="lbl">Prompt · ออกแบบ</div>
+            <div class="body">ฉันจะทำฟีเจอร์ notification (Express + Prisma, มี model Notification แล้ว) ช่วยออกแบบว่าต้องมี endpoint อะไรบ้าง <b>อย่าเพิ่งเขียนโค้ด — ขอเป็น list + เหตุผลก่อน</b> แล้วถามฉัน 2 คำถามที่ยังไม่ชัด</div>
+          </div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">อย่าเริ่มแบบนี้</div><div class="body">"ทำ notification ให้หน่อย" — ไม่มี context, AI ต้องเดา → ได้โครงที่ไม่เข้ากับโปรเจค</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> กัน AI พุ่งเขียนผิดทางตั้งแต่บรรทัดแรก</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 5 · ขั้นเขียนโค้ด ════════ -->
+      <div id="implement" class="scene clip" data-composition-id="implement" data-start="33" data-duration="9" data-label="ตอนเขียน">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-code" /></svg>เฟส 2 · เขียนโค้ด</div>
+        <h1 class="headline sm">แปะ <span class="hl">pattern เดิม</span> ให้ทำตามสไตล์</h1>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div>
+            <div class="lbl">Prompt · เขียนโค้ด</div>
+            <div class="body">นี่คือ controller pattern ในโปรเจคฉัน [แปะ projects.controller.js] ช่วยเขียน notifications.controller.js <b>ให้ใช้สไตล์เดียวกับที่แปะ</b> — asyncHandler, import prisma จาก lib/prisma.js เท่านั้น</div>
+          </div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">ระวัง</div><div class="body">โค้ดที่ใช้ library ที่โปรเจคไม่มี (axios, sequelize, lodash) — <b>เช็ค import ก่อนรับ</b> ไม่งั้นรันไม่ขึ้น</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> โค้ดเข้ากับ repo ไม่ต้องมานั่งแก้สไตล์ทีหลัง</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 6 · MEME · AI เขียนโค้ด ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="42" data-duration="7" data-label="มีม: AI เขียนโค้ดให้">
+        <div class="memetag">// AI เขียนเร็ว แต่ใครรับผิดชอบ</div>
+        <img class="memeimg" alt="AI เขียนโค้ดให้แบบมั่นใจ แต่คนใช้ต้องตรวจเอง" data-meme="ai เขียนโค้ด.jpg" />
+        <div class="memecap">AI เขียนให้ได้ แต่คนกด commit คือเรา <span class="tag">อ่านก่อนรับทุกครั้ง</span></div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 7 · ขั้น debug ════════ -->
+      <div id="debug" class="scene clip" data-composition-id="debug" data-start="49" data-duration="9" data-label="ตอน debug">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-wrench" /></svg>เฟส 3 · debug</div>
+        <h1 class="headline sm">error เต็ม + ขอ <span class="hl">root cause</span></h1>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div>
+            <div class="lbl">Prompt · debug</div>
+            <div class="body">เรียก POST /transition แล้วได้ error นี้ [แปะ stack trace ทั้งก้อน] โค้ด controller [แปะ] ฉันคาดว่า stage จะเลื่อน แต่ไม่เลื่อน <b>ช่วยหา root cause — อธิบายว่าทำไม ก่อนเสนอวิธีแก้</b></div>
+          </div>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">โต้กลับเมื่อ AI เดามั่ว</div><div class="body">บอกตรงๆ "นั่นไม่ใช่ ฉันเช็คแล้ว X ปกติ — ลองดูตรง Y" แล้วให้เดาใหม่ <b>อย่าปล่อยให้วน loop เดิม</b></div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> เป้าหมายคือเข้าใจ ไม่ใช่แค่ให้มันหาย</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 8 · ขั้น review ════════ -->
+      <div id="review" class="scene clip" data-composition-id="review" data-start="58" data-duration="8" data-label="ตอน review">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>เฟส 4 · review ก่อน commit</div>
+        <h1 class="headline sm">ให้ AI ช่วยหา<span class="hl">ที่ควรแก้</span></h1>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div>
+            <div class="lbl">Prompt · review</div>
+            <div class="body">รีวิวโค้ดนี้ก่อนฉัน commit [แปะ diff] เช็ค security (role guard ครบไหม), edge case ที่ลืม, naming <b>ไม่ต้องชม — บอกเฉพาะที่ควรแก้ เรียงตามความสำคัญ</b></div>
+          </div>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">แล้วเราตัดสินใจเอง</div><div class="body">AI เสนอได้ แต่<b>เราเลือกว่าจะแก้ตามข้อไหน</b> — เข้าใจเหตุผลก่อนรับทุกครั้ง</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> review = ด่านสุดท้ายก่อนโค้ดเข้า main</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 9 · ทำ / ไม่ทำ ════════ -->
+      <div id="dosdonts" class="scene clip" data-composition-id="dosdonts" data-start="66" data-duration="8" data-label="ทำ/ไม่ทำ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-target" /></svg>หลักรวม 4 เฟส</div>
+        <h1 class="headline sm">ทำ <span class="hl">vs</span> ไม่ทำ</h1>
+        <div class="grid2">
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-check" /></svg></div>
+            <div class="tag">ทำ</div>
+            <h3>ให้ครบ · ทีละขั้น</h3>
+            <p>context ครบ (stack, ไฟล์, error) · ขอแผนก่อนโค้ด · ขอ "ทำไม" · โต้กลับเมื่อ AI เดาผิด</p>
+          </div>
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-x" /></svg></div>
+            <div class="tag" style="color:var(--red)">ไม่ทำ</div>
+            <h3>ลอยๆ · เชื่อ 100%</h3>
+            <p>"ช่วยหน่อย" ลอยๆ · สั่งเขียนรวดเดียวยาวๆ · รับคำตอบโดยไม่เข้าใจ · copy รันเลยโดยไม่อ่าน</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> prompt ดี = บทสนทนา ไม่ใช่คำสั่งเดียวจบ</div>
+        <div class="pageno">08</div>
+      </div>
+
+      <!-- ════════ 10 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="74" data-duration="6" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-check" /></svg>context ครบ 4 อย่าง — stack, ไฟล์, เป้าหมาย, error เต็ม</li>
+          <li><svg class="ic"><use href="#ic-layout" /></svg>แยกตามเฟส — ออกแบบ → เขียน → debug → review แต่ละเฟส prompt ต่างกัน</li>
+          <li><svg class="ic"><use href="#ic-bot" /></svg>AI เป็นคู่คิด ไม่ใช่ออโต้ไพลอต — เราอ่าน เราตัดสินใจ เรารับผิดชอบ</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 09 จริยธรรม AI</div>
+        <div class="quip">prompt ที่ดีคือบทสนทนา ไม่ใช่คาถา 💬</div>
+        <div class="pageno">08</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค บทนี้สำคัญมาก เพราะ AI จะตอบดีหรือมั่วขึ้นกับ context ที่เราให้ ไม่ใช่ว่า prompt สั้นคือเก่ง แต่ prompt ที่ครบต่างหากที่มีคุณภาพ หลักง่ายๆ คือ garbage in, garbage out\nCue: เน้นคำว่า context ครบ"
+                      },
+                      {
+                              "sceneId": "checklist",
+                              "notes": "Script: ก่อนกด Enter ทุกครั้ง ทุกครั้ง ให้เช็กสี่เรื่อง คือ stack กับ version, ไฟล์หรือ path ที่เกี่ยวข้อง, เป้าหมายที่อยากได้, และ error เต็มๆ ถ้ามีปัญหา อย่าเล่าแบบย่อหรือเดาเอง ให้แปะ stack trace ทั้งก้อน เพราะรายละเอียดเล็กๆ มักเป็นกุญแจ\nCue: ไล่ checklist 4 ข้อ"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ AI ฟรีคำตอบมั่วช่วยเตือนว่าเวลาได้คำตอบแปลกๆ อย่าเพิ่งสรุปว่า AI โง่ บ่อยครั้งต้นเหตุคือเราให้ข้อมูลไม่พอหรือถามกว้างเกินไป เพราะงั้นก่อนโทษเครื่องมือ ให้ย้อนดู prompt ของตัวเองก่อน\nCue: เชื่อมมุกกับ responsibility ของคนถาม"
+                      },
+                      {
+                              "sceneId": "design",
+                              "notes": "Script: เวลาจะออกแบบ feature ใหม่ อย่าเริ่มด้วยคำสั่งให้เขียนโค้ดเลย แต่ให้ขอเป็นรายการ endpoint, data flow หรือข้อควรระวังก่อน และบอกชัดว่าให้ถามกลับถ้ายังไม่ชัด แบบนี้แหละ AI จะช่วยคิดโครงได้ดีกว่าช่วยพ่นโค้ดยาวๆ ตั้งแต่บรรทัดแรก\nCue: เน้นคำว่าอย่าเพิ่งเขียนโค้ด"
+                      },
+                      {
+                              "sceneId": "implement",
+                              "notes": "Script: พอจะให้มันช่วยเขียนจริง ให้แปะ pattern เดิมจากโปรเจคไปด้วย เช่น controller style, import style, helper ที่ต้องใช้ เพื่อบังคับให้ output เข้ากับ repo ที่เรามีอยู่แล้ว ถ้าไม่ทำแบบนี้แหละ AI มักเผลอใช้ library หรือ style ที่โปรเจคเราไม่มี\nCue: ชี้คำว่า pattern เดิม"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้ AI เขียนโค้ดให้คือความจริงครึ่งเดียว เพราะมันเขียนได้ แต่คนที่กดรับและกด commit คือเรา ถ้าไม่ได้อ่านหรือไม่ได้เข้าใจ สิ่งที่เร็วขึ้นในวันนี้อาจกลายเป็นหนี้เทคนิคของพรุ่งนี้\nCue: ย้ำคนรับผิดชอบคือคน commit"
+                      },
+                      {
+                              "sceneId": "debug",
+                              "notes": "Script: เวลา debug จริงๆ ให้แปะ error เต็มและขอ root cause ก่อนวิธีแก้ เพราะถ้าข้ามไปหา patch เลย เราอาจแก้อาการผิดจุด และถ้า AI เดามั่ว ให้กล้าโต้กลับด้วยข้อมูลที่เราตรวจแล้ว อย่าปล่อยให้สนทนาวนอยู่ในข้อสมมติเดิม\nCue: เน้น root cause before fix"
+                      },
+                      {
+                              "sceneId": "review",
+                              "notes": "Script: ก่อน commit ให้ใช้ AI เป็น reviewer โดยสั่งตรงๆ ว่าไม่ต้องชม ให้หาจุดเสี่ยง security, edge case และ naming ที่ควรแก้ แล้วเรียงตามความสำคัญ แล้วจากนั้นคนตัดสินใจคือเรา ไม่ใช่ต้องรับทุกข้อเสนอแบบอัตโนมัติ\nCue: เน้น not autopilot"
+                      },
+                      {
+                              "sceneId": "dosdonts",
+                              "notes": "Script: สรุปง่ายๆทั้งบทคือ prompt ที่ดีเป็นบทสนทนา แยกตามเฟสของงานชัดเจน และมีข้อมูลครบ ส่วนสิ่งที่ไม่ควรทำคือถามลอยๆ เชื่อทุกคำตอบ และ copy ไปใช้โดยไม่อ่าน ถ้าจำตารางนี้ได้ การใช้ AI จะมีคุณภาพขึ้นมาก\nCue: เทียบฝั่งทำกับไม่ทำ"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: โอเค บทนี้ต้องจำสามอย่าง คือให้ context ครบสี่ด้าน แยก prompt ตามเฟสของงาน และมอง AI เป็นคู่คิดไม่ใช่ออโต้ไพลอต ถ้าทำได้แบบนี้แหละ เราจะใช้มันเร็วขึ้นโดยไม่เสียคุณภาพ\nCue: โยงไปเรื่องจริยธรรม"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

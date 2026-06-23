@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="th" style="--accent: #0ea5e9; --accent-2: #38bdf8; --accent-soft: rgba(14,165,233,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>07 · Frontend ด้วย React — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="91" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>บทที่ 07 · Frontend</div>
+        <h1 class="headline">Frontend ด้วย <span class="hl">React</span></h1>
+        <p class="sub">หน้าจอประกอบจาก <b>component</b> · จัดการ <b>state</b> · เรียก <b>API</b> มาแสดงผล</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">หน้าสวยแค่ไหน ถ้าไม่ต่อ backend ก็แค่รูปภาพ</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 2 · component ════════ -->
+      <div id="components" class="scene clip" data-composition-id="components" data-start="8" data-duration="8" data-label="component">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>หน่วยพื้นฐาน</div>
+        <h1 class="headline sm">UI = ประกอบจาก <span class="hl">component</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-code" /></svg>component = ฟังก์ชันที่คืนหน้าตา (JSX) ชิ้นหนึ่ง</li>
+          <li><svg class="ic"><use href="#ic-layout" /></svg>เอามาประกอบ/ใช้ซ้ำได้ เช่น ปุ่ม การ์ด ตาราง</li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg>หน้าใหญ่ = component เล็กๆ หลายชิ้นต่อกัน</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ไฟล์ .jsx ในโฟลเดอร์ components/ และ pages/</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 3 · UI = f(state) ════════ -->
+      <div id="state" class="scene clip" data-composition-id="state" data-start="16" data-duration="9" data-label="state">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-sparkles" /></svg>หลักคิดของ React</div>
+        <h1 class="headline sm">หน้าจอ = <span class="hl">ฟังก์ชันของ state</span></h1>
+        <p class="sub">state เปลี่ยน → React วาดหน้าจอใหม่ให้เอง · เราไม่ต้องสั่งแก้ DOM เอง</p>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">pages/student/StudentHome.jsx</span>
+            <span class="lang">jsx</span>
+          </div>
+<pre><span class="row focus"><span class="k">const</span> [projects, setProjects] <span class="op">=</span> <span class="f">useState</span>([])  <span class="c">// ข้อมูล + ฟังก์ชันเปลี่ยน</span></span><span class="row"></span><span class="row"><span class="k">function</span> <span class="f">refresh</span>(rows) {</span><span class="row">  <span class="f">setProjects</span>(rows)  <span class="c">// เรียกปุ๊บ React re-render ให้เอง</span></span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> setState → re-render อัตโนมัติ</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 4 · React Router ════════ -->
+      <div id="router" class="scene clip" data-composition-id="router" data-start="25" data-duration="8" data-label="router">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>หลายหน้า</div>
+        <h1 class="headline sm">React Router แบ่งหน้าตาม <span class="hl">URL</span></h1>
+        <div class="grid2">
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-branch" /></svg></div>
+            <div class="tag">เส้นทาง</div>
+            <h3>/login · /advisor · /student</h3>
+            <p>แต่ละ path แสดง component คนละหน้า · ไม่ต้องโหลดใหม่ทั้งหน้า</p>
+          </div>
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-layout" /></svg></div>
+            <div class="tag">Layout</div>
+            <h3>กรอบร่วม + Outlet</h3>
+            <p>แถบบน + เมนู ใช้ร่วมกัน · เนื้อหาเปลี่ยนตามหน้า (Outlet)</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> App.jsx รวม route ทั้งหมดไว้ที่เดียว</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 5 · AuthContext.login (codewin) ════════ -->
+      <div id="context" class="scene clip" data-composition-id="context" data-start="33" data-duration="9" data-label="AuthContext">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-lock" /></svg>state ที่ใช้ทั้งแอป</div>
+        <h1 class="headline sm">AuthContext เก็บ <span class="hl">"ใคร login อยู่"</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">context/AuthContext.jsx</span>
+            <span class="lang">jsx</span>
+          </div>
+<pre><span class="row"><span class="k">async</span> <span class="k">function</span> <span class="f">login</span>(email, password) {</span><span class="row focus">  <span class="k">const</span> { user, token } <span class="op">=</span> <span class="k">await</span> <span class="f">api</span>(<span class="s">"/auth/login"</span>, {</span><span class="row">    method<span class="op">:</span> <span class="s">"POST"</span>, auth<span class="op">:</span> <span class="k">false</span>, body<span class="op">:</span> { email, password },</span><span class="row">  })</span><span class="row">  <span class="f">setToken</span>(token)  <span class="c">// เก็บ JWT ลง localStorage</span></span><span class="row">  <span class="f">setUser</span>(user)    <span class="c">// บอกทั้งแอปว่า login แล้ว</span></span><span class="row">  <span class="k">return</span> user</span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> useAuth() เรียกใช้จากหน้าไหนก็ได้</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 6 · เรียก API (codewin client.js) ════════ -->
+      <div id="callapi" class="scene clip" data-composition-id="callapi" data-start="42" data-duration="9" data-label="เรียก API">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-server" /></svg>ดึงข้อมูลจาก backend</div>
+        <h1 class="headline sm">api() = fetch ที่<span class="hl">แนบ token ให้เอง</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">api/client.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="k">export</span> <span class="k">async</span> <span class="k">function</span> <span class="f">api</span>(path, { method <span class="op">=</span> <span class="s">"GET"</span>, body, auth <span class="op">=</span> <span class="k">true</span> } <span class="op">=</span> {}) {</span><span class="row">  <span class="k">const</span> headers <span class="op">=</span> { <span class="s">"Content-Type"</span><span class="op">:</span> <span class="s">"application/json"</span> }</span><span class="row focus">  <span class="k">if</span> (auth) headers.Authorization <span class="op">=</span> <span class="s">`Bearer ${</span><span class="f">getToken</span><span class="s">()}`</span>  <span class="c">// แนบ JWT</span></span><span class="row">  <span class="k">const</span> res <span class="op">=</span> <span class="k">await</span> <span class="f">fetch</span>(<span class="s">`/api${path}`</span>, { method, headers, body<span class="op">:</span> ... })</span><span class="row">  <span class="k">const</span> data <span class="op">=</span> <span class="k">await</span> res.<span class="f">json</span>()</span><span class="row">  <span class="k">if</span> (<span class="op">!</span>res.ok) <span class="k">throw</span> <span class="k">new</span> <span class="ty">Error</span>(data.error)</span><span class="row">  <span class="k">return</span> data</span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> ทุกหน้าเรียก api("/projects") ได้เลย ไม่ต้องแนบ token เอง</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 7 · MEME · ฟีเจอร์ใช้ไม่ได้ ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="51" data-duration="7" data-label="มีม: ใช้ไม่ได้">
+        <div class="memetag">// เครื่องเราเปิดได้นะ</div>
+        <img class="memeimg" alt="ผู้ใช้บอกว่าฟีเจอร์ใช้งานไม่ได้ แต่ฝั่ง dev เปิดแล้วใช้ได้ปกติ" data-meme="ฟีเจอร์นี้ใช้งานไมได้ครับ.jpg" />
+        <div class="memecap">frontend พังเงียบๆ มักเป็นเพราะ API คืน error แล้วเราไม่ได้เช็ค <span class="tag">เปิด Network tab ก่อนเสมอ</span></div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 8 · ProtectedRoute (codewin) ════════ -->
+      <div id="protected" class="scene clip" data-composition-id="protected" data-start="58" data-duration="9" data-label="ProtectedRoute">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>กันหน้าที่ไม่มีสิทธิ์</div>
+        <h1 class="headline sm">ProtectedRoute เด้งตาม <span class="hl">role</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">components/ProtectedRoute.jsx</span>
+            <span class="lang">jsx</span>
+          </div>
+<pre><span class="row"><span class="k">export</span> <span class="k">default</span> <span class="k">function</span> <span class="f">ProtectedRoute</span>({ children, roles }) {</span><span class="row">  <span class="k">const</span> { user, loading } <span class="op">=</span> <span class="f">useAuth</span>()</span><span class="row">  <span class="k">if</span> (loading) <span class="k">return</span> <span class="op">&lt;</span><span class="ty">div</span><span class="op">&gt;</span>กำลังโหลด...<span class="op">&lt;/</span><span class="ty">div</span><span class="op">&gt;</span></span><span class="row focus">  <span class="k">if</span> (<span class="op">!</span>user) <span class="k">return</span> <span class="op">&lt;</span><span class="ty">Navigate</span> to<span class="op">=</span><span class="s">"/login"</span> replace <span class="op">/&gt;</span>  <span class="c">// ยังไม่ login</span></span><span class="row">  <span class="k">if</span> (roles <span class="op">&amp;&amp;</span> <span class="op">!</span>roles.<span class="f">includes</span>(user.role))</span><span class="row">    <span class="k">return</span> <span class="op">&lt;</span><span class="ty">Navigate</span> to<span class="op">=</span><span class="s">"/"</span> replace <span class="op">/&gt;</span>  <span class="c">// role ไม่ตรง</span></span><span class="row">  <span class="k">return</span> children</span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> นี่แค่ช่วย UX — ความปลอดภัยจริงอยู่ที่ backend (บท 05)</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 9 · App.jsx role-based Routes (codewin) ════════ -->
+      <div id="approutes" class="scene clip" data-composition-id="approutes" data-start="67" data-duration="9" data-label="App routes">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>ผูกทุกอย่างเข้าด้วยกัน</div>
+        <h1 class="headline sm">App.jsx จับคู่ <span class="hl">path กับ role</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">App.jsx</span>
+            <span class="lang">jsx</span>
+          </div>
+<pre><span class="row"><span class="op">&lt;</span><span class="ty">Routes</span><span class="op">&gt;</span></span><span class="row">  <span class="op">&lt;</span><span class="ty">Route</span> path<span class="op">=</span><span class="s">"/login"</span> element<span class="op">=</span>{<span class="op">&lt;</span><span class="ty">LoginPage</span> <span class="op">/&gt;</span>} <span class="op">/&gt;</span></span><span class="row focus">  <span class="op">&lt;</span><span class="ty">Route</span> path<span class="op">=</span><span class="s">"/advisor"</span> element<span class="op">=</span>{</span><span class="row">    <span class="op">&lt;</span><span class="ty">ProtectedRoute</span> roles<span class="op">=</span>{[<span class="s">"advisor"</span>, <span class="s">"admin"</span>]}<span class="op">&gt;&lt;</span><span class="ty">AdvisorLayout</span> <span class="op">/&gt;&lt;/</span><span class="ty">ProtectedRoute</span><span class="op">&gt;</span>} <span class="op">/&gt;</span></span><span class="row">  <span class="op">&lt;</span><span class="ty">Route</span> path<span class="op">=</span><span class="s">"/student"</span> element<span class="op">=</span>{</span><span class="row">    <span class="op">&lt;</span><span class="ty">ProtectedRoute</span> roles<span class="op">=</span>{[<span class="s">"student"</span>]}<span class="op">&gt;&lt;</span><span class="ty">StudentLayout</span> <span class="op">/&gt;&lt;/</span><span class="ty">ProtectedRoute</span><span class="op">&gt;</span>} <span class="op">/&gt;</span></span><span class="row">  <span class="op">&lt;</span><span class="ty">Route</span> path<span class="op">=</span><span class="s">"*"</span> element<span class="op">=</span>{<span class="op">&lt;</span><span class="ty">Navigate</span> to<span class="op">=</span><span class="s">"/"</span> replace <span class="op">/&gt;</span>} <span class="op">/&gt;</span></span><span class="row"><span class="op">&lt;/</span><span class="ty">Routes</span><span class="op">&gt;</span></span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> นักศึกษาเข้า /advisor ไม่ได้ — โดนเด้งกลับ</div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 10 · MEME · กดปุ่ม 100 ครั้ง ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="76" data-duration="7" data-label="มีม: กด 100 ครั้ง">
+        <div class="memetag">// QA สายโหด</div>
+        <img class="memeimg" alt="ผู้ทดสอบกดปุ่มเดิมรัวๆ 100 ครั้งติดเพื่อหาบั๊ก" data-meme="ลองกดปุ่ม 100 ครั้งติด.jpg" />
+        <div class="memecap">กด submit รัวๆ = double request ซ้อน · disable ปุ่มตอน loading กันไว้ <span class="tag">กันพลาดด้วย state</span></div>
+        <div class="pageno">07</div>
+      </div>
+
+      <!-- ════════ 11 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="83" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-sparkles" /></svg>UI = f(state) — เปลี่ยน state แล้ว React วาดหน้าจอใหม่ให้</li>
+          <li><svg class="ic"><use href="#ic-server" /></svg>เรียก backend ผ่าน api() ตัวเดียว — แนบ token ให้อัตโนมัติ</li>
+          <li><svg class="ic"><use href="#ic-shield" /></svg>Router + ProtectedRoute คุมหน้าตาม role (จริงๆ ปลอดภัยที่ backend)</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 08 Prompt ให้เป็น</div>
+        <div class="quip">frontend คือหน้าตา · backend คือสมอง 🧠</div>
+        <div class="pageno">07</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค มาถึงฝั่งหน้าจอแล้ว บทนี้เราจะดูว่า React ช่วยให้เราประกอบหน้าจอจากชิ้นเล็กๆ จัดการ state และดึงข้อมูลจาก backend มาแสดงได้ยังไง อยากให้ลองมองว่า frontend ไม่ได้มีหน้าที่แค่สวย แต่มีหน้าที่สื่อสถานะของระบบให้คนใช้เข้าใจ\nCue: เน้น component, state, API"
+                      },
+                      {
+                              "sceneId": "components",
+                              "notes": "Script: หัวใจแรกเลยของ React คือ component หรือฟังก์ชันที่คืน JSX ออกมา เราสร้างปุ่ม การ์ด ตาราง หรือทั้งหน้าให้เป็นชิ้นย่อย แล้วเอามาประกอบกันใหม่ได้ แบบนี้ทำให้โค้ดไม่ซ้ำและแก้เฉพาะจุดได้ง่าย\nCue: ชี้คำว่า reuse"
+                      },
+                      {
+                              "sceneId": "state",
+                              "notes": "Script: React มองแบบ `UI = f(state)` แปลว่าถ้า state เปลี่ยน หน้าจอก็เปลี่ยนตามโดยอัตโนมัติ ในตัวอย่าง `useState` คืนค่าข้อมูลกับฟังก์ชันเปลี่ยนข้อมูลให้เรา พอเรียก `setProjects` React ก็ re-render ใหม่เอง ไม่ต้องไปจับ DOM ทีละชิ้น\nCue: ชี้ `useState` และ `setProjects`"
+                      },
+                      {
+                              "sceneId": "router",
+                              "notes": "Script: แอปเราไม่ได้มีหน้าเดียวอยู่แล้ว เลยใช้ React Router แยกตาม URL เช่น `/login`, `/advisor`, `/student` ข้อดีคือเรามี layout ร่วมกันได้ เช่นแถบบนหรือเมนูคงเดิม แล้วเปลี่ยนเฉพาะเนื้อหาตรง `Outlet`\nCue: ชี้ path และคำว่า Outlet"
+                      },
+                      {
+                              "sceneId": "context",
+                              "notes": "Script: ข้อมูลบางอย่างที่ทั้งแอปต้องใช้ร่วมกัน เช่นใคร login อยู่หรือ token ปัจจุบันคืออะไร เราเลยเก็บไว้ใน AuthContext พอ login สำเร็จ เรา set token และ set user ทีเดียว แล้วจากนั้นทุกหน้าที่เรียก `useAuth()` ก็รู้สถานะเดียวกัน\nCue: ชี้ `login`, `setToken`, `setUser`"
+                      },
+                      {
+                              "sceneId": "callapi",
+                              "notes": "Script: เพื่อไม่ให้แต่ละหน้าต้องเขียน fetch ซ้ำและแนบ token เอง เราห่อไว้ใน `api()` ตัวเดียว ถ้า request นี้ต้อง auth มันก็เติม Bearer token ให้เลย วิธีนี้ลดงานซ้ำและมันทำให้พฤติกรรมของทุก request สม่ำเสมอ\nCue: ชี้บรรทัดแนบ `Authorization`"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุก 'ฟีเจอร์ใช้ไม่ได้ครับ' แต่ฝั่ง dev เปิดได้ สะท้อนปัญหาฝั่ง frontend มาก เพราะหลายครั้งหน้าจอไม่ได้พังที่ UI แต่พังเงียบๆ เพราะ API ตอบ error แล้วเราไม่ดู Network tab ฉะนั้นเวลา debug หน้าเว็บ ให้เปิดเครื่องมือนี้เป็นนิสัย\nCue: ย้ำคำว่า Network tab"
+                      },
+                      {
+                              "sceneId": "protected",
+                              "notes": "Script: ตัว ProtectedRoute ช่วยคุม UX ว่าใครควรเห็นหน้าไหน ถ้ายังไม่ login ก็เด้งไป `/login` ถ้า login แล้วแต่ role ไม่ตรงก็เด้งกลับหน้าอื่น อย่างไรก็ตามอย่าสับสนว่าอันนี้คือ security ทั้งหมด เพราะความปลอดภัยจริงยังต้องตรวจซ้ำที่ backend\nCue: ชี้ `Navigate`"
+                      },
+                      {
+                              "sceneId": "approutes",
+                              "notes": "Script: ใน `App.jsx` นี่ เราผูก path กับ layout และ role เข้าด้วยกัน เช่น `/advisor` ใช้ได้เฉพาะ advisor กับ admin ส่วน `/student` ใช้ได้เฉพาะ student การรวม route ไว้ที่เดียวช่วยให้เห็นภาพทั้งแอปและเช็กสิทธิ์ได้ง่าย\nCue: ชี้บล็อก `/advisor` และ `/student`"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุก QA กดปุ่มรัวๆ เตือนว่า frontend ไม่ได้มีหน้าที่แค่รับคลิก แต่ต้องกันพฤติกรรมซ้ำด้วย เช่นตอนกำลัง submit ควร disable ปุ่มไว้ ไม่อย่างนั้นเราอาจยิง request ซ้อนและสร้างข้อมูลซ้ำโดยไม่ตั้งใจ\nCue: ผูกมุกกับ loading state"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆฝั่ง frontend คือเราประกอบ UI ด้วย component คิดแบบ state ขับหน้าจอ เรียก backend ผ่าน wrapper กลาง และใช้ router กับ protected route ช่วยจัดประสบการณ์ใช้งาน เมื่อเห็น frontend และ backend ครบแล้ว บทถัดไปเราจะเจาะเรื่องการ prompt AI ให้เป็นงาน\nCue: สรุป 3 เรื่องพร้อมโยงไป prompt"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

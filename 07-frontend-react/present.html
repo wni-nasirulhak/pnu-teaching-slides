@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>07 · Frontend ด้วย React — นำเสนอ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/hyperframes-player.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/slideshow/hyperframes-slideshow.global.js"></script>
+    <style>
+      :root { --accent: #0ea5e9; --accent-2: #38bdf8; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; }
+      .hubbar { position: fixed; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #0e1326; border-bottom: 1px solid rgba(148,163,184,.18); z-index: 10; }
+      .hubbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .hubbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,.22); transition: background .15s, color .15s, border-color .15s; }
+      .hubbar a:hover { background: rgba(99,102,241,.16); color: #fff; border-color: var(--accent); }
+      .hubbar .title { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+      .hubbar .title .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+      .hubbar .spacer { flex: 1; }
+      .hubbar .muted { color: #475569; font-size: 14px; padding: 7px 13px; }
+      .prog { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+      .prog .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; }
+      .prog .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+      .prog .count { font-size: 13px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+      .stage { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; }
+      hyperframes-slideshow { display: block; position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="hubbar">
+      <a href="../">☰ ทุกบท</a>
+      <span class="title"><span class="d"></span>07 · Frontend ด้วย React</span>
+      <div class="prog">
+        <div class="track"><div class="bar" id="pbar"></div></div>
+        <div class="count" id="pcount">1 / 11</div>
+      </div>
+      <span class="spacer"></span>
+      <a href="../06-backend-api/present">‹ ก่อนหน้า</a>
+      <a href="../08-ai-prompting/present">ถัดไป ›</a>
+    </div>
+    <div class="stage">
+      <hyperframes-slideshow tabindex="0">
+        <hyperframes-player interactive style="position: absolute; inset: 0" src="index.html"></hyperframes-player>
+        <script type="application/hyperframes-slideshow+json">
+{
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค มาถึงฝั่งหน้าจอแล้ว บทนี้เราจะดูว่า React ช่วยให้เราประกอบหน้าจอจากชิ้นเล็กๆ จัดการ state และดึงข้อมูลจาก backend มาแสดงได้ยังไง อยากให้ลองมองว่า frontend ไม่ได้มีหน้าที่แค่สวย แต่มีหน้าที่สื่อสถานะของระบบให้คนใช้เข้าใจ\nCue: เน้น component, state, API"
+                      },
+                      {
+                              "sceneId": "components",
+                              "notes": "Script: หัวใจแรกเลยของ React คือ component หรือฟังก์ชันที่คืน JSX ออกมา เราสร้างปุ่ม การ์ด ตาราง หรือทั้งหน้าให้เป็นชิ้นย่อย แล้วเอามาประกอบกันใหม่ได้ แบบนี้ทำให้โค้ดไม่ซ้ำและแก้เฉพาะจุดได้ง่าย\nCue: ชี้คำว่า reuse"
+                      },
+                      {
+                              "sceneId": "state",
+                              "notes": "Script: React มองแบบ `UI = f(state)` แปลว่าถ้า state เปลี่ยน หน้าจอก็เปลี่ยนตามโดยอัตโนมัติ ในตัวอย่าง `useState` คืนค่าข้อมูลกับฟังก์ชันเปลี่ยนข้อมูลให้เรา พอเรียก `setProjects` React ก็ re-render ใหม่เอง ไม่ต้องไปจับ DOM ทีละชิ้น\nCue: ชี้ `useState` และ `setProjects`"
+                      },
+                      {
+                              "sceneId": "router",
+                              "notes": "Script: แอปเราไม่ได้มีหน้าเดียวอยู่แล้ว เลยใช้ React Router แยกตาม URL เช่น `/login`, `/advisor`, `/student` ข้อดีคือเรามี layout ร่วมกันได้ เช่นแถบบนหรือเมนูคงเดิม แล้วเปลี่ยนเฉพาะเนื้อหาตรง `Outlet`\nCue: ชี้ path และคำว่า Outlet"
+                      },
+                      {
+                              "sceneId": "context",
+                              "notes": "Script: ข้อมูลบางอย่างที่ทั้งแอปต้องใช้ร่วมกัน เช่นใคร login อยู่หรือ token ปัจจุบันคืออะไร เราเลยเก็บไว้ใน AuthContext พอ login สำเร็จ เรา set token และ set user ทีเดียว แล้วจากนั้นทุกหน้าที่เรียก `useAuth()` ก็รู้สถานะเดียวกัน\nCue: ชี้ `login`, `setToken`, `setUser`"
+                      },
+                      {
+                              "sceneId": "callapi",
+                              "notes": "Script: เพื่อไม่ให้แต่ละหน้าต้องเขียน fetch ซ้ำและแนบ token เอง เราห่อไว้ใน `api()` ตัวเดียว ถ้า request นี้ต้อง auth มันก็เติม Bearer token ให้เลย วิธีนี้ลดงานซ้ำและมันทำให้พฤติกรรมของทุก request สม่ำเสมอ\nCue: ชี้บรรทัดแนบ `Authorization`"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุก 'ฟีเจอร์ใช้ไม่ได้ครับ' แต่ฝั่ง dev เปิดได้ สะท้อนปัญหาฝั่ง frontend มาก เพราะหลายครั้งหน้าจอไม่ได้พังที่ UI แต่พังเงียบๆ เพราะ API ตอบ error แล้วเราไม่ดู Network tab ฉะนั้นเวลา debug หน้าเว็บ ให้เปิดเครื่องมือนี้เป็นนิสัย\nCue: ย้ำคำว่า Network tab"
+                      },
+                      {
+                              "sceneId": "protected",
+                              "notes": "Script: ตัว ProtectedRoute ช่วยคุม UX ว่าใครควรเห็นหน้าไหน ถ้ายังไม่ login ก็เด้งไป `/login` ถ้า login แล้วแต่ role ไม่ตรงก็เด้งกลับหน้าอื่น อย่างไรก็ตามอย่าสับสนว่าอันนี้คือ security ทั้งหมด เพราะความปลอดภัยจริงยังต้องตรวจซ้ำที่ backend\nCue: ชี้ `Navigate`"
+                      },
+                      {
+                              "sceneId": "approutes",
+                              "notes": "Script: ใน `App.jsx` นี่ เราผูก path กับ layout และ role เข้าด้วยกัน เช่น `/advisor` ใช้ได้เฉพาะ advisor กับ admin ส่วน `/student` ใช้ได้เฉพาะ student การรวม route ไว้ที่เดียวช่วยให้เห็นภาพทั้งแอปและเช็กสิทธิ์ได้ง่าย\nCue: ชี้บล็อก `/advisor` และ `/student`"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุก QA กดปุ่มรัวๆ เตือนว่า frontend ไม่ได้มีหน้าที่แค่รับคลิก แต่ต้องกันพฤติกรรมซ้ำด้วย เช่นตอนกำลัง submit ควร disable ปุ่มไว้ ไม่อย่างนั้นเราอาจยิง request ซ้อนและสร้างข้อมูลซ้ำโดยไม่ตั้งใจ\nCue: ผูกมุกกับ loading state"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆฝั่ง frontend คือเราประกอบ UI ด้วย component คิดแบบ state ขับหน้าจอ เรียก backend ผ่าน wrapper กลาง และใช้ router กับ protected route ช่วยจัดประสบการณ์ใช้งาน เมื่อเห็น frontend และ backend ครบแล้ว บทถัดไปเราจะเจาะเรื่องการ prompt AI ให้เป็นงาน\nCue: สรุป 3 เรื่องพร้อมโยงไป prompt"
+                      }
+              ]
+      }
+        </script>
+      </hyperframes-slideshow>
+    </div>
+    <script>
+      function focusDeck(){ var s=document.querySelector('hyperframes-slideshow'); if(s) s.focus(); }
+      setTimeout(focusDeck, 700);
+      document.querySelector('.stage').addEventListener('click', focusDeck);
+      (function(){
+        var N = 11, i = 0;
+        var bar = document.getElementById('pbar'), cnt = document.getElementById('pcount');
+        function render(){ bar.style.width = ((i+1)/N*100) + '%'; cnt.textContent = (i+1) + ' / ' + N; }
+        var NEXT = { 'ArrowRight':1, ' ':1, 'Spacebar':1, 'PageDown':1 };
+        var PREV = { 'ArrowLeft':1, 'Backspace':1, 'PageUp':1 };
+        window.addEventListener('keydown', function(e){
+          if (NEXT[e.key]) { i = Math.min(N-1, i+1); render(); }
+          else if (PREV[e.key]) { i = Math.max(0, i-1); render(); }
+          else if (e.key === 'Home') { i = 0; render(); }
+          else if (e.key === 'End') { i = N-1; render(); }
+        }, true);
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="th" style="--accent: #10b981; --accent-2: #6ee7b7; --accent-soft: rgba(16,185,129,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>09 · จริยธรรม AI — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="81" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>บทที่ 09 · จริยธรรม AI</div>
+        <h1 class="headline">ใช้ AI อย่างมี<span class="hl">จริยธรรม</span></h1>
+        <p class="sub">เส้นแบ่งชัด: ใช้ AI ช่วยได้<b>เต็มที่</b> — แต่ต้องเข้าใจและ<b>อธิบายงานของตัวเองได้</b></p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">ก๊อปมาส่งโดยไม่เข้าใจ = อาจารย์ถามคำเดียวก็จบ</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 2 · โอเค / ไม่โอเค (try/trap) ════════ -->
+      <div id="greenred" class="scene clip" data-composition-id="greenred" data-start="8" data-duration="9" data-label="โอเค/ไม่โอเค">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>เส้นแบ่ง</div>
+        <h1 class="headline sm">อะไร<span class="hl">โอเค</span> · อะไรไม่โอเค</h1>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">โอเค — ใช้ได้เต็มที่</div><div class="body">ให้ AI <b>debug + อธิบาย error</b> · ถามให้อธิบาย concept · review โค้ดที่เราเขียน · ช่วยร่างแล้วเรา<b>แก้จนเข้าใจ</b></div></div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">ไม่โอเค — ข้ามเส้น</div><div class="body">ก๊อปมาส่ง<b>โดยไม่เข้าใจ</b> · ส่งงานที่อธิบายไม่ได้ · ปั่นทั้งโปรเจคแล้วเคลมเป็นของตัว · <b>ปิดบัง</b>ว่าใช้ AI</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> Rubric แจกเป็นเอกสาร</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 3 · ใช้ AI 3 ระดับ (flow) ════════ -->
+      <div id="levels" class="scene clip" data-composition-id="levels" data-start="17" data-duration="9" data-label="3 ระดับ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layers" /></svg>กลยุทธ์ Scaffold-first</div>
+        <h1 class="headline sm">ใช้ AI <span class="hl">3 ระดับ</span></h1>
+        <div class="flow">
+          <div class="node">Starter Repo<small>อาจารย์ทำโครงหลักมาให้ — ไม่เริ่มจากศูนย์</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s1">Feature Branch<small>นักศึกษารับ feature ไปทำต่อด้วย AI ช่วย</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">Review &amp; Justify<small>ก่อน merge ต้องอธิบายได้ว่าทำอะไร ทำไม</small></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ประหยัด token + กันก๊อปไม่เข้าใจ</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 4 · Review & Justify — 3 คำถาม ════════ -->
+      <div id="justify" class="scene clip" data-composition-id="justify" data-start="26" data-duration="9" data-label="Review & Justify">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>หัวใจของกติกา</div>
+        <h1 class="headline sm">ก่อน merge ตอบ <span class="hl">3 คำถาม</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-bot" /></svg><b>AI เสนออะไร?</b> — เล่าสิ่งที่ AI suggest มา</li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg><b>เราตัดสินใจอะไร?</b> — รับอันไหน ปฏิเสธอันไหน</li>
+          <li><svg class="ic"><use href="#ic-bulb" /></svg><b>ทำไม?</b> — เหตุผลของการตัดสินใจนั้น</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> เขียนสั้นๆ ใน pull request</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 5 · MEME · แก้โค้ดมั่ว แต่ตรง req ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="35" data-duration="7" data-label="มีม: แก้มั่วแต่ตรง req">
+        <div class="memetag">// ผ่านได้ แต่อธิบายไม่ได้</div>
+        <img class="memeimg" alt="โค้ดที่แก้แบบมั่วๆ จนตรง requirement พอดีแต่ไม่เข้าใจว่าทำงานยังไง" data-meme="แก้โค้ดมั่ว แต่ตรง req - sofwan - bhan.png" />
+        <div class="memecap">ตรง req ไม่พอ — อาจารย์ถามว่า "ทำไมถึงเขียนแบบนี้?" <span class="tag">ต้องอธิบายได้</span></div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 6 · เปิดเผยการใช้ AI (try/trap) ════════ -->
+      <div id="disclosure" class="scene clip" data-composition-id="disclosure" data-start="42" data-duration="8" data-label="เปิดเผย">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-chat" /></svg>ความโปร่งใส</div>
+        <h1 class="headline sm">บอกตรงๆ ว่าใช้ AI <span class="hl">ตรงไหน</span></h1>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">ทำแบบนี้</div><div class="body">ระบุว่าใช้เครื่องมืออะไร ช่วยส่วนไหน · โค้ดที่ AI เขียนต้อง<b>เข้าใจเท่ากับที่เขียนเอง</b></div></div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">อย่าทำแบบนี้</div><div class="body">ปิดบังว่าใช้ AI · การใช้ AI ไม่ใช่เรื่องน่าอาย — การ<b>"ปิดบัง"</b>ต่างหากที่ผิด</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ความโปร่งใส = ความเป็นมืออาชีพ</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 7 · การให้คะแนน — บททดสอบเดียว ════════ -->
+      <div id="grading" class="scene clip" data-composition-id="grading" data-start="50" data-duration="9" data-label="การให้คะแนน">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-target" /></svg>วัดที่ความเข้าใจ</div>
+        <h1 class="headline sm">คะแนนวัด<span class="hl">ความเข้าใจ</span> ไม่ใช่แค่โค้ดรันได้</h1>
+        <p class="sub">อาจารย์ชี้โค้ดบรรทัดไหนก็ได้ แล้วถามว่าทำงานยังไง ทำไมเขียนแบบนี้ — <b>ตอบได้ = ผ่าน</b></p>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">บททดสอบเดียว</div><div class="body">"อธิบายได้ไหม?" — ถ้าโค้ดนี้พังตอน demo เราต้องรู้ว่าจะแก้ตรงไหน</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ถามตอนสอบป้องกัน / code review</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 8 · prompt ที่ทำให้เข้าใจ (promptcard) ════════ -->
+      <div id="learn" class="scene clip" data-composition-id="learn" data-start="59" data-duration="8" data-label="prompt เรียนรู้">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-sparkles" /></svg>ให้ AI ติวเรา</div>
+        <h1 class="headline sm">เปลี่ยน "ขอโค้ด" เป็น <span class="hl">"สอนให้เข้าใจ"</span></h1>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div><div class="lbl">PROMPT ลองใช้</div><div class="body">"อธิบายโค้ดนี้ทีละบรรทัดเหมือนสอนเพื่อน แล้วถามกลับ 2 ข้อ เพื่อเช็คว่าฉันเข้าใจจริง"</div></div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">กับดัก</div><div class="body">รับโค้ดมาวางทันทีโดยไม่อ่าน — เจอบรรทัดที่<b>อธิบายไม่ได้</b> = ยังไม่พร้อม merge</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ใช้ AI เป็นติวเตอร์ ไม่ใช่เครื่องถ่ายเอกสาร</div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 9 · MEME · อยากได้โค้ดไม่มีบัค แต่ไม่อยาก test ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="67" data-duration="7" data-label="มีม: ไม่มีบัคแต่ไม่อยาก test">
+        <div class="memetag">// ความรับผิดชอบยังเป็นของเรา</div>
+        <img class="memeimg" alt="อยากได้โค้ดที่ไม่มีบัคจาก AI แต่ไม่อยากเสียเวลา test เอง" data-meme="อยากได้โค้ดไม่มีบัค แต่ไม่อยาก test.jpg" />
+        <div class="memecap">AI ช่วยเขียนได้ — แต่ test กับความถูกต้องยังเป็น<b>ความรับผิดชอบของเรา</b> <span class="tag">ต้อง verify เอง</span></div>
+        <div class="pageno">09</div>
+      </div>
+
+      <!-- ════════ 10 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="74" data-duration="7" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ <span class="hl">3 อย่าง</span>นี้ก็พอ</h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-bot" /></svg>ใช้ AI ช่วยได้เต็มที่ — <b>ห้ามส่งงานที่อธิบายไม่ได้</b></li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg>ก่อน merge: AI เสนออะไร เราเลือกอะไร ทำไม</li>
+          <li><svg class="ic"><use href="#ic-shield" /></svg>บอกตรงๆ ว่าใช้ AI ตรงไหน — <b>โปร่งใสเสมอ</b></li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 10 Workflow &amp; การส่งงาน</div>
+        <div class="quip">AI เก่งแค่ไหน คนที่อธิบายได้ก็ยังชนะ 🛡️</div>
+        <div class="pageno">09</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: ประโยคสำคัญของบทนี้ของบทนี้คือ ใช้ AI ได้เต็มที่ แต่ต้องเข้าใจและอธิบายงานของตัวเองได้ เส้นแบ่งจริยธรรมของคอร์สนี้ไม่ได้อยู่ที่ใช้หรือไม่ใช้ แต่อยู่ที่โปร่งใสและเข้าใจสิ่งที่ส่ง\nCue: เน้นคำว่าเข้าใจและอธิบายได้"
+                      },
+                      {
+                              "sceneId": "greenred",
+                              "notes": "Script: ฝั่งที่โอเคคือใช้ AI ช่วย debug ช่วยอธิบาย concept ช่วย review หรือช่วยร่างแล้วเราแก้ต่อจนเข้าใจ ส่วนฝั่งที่ไม่โอเคคือก๊อปมาส่งโดยไม่เข้าใจ ปั่นทั้งโปรเจคให้มันทำแทน หรือปิดบังว่าใช้ AI ทั้งที่จริงใช้เยอะมาก\nCue: เทียบ try กับ trap แบบชัดๆ"
+                      },
+                      {
+                              "sceneId": "levels",
+                              "notes": "Script: แนว scaffold-first หมายถึงอาจารย์ให้ starter repo หรือโครงหลักมาก่อน แล้วนักศึกษาใช้ AI ช่วยต่อยอดบน feature branch ของตัวเอง วิธีนี้มันทำให้ focus อยู่ที่การเรียนรู้ทีละส่วน และกันปัญหาสั่งให้ AI ปั่นระบบทั้งก้อนโดยไม่เข้าใจ\nCue: ไล่ Starter Repo → Feature Branch → Review"
+                      },
+                      {
+                              "sceneId": "justify",
+                              "notes": "Script: ก่อน merge ทุกครั้ง ผมต้องการคำตอบสามข้อ คือ AI เสนออะไรมา เราเลือกหรือไม่เลือกอะไร และทำไมถึงตัดสินแบบนั้น เขียนสั้นๆ ก็พอ แต่ต้องทำ เพราะนี่คือหลักฐานว่าคนในทีมได้คิด ไม่ได้แค่รับ output มาแปะ\nCue: วงสามคำถาม"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้แก้โค้ดมั่วแต่ตรง requirement เตือนว่าความตรง spec อย่างเดียวไม่พอ ถ้าอาจารย์ถามว่าทำไมเขียนแบบนี้แหละ แล้วตอบไม่ได้ งานนั้นยังไม่ถือว่าสมบูรณ์ในเชิงการเรียนรู้\nCue: ดึงคำว่า 'ตรง req ไม่พอ'"
+                      },
+                      {
+                              "sceneId": "disclosure",
+                              "notes": "Script: การบอกตรงๆ ว่าใช้เครื่องมืออะไร ช่วยส่วนไหน ไม่ได้มันทำให้คะแนนตก ตรงกันข้าม มันสะท้อนความเป็นมืออาชีพ สิ่งที่ผิดจริงคือการปิดบัง เพราะมันทำให้เราประเมินทั้งความเข้าใจและ contribution ของคนทำงานไม่ได้\nCue: ย้ำว่าใช้ AI ไม่ผิด ปิดบังผิด"
+                      },
+                      {
+                              "sceneId": "grading",
+                              "notes": "Script: สุดท้ายตอนให้คะแนนจะวัดความเข้าใจ ไม่ได้มีแค่ว่าโค้ดรันได้ อาจารย์อาจชี้บรรทัดไหนก็ได้แล้วถามว่าทำไมเขียนแบบนี้แหละ หรือถ้าพังต้องเริ่มแก้จากตรงไหน ถ้าตอบได้แปลว่าเข้าใจ ถ้าตอบไม่ได้แปลว่ายังพึ่งพา output มากเกินไป\nCue: ชี้คำว่า explainability"
+                      },
+                      {
+                              "sceneId": "learn",
+                              "notes": "Script: วิธีใช้ AI ที่คุ้มจริงๆ ที่คุ้มที่สุดคือใช้เป็นติวเตอร์ เช่นให้มันอธิบายโค้ดทีละบรรทัด แล้วถามกลับเพื่อเช็กว่าเราเข้าใจจริงหรือไม่ ถ้ามีส่วนไหนอธิบายไม่ได้เอง แปลว่าส่วนนั้นยังไม่ควร merge\nCue: ชี้ prompt แบบ teach-back"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้อยากได้โค้ดไม่มีบัคแต่ไม่อยาก test เตือนว่า AI ช่วยสร้างได้ แต่การ verify ยังเป็นหน้าที่คนเสมอ เราโอนความรับผิดชอบเรื่องความถูกต้องไปให้โมเดลไม่ได้\nCue: ย้ำ verify เอง"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆคือใช้ AI ได้เต็มที่ ห้ามส่งงานที่อธิบายไม่ได้ ต้องมี Review and Justify และต้องโปร่งใสเรื่องการใช้เครื่องมือ ถ้าห้องจำสามอย่างนี้ได้ ผมถือว่าเข้าใจจริยธรรมการใช้ AI ในวิชาแล้ว\nCue: โยงไป workflow การส่งงาน"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

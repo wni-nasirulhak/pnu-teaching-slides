@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02 · ติดตั้งเครื่องมือ — นำเสนอ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/hyperframes-player.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/slideshow/hyperframes-slideshow.global.js"></script>
+    <style>
+      :root { --accent: #10b981; --accent-2: #34d399; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; }
+      .hubbar { position: fixed; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #0e1326; border-bottom: 1px solid rgba(148,163,184,.18); z-index: 10; }
+      .hubbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .hubbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,.22); transition: background .15s, color .15s, border-color .15s; }
+      .hubbar a:hover { background: rgba(99,102,241,.16); color: #fff; border-color: var(--accent); }
+      .hubbar .title { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+      .hubbar .title .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+      .hubbar .spacer { flex: 1; }
+      .hubbar .muted { color: #475569; font-size: 14px; padding: 7px 13px; }
+      .prog { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+      .prog .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; }
+      .prog .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+      .prog .count { font-size: 13px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+      .stage { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; }
+      hyperframes-slideshow { display: block; position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="hubbar">
+      <a href="../">☰ ทุกบท</a>
+      <span class="title"><span class="d"></span>02 · ติดตั้งเครื่องมือ</span>
+      <div class="prog">
+        <div class="track"><div class="bar" id="pbar"></div></div>
+        <div class="count" id="pcount">1 / 11</div>
+      </div>
+      <span class="spacer"></span>
+      <a href="../01-the-project/present">‹ ก่อนหน้า</a>
+      <a href="../03-architecture/present">ถัดไป ›</a>
+    </div>
+    <div class="stage">
+      <hyperframes-slideshow tabindex="0">
+        <hyperframes-player interactive style="position: absolute; inset: 0" src="index.html"></hyperframes-player>
+        <script type="application/hyperframes-slideshow+json">
+{
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค บทนี้เป็นเรื่องเครื่องมือที่ต้องใช้ทั้งคอร์ส ผมแยกให้ชัดเลยว่ามีสองฝั่ง ฝั่งหนึ่งคือเครื่องมือเขียนโค้ด อีกฝั่งคือเครื่องมือ AI และเราต้องทำฝั่งโค้ดให้พร้อมก่อนเสมอ\nCue: เน้นคำว่าใช้ทั้งคอร์ส"
+                      },
+                      {
+                              "sceneId": "sides",
+                              "notes": "Script: ฝั่งโค้ดของเราเองคือ Node, Git และ VS Code ส่วนฝั่ง AI คือ Claude, Windsurf และ Antigravity เหตุผลที่ต้องแยกแบบนี้แหละเพราะถ้าพื้นฐานการรันโปรเจคยังไม่พร้อม ต่อให้ AI เสนออะไรมา เราก็ตรวจหรือใช้งานต่อไม่ได้อยู่ดี\nCue: แบ่งซ้ายขวาให้ชัด"
+                      },
+                      {
+                              "sceneId": "codetools",
+                              "notes": "Script: เอาง่ายๆ Node ทำหน้าที่รัน JavaScript ฝั่งเครื่องเราและมี npm ติดมาด้วย Git ใช้เก็บประวัติและทำงานเป็น branch ส่วน VS Code คือ editor หลักที่เราจะใช้ดูโค้ด แก้โค้ด และเชื่อมกับเครื่องมือ AI หลายตัว\nCue: ย้ำหน้าที่ของแต่ละเครื่องมือ"
+                      },
+                      {
+                              "sceneId": "install",
+                              "notes": "Script: เรื่องลำดับติดตั้งสำคัญ เริ่มจาก Node ก่อนเพราะ npm จะตามมา แล้วจากนั้นลง VS Code และ Git แล้วค่อย clone repo และติดตั้ง dependency ถ้าเรียงผิด เช่นรีบเปิดโปรเจคก่อนมี Node เราจะเจอ error ที่จริงๆ แล้วไม่ใช่ปัญหาของโค้ดเลย\nCue: ไล่ตามลำดับ 1 2 3 4"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ Stack Overflow ก๊อปโค้ดมั่วเตือนว่าเครื่องมือพร้อมไม่ได้แปลว่าใช้เป็น ถ้าเห็น error แล้วรีบก๊อปคำตอบมาแปะทันที เราอาจแก้อาการโดยไม่เข้าใจสาเหตุ และสุดท้ายมันทำให้ปัญหาซ้อนกว่าเดิม\nCue: ใช้มุกเป็นคำเตือนเรื่อง copy-paste"
+                      },
+                      {
+                              "sceneId": "verify",
+                              "notes": "Script: หลังติดตั้งแล้วต้องเช็กให้เป็นนิสัย เช่น `node -v` ดูว่า Node ใช้ได้ `git --version` ดูว่า Git พร้อม และลองรันคำสั่งสร้างหรือเปิดโปรเจคจริงเพื่อพิสูจน์ว่าเครื่องทำงานครบ ถ้าผ่านขั้นนี้ เราจะมั่นใจว่าปัญหาที่เจอหลังจากนี้เป็นเรื่องโปรเจค ไม่ใช่เรื่อง environment\nCue: ชี้ทีละคำสั่ง โดยเน้น `setup`"
+                      },
+                      {
+                              "sceneId": "ai3",
+                              "notes": "Script: ถ้าเป็นปี 3 ผมแนะนำให้ใช้ AI แบบ pair programmer คือถาม concept ให้ช่วย review ช่วย debug แต่ยังต้องคุมรายละเอียดเอง Windsurf ช่วยเรื่อง autocomplete ใน editor ได้เยอะ ส่วน Claude ใช้ดีเวลาอยากอธิบายโค้ดหรือถามเชิงเหตุผล\nCue: ผูกปี 3 กับ pair programmer"
+                      },
+                      {
+                              "sceneId": "ai4",
+                              "notes": "Script: ปี 4 จะขยับไปอีกระดับ คือใช้ AI แบบ agentic มากขึ้น เช่นสั่งเป็น feature ให้ช่วยวางแผน แก้หลายไฟล์ และรันทดสอบให้ แต่หลักการยังเหมือนเดิม คือปล่อยให้มันทำงานได้มากขึ้น โดยคนต้องคุมแผนและคุมผลลัพธ์\nCue: ชี้คำว่า plan และ output"
+                      },
+                      {
+                              "sceneId": "copilot",
+                              "notes": "Script: ถ้าใครมีอีเมลนักศึกษาและเข้าถึง GitHub Copilot Student ได้ ก็ใช้แทน Windsurf ได้ในบางงาน แต่ผมอยากให้ลองทุกคนเข้าใจก่อนว่าบางบริการมีเรื่องโควตาหรือ billing เพราะงั้นเลือกเครื่องมือโดยดูทั้งความสามารถและข้อจำกัดการเอาไปใช้งานจริง\nCue: เตือนเรื่อง usage-based billing"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้หัดใช้ AI สรุปดีมากว่าเครื่องมือจะเก่งแค่ไหน คนใช้ก็ยังต้องฝึก ถ้าไม่ฝึกตั้งคำถาม ไม่ฝึกอ่านคำตอบ และไม่ฝึกตรวจของที่ได้กลับมา AI ก็ไม่ได้ช่วยให้เราพัฒนาเร็วขึ้นจริง\nCue: ดึงกลับเข้าคำว่า practice"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ บทนี้คือทำฝั่งโค้ดให้พร้อมก่อน เช็กด้วยคำสั่งจริง แล้วค่อยเลือกเครื่องมือ AI ตามระดับชั้นและลักษณะงาน พอเครื่องพร้อมแล้ว บทถัดไปเราจะเริ่มมองสถาปัตยกรรมของระบบว่ามันแบ่งชั้นยังไง\nCue: สรุปเป็นลำดับพร้อมใช้งาน"
+                      }
+              ]
+      }
+        </script>
+      </hyperframes-slideshow>
+    </div>
+    <script>
+      function focusDeck(){ var s=document.querySelector('hyperframes-slideshow'); if(s) s.focus(); }
+      setTimeout(focusDeck, 700);
+      document.querySelector('.stage').addEventListener('click', focusDeck);
+      (function(){
+        var N = 11, i = 0;
+        var bar = document.getElementById('pbar'), cnt = document.getElementById('pcount');
+        function render(){ bar.style.width = ((i+1)/N*100) + '%'; cnt.textContent = (i+1) + ' / ' + N; }
+        var NEXT = { 'ArrowRight':1, ' ':1, 'Spacebar':1, 'PageDown':1 };
+        var PREV = { 'ArrowLeft':1, 'Backspace':1, 'PageUp':1 };
+        window.addEventListener('keydown', function(e){
+          if (NEXT[e.key]) { i = Math.min(N-1, i+1); render(); }
+          else if (PREV[e.key]) { i = Math.max(0, i-1); render(); }
+          else if (e.key === 'Home') { i = 0; render(); }
+          else if (e.key === 'End') { i = N-1; render(); }
+        }, true);
+        render();
+      })();
+    </script>
+  </body>
+</html>

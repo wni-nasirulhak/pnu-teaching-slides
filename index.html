@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สไลด์การสอน — Student Project Tracker</title>
+    <style>
+      :root { --bg:#0b1020; --ink:#f8fafc; --muted:rgba(248,250,252,.6); --line:rgba(148,163,184,.2); --indigo:#6366f1; --cyan:#22d3ee; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { min-height: 100vh; background: radial-gradient(1200px 800px at 85% -10%, rgba(99,102,241,.18), transparent 60%), radial-gradient(1000px 700px at -5% 110%, rgba(34,211,238,.12), transparent 55%), var(--bg); color: var(--ink); font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; padding: 60px 48px 80px; }
+      .head { max-width: 1200px; margin: 0 auto 38px; }
+      .kick { color: var(--cyan); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 16px; }
+      h1 { font-size: 46px; font-weight: 800; margin-top: 10px; letter-spacing: -.02em; }
+      .sub { color: var(--muted); font-size: 19px; margin-top: 12px; }
+      .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .card { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); text-decoration: none; color: var(--ink); transition: transform .12s, border-color .12s, background .12s; }
+      .card:hover { transform: translateY(-3px); border-color: var(--indigo); background: rgba(99,102,241,.10); }
+      .card .num { font-size: 28px; font-weight: 800; color: var(--indigo); min-width: 42px; }
+      .card .info { flex: 1; }
+      .card .t { font-size: 21px; font-weight: 700; }
+      .card .d { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+      .card .go { font-size: 26px; color: var(--muted); }
+      .foot { max-width: 1200px; margin: 38px auto 0; color: var(--muted); font-size: 15px; }
+      @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <div class="head">
+      <div class="kick">PNU · CS/IT ปี 3–4</div>
+      <h1>สร้าง Student Project Tracker ด้วย AI</h1>
+      <div class="sub">เลือกบทเพื่อเริ่มนำเสนอ — กด → / Space เลื่อนสไลด์ · P = presenter mode</div>
+    </div>
+    <div class="grid">
+      <a class="card" href="winona-profile/present" style="grid-column: 1 / -1; border-color: rgba(236,72,153,.4); background: linear-gradient(180deg, rgba(236,72,153,.12), rgba(236,72,153,.04));">
+        <div class="num" style="color:#ec4899">W</div>
+        <div class="info"><div class="t">แนะนำบริษัท Winona International</div><div class="d">โปรไฟล์ · สินค้า/บริการ · ย่างก้าวความสำเร็จ · ทำไมมีทีมไอทีที่ภาคใต้ — เปิดงานก่อนเข้าคอร์ส</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="00-overview/present">
+        <div class="num">00</div>
+        <div class="info"><div class="t">ภาพรวมคอร์ส</div><div class="d">คอร์สสอนอะไร + roadmap 12 บท</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="01-the-project/present">
+        <div class="num">01</div>
+        <div class="info"><div class="t">รู้จักโปรเจค</div><div class="d">Tracker · roles · 7 stages</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="02-tooling-setup/present">
+        <div class="num">02</div>
+        <div class="info"><div class="t">ติดตั้งเครื่องมือ</div><div class="d">Node/Git/VS Code + AI tools</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="03-architecture/present">
+        <div class="num">03</div>
+        <div class="info"><div class="t">สถาปัตยกรรม</div><div class="d">frontend / backend / database 3 ชั้น</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="04-data-model/present">
+        <div class="num">04</div>
+        <div class="info"><div class="t">ฐานข้อมูล</div><div class="d">Prisma schema · project_stages</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="05-auth-security/present">
+        <div class="num">05</div>
+        <div class="info"><div class="t">Auth & Security</div><div class="d">JWT · bcrypt · role-based access</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="06-backend-api/present">
+        <div class="num">06</div>
+        <div class="info"><div class="t">Backend API</div><div class="d">Express + state machine (หัวใจ)</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="07-frontend-react/present">
+        <div class="num">07</div>
+        <div class="info"><div class="t">Frontend React</div><div class="d">component · state · เรียก API</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="08-ai-prompting/present">
+        <div class="num">08</div>
+        <div class="info"><div class="t">Prompt ให้เป็น</div><div class="d">cheatsheet แยกตามขั้นงาน</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="09-ai-ethics/present">
+        <div class="num">09</div>
+        <div class="info"><div class="t">จริยธรรม AI</div><div class="d">rubric · review & justify</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="10-workflow/present">
+        <div class="num">10</div>
+        <div class="info"><div class="t">Workflow & ส่งงาน</div><div class="d">ปี 3/ปี 4 · feature branch</div></div>
+        <div class="go">›</div>
+      </a>
+      <a class="card" href="11-lab-workshop/present">
+        <div class="num">11</div>
+        <div class="info"><div class="t">Lab Workshop</div><div class="d">เติม TODO(G1–G6) · extensions · workshop 2 ชม.</div></div>
+        <div class="go">›</div>
+      </a>
+    </div>
+    <div class="foot">12 บท · เปิดบทไหนก็มีปุ่ม ☰ ทุกบท และ บทก่อนหน้า/ถัดไป ให้สลับได้ทันที</div>
+  </body>
+</html>

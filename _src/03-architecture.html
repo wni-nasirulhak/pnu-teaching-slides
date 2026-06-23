@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="th" style="--accent: #8b5cf6; --accent-2: #a78bfa; --accent-soft: rgba(139,92,246,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>03 · สถาปัตยกรรม 3 ชั้น — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="83" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>บทที่ 03 · สถาปัตยกรรม</div>
+        <h1 class="headline">สถาปัตยกรรม <span class="hl">3 ชั้น</span><br />คุยกันยังไง</h1>
+        <p class="sub">Frontend · Backend · Database — ใครทำอะไร และส่งข้อมูลหากันผ่าน<b>อะไร</b></p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">รู้ว่าใครทำหน้าที่อะไร = หาบั๊กเจอเร็วขึ้นครึ่งหนึ่ง</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 2 · ภาพรวม 3 ชั้น (flow) ════════ -->
+      <div id="bigpic" class="scene clip" data-composition-id="bigpic" data-start="8" data-duration="9" data-label="ภาพรวม 3 ชั้น">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-server" /></svg>ภาพรวม</div>
+        <h1 class="headline sm">ข้อมูลวิ่งจาก<span class="hl">หน้าจอ</span> ถึงฐานข้อมูล</h1>
+        <div class="flow">
+          <div class="node s1">Frontend<small>React · หน้าจอที่ผู้ใช้เห็น</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node">Backend<small>Express · API + กฎ</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">Database<small>SQLite · เก็บข้อมูลถาวร</small></div>
+        </div>
+        <div class="footer"><span class="dot"></span> Frontend ไม่แตะ DB ตรงๆ — ผ่าน Backend เสมอ</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 3 · ทำไมต้องแยก ════════ -->
+      <div id="whysplit" class="scene clip" data-composition-id="whysplit" data-start="17" data-duration="9" data-label="ทำไมแยก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>ทำไมต้องแยก</div>
+        <h1 class="headline sm">แยก frontend / backend ได้<span class="hl">อะไร</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-target" /></svg>หน้าที่ชัด — หน้าจอเรื่องหนึ่ง ตรรกะ/ข้อมูลอีกเรื่อง (separation of concerns)</li>
+          <li><svg class="ic"><use href="#ic-users" /></svg>แบ่งงานกลุ่มง่าย — บางคนทำ frontend บางคนทำ API พร้อมกันได้</li>
+          <li><svg class="ic"><use href="#ic-revise" /></svg>เปลี่ยน/ต่อยอดทีละฝั่งได้ เช่นเปลี่ยน DB จาก SQLite เป็น Postgres ทีหลัง</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> เหตุผลเชิงการสอน + ใช้งานจริง</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 4 · หน้าที่แต่ละฝั่ง ════════ -->
+      <div id="roles" class="scene clip" data-composition-id="roles" data-start="26" data-duration="8" data-label="หน้าที่แต่ละฝั่ง">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layers" /></svg>แต่ละฝั่งรับผิดชอบอะไร</div>
+        <h1 class="headline sm">เส้นแบ่ง<span class="hl">ความรับผิดชอบ</span></h1>
+        <div class="grid2">
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-layout" /></svg></div>
+            <div class="tag">Frontend · React</div>
+            <h3>แสดงผล + รับ input</h3>
+            <p>วาดหน้าจอ · จัดการ state ของ UI · เรียก API · ไม่รู้จัก database โดยตรง</p>
+          </div>
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-server" /></svg></div>
+            <div class="tag">Backend · Express</div>
+            <h3>กฎ + ข้อมูล</h3>
+            <p>รับ request · ตรวจสิทธิ์ · business logic (เช่น state machine) · อ่าน/เขียน DB</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> ความปลอดภัยอยู่ที่ backend เสมอ</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 5 · โครงโฟลเดอร์จริง (codewin) ════════ -->
+      <div id="tree" class="scene clip" data-composition-id="tree" data-start="34" data-duration="9" data-label="โครงโฟลเดอร์จริง">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-code" /></svg>โครงโปรเจคจริง</div>
+        <h1 class="headline sm">2 ชั้นนี้อยู่ใน<span class="hl">โฟลเดอร์</span>ไหน</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">project/</span>
+            <span class="lang">txt</span>
+          </div>
+<pre><span class="row"><span class="ty">backend/src/</span></span><span class="row">  app.js  server.js  constants.js</span><span class="row focus">  <span class="ty">routes/</span>       <span class="c">auth · projects · stages · projectStages</span></span><span class="row">  <span class="ty">controllers/</span>  <span class="c">auth · projects · stages · projectStages</span></span><span class="row">  <span class="ty">middleware/</span>   <span class="c">auth.js</span></span><span class="row">  <span class="ty">lib/</span>          <span class="c">jwt · prisma · http · access</span></span><span class="row"><span class="ty">frontend/src/</span></span><span class="row">  main.jsx  App.jsx  styles.css</span><span class="row">  <span class="ty">api/</span>          <span class="c">client.js</span></span><span class="row">  <span class="ty">context/</span>      <span class="c">AuthContext.jsx</span></span><span class="row">  <span class="ty">components/</span>   <span class="c">ProtectedRoute.jsx</span></span><span class="row">  <span class="ty">pages/</span>        <span class="c">LoginPage · student/ · advisor/</span></span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> routes รับ URL → controllers ทำงาน → lib ช่วยงานซ้ำๆ</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 6 · MEME · refactor code ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="43" data-duration="7" data-label="มีม: refactor">
+        <div class="memetag">// เรื่องจริงของชาวโค้ด</div>
+        <img class="memeimg" alt="หน้าตาตอนตั้งใจจะ refactor code ให้สวยแต่ดันพังหมด" data-meme="refactor code.jpg" />
+        <div class="memecap">แยกชั้นไว้ดีๆ ตั้งแต่ต้น = วันหน้า refactor ไม่ต้องรื้อทั้งบ้าน <span class="tag">โครงดี แก้ง่าย</span></div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 7 · REST API ════════ -->
+      <div id="rest" class="scene clip" data-composition-id="rest" data-start="50" data-duration="9" data-label="REST API">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>ภาษากลาง</div>
+        <h1 class="headline sm">คุยกันด้วย <span class="hl">REST API</span> ผ่าน HTTP</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">api endpoints</span>
+            <span class="lang">http</span>
+          </div>
+<pre><span class="row"><span class="f">GET</span>    <span class="s">/api/projects</span>                       <span class="c"># ขอรายการโปรเจค</span></span><span class="row"><span class="f">POST</span>   <span class="s">/api/projects</span>                       <span class="c"># สร้างโปรเจคใหม่</span></span><span class="row"><span class="f">PATCH</span>  <span class="s">/api/projects/1</span>                     <span class="c"># แก้โปรเจค id 1</span></span><span class="row focus"><span class="f">POST</span>   <span class="s">/api/project-stages/1/transition</span>    <span class="c"># เปลี่ยนสถานะ</span></span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> Method บอก "ทำอะไร" · Path บอก "กับอะไร"</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 8 · วงจร request ════════ -->
+      <div id="lifecycle" class="scene clip" data-composition-id="lifecycle" data-start="59" data-duration="9" data-label="วงจร request">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-loader" /></svg>1 request เกิดอะไรขึ้น</div>
+        <h1 class="headline sm">ตอนนักศึกษากด <span class="hl">"ส่งงาน"</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-upload" /></svg>React ส่ง POST /api/project-stages/1/transition</li>
+          <li><svg class="ic"><use href="#ic-lock" /></svg>Express ตรวจ token + สิทธิ์ (เป็นเจ้าของไหม)</li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg>เช็คกฎ state machine แล้วเขียน DB ผ่าน Prisma</li>
+          <li><svg class="ic"><use href="#ic-check" /></svg>ตอบ JSON กลับ → React อัปเดตหน้าจอ</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> เจาะ backend จริงในบท 06</div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 9 · MEME · คุณมีอะไรที่ผมไม่มีบ้าง ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="68" data-duration="7" data-label="มีม: frontend ไม่มี DB">
+        <div class="memetag">// frontend ปะทะ backend</div>
+        <img class="memeimg" alt="มีมถามว่าคุณมีอะไรที่ผมไม่มีบ้าง" data-meme="คุณมีอะไรที่ผมไม่มีบ้าง.jpg" />
+        <div class="memecap">Frontend ถาม DB ตรงๆ ไม่ได้ — มีแต่ Backend ที่ถือกุญแจ <span class="tag">ผ่าน API เท่านั้น</span></div>
+        <div class="pageno">03</div>
+      </div>
+
+      <!-- ════════ 10 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="75" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-server" /></svg>3 ชั้น: Frontend (หน้าจอ) · Backend (กฎ) · Database (ข้อมูล)</li>
+          <li><svg class="ic"><use href="#ic-terminal" /></svg>Frontend คุย Backend ผ่าน REST API (HTTP + JSON) เท่านั้น</li>
+          <li><svg class="ic"><use href="#ic-lock" /></svg>ความปลอดภัย + business logic อยู่ที่ Backend เสมอ</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 04 ฐานข้อมูล &amp; Data Model</div>
+        <div class="quip">เข้าใจ 3 ชั้นแล้ว โค้ดที่เหลือก็แค่เติมในช่อง 🧱</div>
+        <div class="pageno">03</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: ก่อนจะลงรายละเอียดโค้ด เราต้องเห็นภาพใหญ่ของระบบก่อนว่ามีชั้นอะไรบ้าง เพราะถ้าไม่เข้าใจภาพนี้ เวลาเจอ bug หรือจะเพิ่ม feature เราจะไม่รู้ว่าควรแก้ตรงไหน\nCue: เน้นคำว่า picture before code"
+                      },
+                      {
+                              "sceneId": "bigpic",
+                              "notes": "Script: ระบบของเราแยกเป็น frontend, backend และ database Frontend มีหน้าที่รับอินพุตและแสดงผล Backend รับคำขอ ตรวจกฎ และคุยกับฐานข้อมูล ส่วน database คือที่เก็บข้อมูลจริง จุดสำคัญมากคือ frontend ไม่คุยกับ database ตรง\nCue: ชี้ลูกศร frontend → backend → database"
+                      },
+                      {
+                              "sceneId": "whysplit",
+                              "notes": "Script: การแยกชั้นแบบนี้ช่วยให้แก้ง่าย ทดสอบง่าย และแบ่งงานกันในทีมได้ ถ้าวันหนึ่งเปลี่ยนฐานข้อมูล เราไม่ต้องรื้อทั้งหน้าจอ และถ้าจะเปลี่ยนหน้าตาใหม่ ก็มักไม่ต้องไปแตะกฎใน backend\nCue: ย้ำเหตุผลเรื่อง maintainability"
+                      },
+                      {
+                              "sceneId": "roles",
+                              "notes": "Script: เส้นแบ่งหน้าที่ตรงนี้ต้องชัด Frontend รับผิดชอบ UX กับการจัดวางข้อมูล ส่วน backend รับผิดชอบ business rules เช่นใครมีสิทธิ์ส่งงาน ใครอนุมัติได้ และสถานะไหนไปสถานะไหนได้ ความปลอดภัยเลยอยู่ฝั่ง backend ไม่ใช่หน้าจอ\nCue: เน้นคำว่า security at backend"
+                      },
+                      {
+                              "sceneId": "tree",
+                              "notes": "Script: ถ้าดูโครงโฟลเดอร์จริงใน repo จะเห็นว่าฝั่ง backend และ frontend แยกกันชัด ใน backend มี routes รับ URL, controllers ทำงานหลัก, และ lib สำหรับของใช้ซ้ำ โครงสร้างแบบนี้แหละช่วยให้เวลาเปิดดูโค้ดรู้ทันทีว่าต้องเริ่มหาอะไรจากตรงไหน\nCue: ชี้ `routes/` และ `controllers/`"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ refactor code เข้ากับสไลด์นี้มาก เพราะถ้าเริ่มจากโครงสร้างที่ดี ต่อให้อนาคตอยาก refactor ก็ยังคุมขอบเขตได้ แต่ถ้าทุกอย่างปนกันหมด การแก้หนึ่งจุดอาจกระทบทั้งระบบ\nCue: เชื่อมคำว่าจัดบ้านดีตั้งแต่แรก"
+                      },
+                      {
+                              "sceneId": "rest",
+                              "notes": "Script: เวลาฝั่ง frontend คุยกับ backend ในระบบนี้ใช้ REST API เราอ่านมันเป็น method กับ path เช่น GET ใช้ดึงข้อมูล POST ใช้สร้างหรือสั่งเปลี่ยนสถานะ จุดสำคัญคือ endpoint บางตัว เช่น transition ไม่ได้เป็นแค่ส่งข้อมูล แต่ฝัง business rule ของระบบไว้ด้วย\nCue: ชี้ method และ path ของ endpoint ตัวอย่าง"
+                      },
+                      {
+                              "sceneId": "lifecycle",
+                              "notes": "Script: ทีนี้เวลานักศึกษากดส่งงาน สิ่งที่เกิดขึ้นจริงคือ frontend ส่ง request ไป backend แล้วจากนั้น backend ตรวจ token ตรวจสิทธิ์ ตรวจว่า state นี้เปลี่ยนได้ไหม แล้วค่อยเขียนฐานข้อมูลและตอบ JSON กลับ นี่คือ request lifecycle ที่ทุกคนควรเห็นภาพ\nCue: ไล่ step ทีละขั้น"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้เอาไว้ย้ำว่าสิ่งที่ frontend ไม่มีคือกุญแจไปแตะฐานข้อมูลตรงๆ ต่อให้รู้ว่าข้อมูลหน้าตาเป็นยังไง ก็ยังต้องผ่าน backend ที่เป็นคนเฝ้าประตูอยู่ดี\nCue: เน้นคำว่า backend ถือกุญแจ"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆบทสถาปัตยกรรมคือระบบนี้มี 3 ชั้น คุยกันผ่าน REST API และกฎความปลอดภัยต้องอยู่ backend เมื่อภาพรวมชัดแล้ว บทถัดไปเราจะดูพิมพ์เขียวข้อมูลว่าระบบนี้เก็บอะไรไว้บ้าง\nCue: สรุป 3 ประเด็นหลัก"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

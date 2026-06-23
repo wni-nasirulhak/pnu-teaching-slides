@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11 · Lab Workshop — นำเสนอ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/hyperframes-player.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/slideshow/hyperframes-slideshow.global.js"></script>
+    <style>
+      :root { --accent: #a855f7; --accent-2: #c084fc; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; }
+      .hubbar { position: fixed; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #0e1326; border-bottom: 1px solid rgba(148,163,184,.18); z-index: 10; }
+      .hubbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .hubbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,.22); transition: background .15s, color .15s, border-color .15s; }
+      .hubbar a:hover { background: rgba(99,102,241,.16); color: #fff; border-color: var(--accent); }
+      .hubbar .title { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+      .hubbar .title .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+      .hubbar .spacer { flex: 1; }
+      .hubbar .muted { color: #475569; font-size: 14px; padding: 7px 13px; }
+      .prog { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+      .prog .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; }
+      .prog .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+      .prog .count { font-size: 13px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+      .stage { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; }
+      hyperframes-slideshow { display: block; position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="hubbar">
+      <a href="../">☰ ทุกบท</a>
+      <span class="title"><span class="d"></span>11 · Lab Workshop</span>
+      <div class="prog">
+        <div class="track"><div class="bar" id="pbar"></div></div>
+        <div class="count" id="pcount">1 / 12</div>
+      </div>
+      <span class="spacer"></span>
+      <a href="../10-workflow/present">‹ ก่อนหน้า</a>
+      <span class="muted">ถัดไป ›</span>
+    </div>
+    <div class="stage">
+      <hyperframes-slideshow tabindex="0">
+        <hyperframes-player interactive style="position: absolute; inset: 0" src="index.html"></hyperframes-player>
+        <script type="application/hyperframes-slideshow+json">
+{
+        "slides": [
+          { "sceneId": "cover", "notes": "เปิด lab. ย้ำ: ระบบเกือบเสร็จแล้ว นศ. เติมช่องว่าง 6 จุด ไม่ได้สร้างจากศูนย์." },
+          { "sceneId": "howitworks", "notes": "4 หลักการ: เติมไม่ใช่รื้อ · มี fallback ไม่พัง · เห็นผลบนจอทันที · Codespaces ไม่ต้องลงเครื่อง." },
+          { "sceneId": "setup", "notes": "เปิด 2 terminal: backend npm run dev (:4000), frontend (:5173). login ด้วย account ทดสอบ รหัส password123." },
+          { "sceneId": "partA", "notes": "Part A = 6 TODO(G1-G6) required. ค้นหา TODO(G ในโค้ด. แต่ละกลุ่มแตะไฟล์เดียว. ไม่เติม = 0/ว่าง ไม่ error." },
+          { "sceneId": "partA1", "notes": "G1 Kanban (filter ตาม stage) · G2 upload (เก็บ fileUrl) · G3 comment (โชว์ชื่อ+ป้ายสี). บอกไฟล์ + วิธีเทสแต่ละจุด." },
+          { "sceneId": "partA2", "notes": "G4 กระดิ่ง (นับ unread) · G5 progress (% approved/total) · G6 รายงาน (completionRate). G2/G6 อยู่ backend." },
+          { "sceneId": "codeexample", "notes": "โชว์ตัวอย่างเติม TODO(G1): เปลี่ยน return [] เป็น filter. ชี้บรรทัด focus. ย้ำว่าทุก TODO ทำแนวเดียวกัน." },
+          { "sceneId": "meme1", "notes": "พักอารมณ์. มุก: บางทีแก้เองเร็วกว่ารอ AI — สอนให้รู้จักเลือกว่าเมื่อไหร่ใช้ AI เมื่อไหร่ทำเอง." },
+          { "sceneId": "partB", "notes": "Part B extensions แข่ง: Easy 5-10 / Medium 10-20 / Hard 20-30. cap 30 + คูณคุณภาพ. เลือกตามทีมไหว." },
+          { "sceneId": "aiethics", "notes": "กติกา AI: เขียน AI Usage Note ทุก PR (3 บรรทัด). บททดสอบ: สุ่มชี้โค้ดถามทำไม ตอบได้=ผ่าน, copy ลอยๆ=0." },
+          { "sceneId": "grading", "notes": "คะแนน 100: Required 40 + Extensions 30 + Code quality 10 + Demo/AI ethics 20. จาก scoring-sheet.md จริง." },
+          { "sceneId": "recap", "notes": "เช็กลิสต์ก่อนเริ่ม: setup ครบ, เติม G1-G6, หยิบ extension, แนบ AI note + เตรียมอธิบาย. ปิดคอร์ส เริ่มแข่ง." }
+        ]
+      }
+        </script>
+      </hyperframes-slideshow>
+    </div>
+    <script>
+      function focusDeck(){ var s=document.querySelector('hyperframes-slideshow'); if(s) s.focus(); }
+      setTimeout(focusDeck, 700);
+      document.querySelector('.stage').addEventListener('click', focusDeck);
+      (function(){
+        var N = 12, i = 0;
+        var bar = document.getElementById('pbar'), cnt = document.getElementById('pcount');
+        function render(){ bar.style.width = ((i+1)/N*100) + '%'; cnt.textContent = (i+1) + ' / ' + N; }
+        var NEXT = { 'ArrowRight':1, ' ':1, 'Spacebar':1, 'PageDown':1 };
+        var PREV = { 'ArrowLeft':1, 'Backspace':1, 'PageUp':1 };
+        window.addEventListener('keydown', function(e){
+          if (NEXT[e.key]) { i = Math.min(N-1, i+1); render(); }
+          else if (PREV[e.key]) { i = Math.max(0, i-1); render(); }
+          else if (e.key === 'Home') { i = 0; render(); }
+          else if (e.key === 'End') { i = N-1; render(); }
+        }, true);
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "pnu-slides-winona-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.6.121 preview",
+    "present": "npx --yes serve -l 4173 .",
+    "check": "npx --yes hyperframes@0.6.121 lint && npx --yes hyperframes@0.6.121 validate",
+    "snapshot": "npx --yes hyperframes@0.6.121 snapshot",
+    "render": "npx --yes hyperframes@0.6.121 render -o winona-profile.mp4"
+  }
+}

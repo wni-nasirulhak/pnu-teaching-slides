@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="th" style="--accent: #6366f1; --accent-2: #22d3ee; --accent-soft: rgba(99,102,241,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>00 · ภาพรวมคอร์ส — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="91" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-cap" /></svg>PNU · CS/IT ปี 3–4 · ภาคเรียน 1/2568</div>
+        <h1 class="headline">สร้าง <span class="hl">Student Project Tracker</span><br />ด้วย AI</h1>
+        <p class="sub">เรียนทำซอฟต์แวร์จริง ตั้งแต่ออกแบบฐานข้อมูลถึงหน้าจอ — โดยใช้ AI เป็นผู้ช่วยอย่าง<b>เข้าใจ</b></p>
+        <div class="footer"><span class="dot"></span> คอร์สพัฒนาระบบติดตามโปรเจคนักศึกษา</div>
+        <div class="quip">โค้ดไม่ได้ยากหรอก ที่ยากคือตอนอธิบายให้อาจารย์ฟัง 😅</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 2 · จบคอร์สได้อะไร ════════ -->
+      <div id="goal" class="scene clip" data-composition-id="goal" data-start="8" data-duration="9" data-label="จบคอร์สได้อะไร">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-target" /></svg>เป้าหมาย</div>
+        <h1 class="headline sm">จบคอร์ส คุณจะมีระบบ <span class="hl">full-stack</span> ที่ใช้งานได้จริง</h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-layout" /></svg>เข้าใจสถาปัตยกรรม frontend / backend / database แยกชั้น</li>
+          <li><svg class="ic"><use href="#ic-server" /></svg>เขียน REST API + ฐานข้อมูล + ระบบ login ที่ปลอดภัยได้</li>
+          <li><svg class="ic"><use href="#ic-sparkles" /></svg>ใช้ AI ช่วยเขียนโค้ดเป็น — และอธิบายโค้ดของตัวเองได้ทุกบรรทัด</li>
+        </ul>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">เป้าหมายจริง</div><div class="body">ไม่ใช่ "ส่งงานให้ผ่าน" แต่คือ <b>เปิดโค้ดบรรทัดไหนก็เล่าได้ว่ามันทำอะไร</b></div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 3 · สร้างอะไร ════════ -->
+      <div id="product" class="scene clip" data-composition-id="product" data-start="17" data-duration="8" data-label="สร้างอะไร">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>เราจะสร้างอะไร</div>
+        <h1 class="headline">ระบบที่อาจารย์เปิดมาแล้วเห็นทันที<br />ว่าแต่ละกลุ่ม <span class="hl">"อยู่ขั้นไหน"</span></h1>
+        <p class="sub">โครงงานจบ / ปริญญานิพนธ์ / สหกิจ ที่เดินเป็นลำดับขั้น — อาจารย์ตรวจและอนุมัติทีละ stage</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">"ถึงไหนแล้ว" — คำถามที่อาจารย์ที่ปรึกษาถามวันละ 40 รอบ</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 4 · หัวใจ: stage ════════ -->
+      <div id="stages" class="scene clip" data-composition-id="stages" data-start="25" data-duration="9" data-label="หัวใจ Stage">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-target" /></svg>หัวใจของระบบ</div>
+        <h1 class="headline sm">ทุกโปรเจคมีสถานะเดียว — ตอบว่า "ตอนนี้<span class="hl">อยู่ขั้นไหน</span>"</h1>
+        <div class="chips">
+          <div class="chip s0"><svg class="ic"><use href="#ic-circle" /></svg>NOT_STARTED · ยังไม่ถึง</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-loader" /></svg>IN_PROGRESS · กำลังทำ</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-upload" /></svg>SUBMITTED · รอตรวจ</div>
+          <div class="chip s3"><svg class="ic"><use href="#ic-check" /></svg>APPROVED · ผ่าน</div>
+          <div class="chip s4"><svg class="ic"><use href="#ic-revise" /></svg>NEEDS_REVISION · ตีกลับ</div>
+        </div>
+        <div class="footer"><span class="dot"></span> State machine — เรียนละเอียดในบท 06</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 5 · MEME · เข้าสาขาคอม ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="34" data-duration="7" data-label="มีม: เข้าสาขาคอม">
+        <div class="memetag">// พักเบรกแป๊บ</div>
+        <img class="memeimg" alt="รุ่นน้องอยากเรียนคอมเพราะไม่ชอบเลข แต่โดนวิชาคำนวณไล่" data-meme="เมื่อรุ่นน้องอยากเรียนสาขาคอม - แบฮัน.jpg" />
+        <div class="memecap">ทุกคันที่ไล่รุ่นพี่อยู่ — คอร์สนี้จะพาผ่านทีละบท <span class="tag">เริ่ม!</span></div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 6 · เครื่องมือ ════════ -->
+      <div id="tools" class="scene clip" data-composition-id="tools" data-start="41" data-duration="9" data-label="เครื่องมือ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-wrench" /></svg>เครื่องมือ</div>
+        <h1 class="headline sm">โค้ดด้วย stack ที่ใช้ใน<span class="hl">บริษัทจริง</span></h1>
+        <div class="grid2">
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-code" /></svg></div>
+            <div class="tag">ฝั่งโค้ด</div>
+            <h3>React · Express · Prisma</h3>
+            <p>Vite + React (หน้าจอ) · Express API · SQLite ผ่าน Prisma ORM · JWT auth · Docker</p>
+          </div>
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-bot" /></svg></div>
+            <div class="tag">ฝั่ง AI</div>
+            <h3>Claude · Windsurf · Antigravity</h3>
+            <p>ใช้ AI ช่วยตั้งแต่ออกแบบ เขียน ดีบั๊ก ถึงรีวิว — เปลี่ยนเครื่องมือตามระดับการเรียน</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> ติดตั้งจริงในบท 02</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 7 · โค้ดจริง (codewin) ════════ -->
+      <div id="code" class="scene clip" data-composition-id="code" data-start="50" data-duration="9" data-label="โค้ดจริง">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>หัวใจในโค้ดจริง</div>
+        <h1 class="headline sm">5 สถานะนั้น = <span class="hl">object เดียว</span> ในโค้ดจริง</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/src/constants.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="c">// สถานะถัดไปที่อนุญาตของแต่ละ stage</span></span><span class="row"><span class="k">export const</span> <span class="ty">STAGE_TRANSITIONS</span> <span class="op">=</span> {</span><span class="row">  NOT_STARTED<span class="op">:</span>    [<span class="s">"IN_PROGRESS"</span>],</span><span class="row">  IN_PROGRESS<span class="op">:</span>    [<span class="s">"SUBMITTED"</span>],</span><span class="row focus">  SUBMITTED<span class="op">:</span>      [<span class="s">"APPROVED"</span>, <span class="s">"NEEDS_REVISION"</span>],  <span class="c">// ← แตก 2 ทาง</span></span><span class="row">  NEEDS_REVISION<span class="op">:</span> [<span class="s">"IN_PROGRESS"</span>, <span class="s">"SUBMITTED"</span>],</span><span class="row">  APPROVED<span class="op">:</span>       [],          <span class="c">// ขั้นสุดท้าย</span></span><span class="row">}</span></pre>
+        </div>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div><div class="lbl">ลอง prompt นี้กับ AI</div><div class="body">"เขียน canTransition() ที่ใช้ STAGE_TRANSITIONS ข้างบน + เทสต์ครบทุกเคส"</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> โค้ดจริงจาก repo pnu-project-tracker</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 8 · AI ตามระดับ ════════ -->
+      <div id="ailevels" class="scene clip" data-composition-id="ailevels" data-start="59" data-duration="8" data-label="AI ตามระดับ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-bot" /></svg>วิธีใช้ AI</div>
+        <h1 class="headline sm">AI เปลี่ยนบทบาท<span class="hl">ตามระดับ</span> — ไม่ใช่ตัวเดียวตลอด</h1>
+        <div class="grid2">
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-code" /></svg></div>
+            <div class="tag">ปี 3 · Pair Programmer</div>
+            <h3>AI ช่วยพิมพ์ทีละบรรทัด</h3>
+            <p>autocomplete + ถาม-ตอบ · เราตัดสินใจ accept / reject เอง · เน้น prompt ให้เป็น</p>
+          </div>
+          <div class="iconcard amber">
+            <div class="ichead"><svg class="ic"><use href="#ic-sparkles" /></svg></div>
+            <div class="tag">ปี 4 · Agentic Assistant</div>
+            <h3>AI วางแผน เขียน รันเทสเอง</h3>
+            <p>สั่งระดับ feature → ดู plan → approve → review output · workflow แบบบริษัทจริง</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> เจาะลึกในบท 10–11</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 9 · กติกา ════════ -->
+      <div id="rules" class="scene clip" data-composition-id="rules" data-start="67" data-duration="8" data-label="กติกา">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>กติกาของคอร์ส</div>
+        <h1 class="headline sm">ใช้ AI ได้เต็มที่ — แต่ต้อง<span class="hl">อธิบายได้</span></h1>
+        <div class="flow">
+          <div class="node">อาจารย์ทำ Starter</div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node">นักศึกษาต่อ feature</div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">Review &amp; Justify ก่อน merge</div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">กับดัก</div><div class="body">ก๊อปโค้ด AI มาส่งโดย<b>อธิบายไม่ได้</b> = ไม่ผ่าน · ต้องบอกได้ว่า AI suggest อะไร เราเลือกอะไร ทำไม</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> จริยธรรม AI — บท 09</div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 10 · MEME · อธิบายโค้ด AI ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="75" data-duration="7" data-label="มีม: อธิบายโค้ด AI">
+        <div class="memetag">// เรื่องจริงที่เจอทุกเทอม</div>
+        <img class="memeimg" alt="ไล่ดูโค้ดที่ AI เขียน เยี่ยมมาก แต่อธิบายทีละบรรทัดไม่ได้" data-meme="เมื่อไล่ดูโค้ดที่ Ai เขียนให้.jpg" />
+        <div class="memecap">นี่แหละกติกาข้อเดียวของคอร์ส 👆 <span class="tag">review &amp; justify</span></div>
+        <div class="pageno">00</div>
+      </div>
+
+      <!-- ════════ 11 · เส้นทาง ════════ -->
+      <div id="roadmap" class="scene clip" data-composition-id="roadmap" data-start="82" data-duration="9" data-label="เส้นทางคอร์ส">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>เส้นทาง 12 บท</div>
+        <h1 class="headline sm">จากศูนย์ ถึง<span class="hl">ระบบที่รันได้</span></h1>
+        <div class="roadmap">
+          <div class="rm"><div class="n">01</div><div class="t">รู้จักโปรเจค</div></div>
+          <div class="rm"><div class="n">02</div><div class="t">ติดตั้งเครื่องมือ</div></div>
+          <div class="rm"><div class="n">03</div><div class="t">สถาปัตยกรรม</div></div>
+          <div class="rm"><div class="n">04</div><div class="t">ฐานข้อมูล</div></div>
+          <div class="rm"><div class="n">05</div><div class="t">Auth &amp; Security</div></div>
+          <div class="rm"><div class="n">06</div><div class="t">Backend API</div></div>
+          <div class="rm"><div class="n">07</div><div class="t">Frontend React</div></div>
+          <div class="rm"><div class="n">08</div><div class="t">Prompt ให้เป็น</div></div>
+          <div class="rm"><div class="n">09</div><div class="t">จริยธรรม AI</div></div>
+          <div class="rm"><div class="n">10</div><div class="t">Workflow &amp; ส่งงาน</div></div>
+          <div class="rm"><div class="n">11</div><div class="t">Lab: เทียบ AI</div></div>
+          <div class="rm star"><div class="n">★</div><div class="t">ระบบที่รันได้จริง</div></div>
+        </div>
+        <div class="quip">บทที่ 12 ไม่มี เพราะบทที่ 12 คือโปรเจคของคุณเอง 🚀</div>
+        <div class="pageno">00</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค คอร์สนี้เราไม่ได้เรียนแค่คำสั่งหรือไลบรารีแยกชิ้น แต่จะสร้างระบบจริงหนึ่งตัวตั้งแต่ต้นจนจบ ชื่อว่า Student Project Tracker เป้าหมายคือพอเรียนจบแล้วทุกคนต้องเห็นภาพทั้งระบบ และต้องอธิบายได้ว่าแต่ละส่วนทำงานร่วมกันยังไง\nCue: ชี้ชื่อคอร์สและย้ำคำว่า ระบบจริง"
+                      },
+                      {
+                              "sceneId": "goal",
+                              "notes": "Script: ตลอดคอร์สนี้เราจะไล่จากภาพรวมระบบ ไปฐานข้อมูล ไป auth ไป API ไป frontend แล้วปิดท้ายด้วยการใช้ AI ให้เป็นแบบมืออาชีพ ประเด็นสำคัญไม่ได้มีแค่ให้ AI ช่วยเขียนได้ แต่ต้อง review เป็น และอธิบายสิ่งที่ AI ช่วยเขียนให้ได้ด้วย\nCue: ไล่หัวข้อจากต้นน้ำไปปลายน้ำ"
+                      },
+                      {
+                              "sceneId": "product",
+                              "notes": "Script: ทีนี้ระบบที่เราจะทำแก้ปัญหาจริงของอาจารย์ที่ปรึกษา คือไม่รู้ว่าตอนนี้แต่ละกลุ่มทำโปรเจคไปถึงไหนแล้ว งานส่วนใหญ่กระจายอยู่ในแชต ในไฟล์ และในความจำของคน มันทำให้ตามงานยากและไม่มีภาพรวม\nCue: เน้นโจทย์ว่า กลุ่มไหนถึงไหน"
+                      },
+                      {
+                              "sceneId": "stages",
+                              "notes": "Script: เดี๋ยวเราจะแก้ปัญหานี้ด้วยการทำ stage pipeline ให้โปรเจคทุกกลุ่มเดินตามลำดับขั้นเหมือนกัน แต่ละขั้นมีสถานะว่ากำลังทำ ส่งแล้ว ผ่าน หรือโดนตีกลับ ตรงนี้ก็คือแกนของทั้งระบบ เพราะทั้งหน้าจอ ทั้งฐานข้อมูล และทั้ง API จะหมุนรอบแนวคิดนี้\nCue: ชี้ flow ทำ → ส่ง → ผ่าน/ตีกลับ"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: สไลด์นี้เอาไว้พักอารมณ์นิดหนึ่ง แต่ใจความคือการเรียนสายคอมไม่ได้จบที่เขียนโค้ดได้อย่างเดียว เราต้องจัดการความซับซ้อนของงานจริงด้วย เพราะงั้นหลังจากขำเสร็จ เดี๋ยวเราจะกลับเข้าเรื่องเครื่องมือที่ช่วยให้ทำงานเป็นระบบขึ้น\nCue: ปล่อยห้องหัวเราะสั้นๆ แล้วดึงกลับ"
+                      },
+                      {
+                              "sceneId": "tools",
+                              "notes": "Script: เหตุผลหนึ่งที่โปรเจคนี้สอนง่าย คือเราแยก frontend ออกจาก backend ชัดเจน แบบนี้ทำให้เข้าใจ separation of concerns และยังแบ่งงานกันในกลุ่มได้ง่ายขึ้นด้วย คนหนึ่งดูหน้าจอ คนหนึ่งดูกฎธุรกิจ คนหนึ่งดูฐานข้อมูลก็ยังคุยกันรู้เรื่อง\nCue: เน้นคำว่า separation of concerns"
+                      },
+                      {
+                              "sceneId": "code",
+                              "notes": "Script: ถึงระบบจะดูใหญ่ แต่หัวใจของมันคือกฎง่ายๆ ไม่กี่ข้อใน state machine อย่างเช่นสถานะ SUBMITTED ไม่ได้ไปได้ทางเดียว แต่อาจถูก APPROVED หรือโดนตีกลับเป็น NEEDS_REVISION ก็ได้ นี่คือเหตุผลที่เราต้องเก็บกฎไว้ในโค้ดให้ชัด ไม่ปล่อยให้เดาเอา\nCue: ชี้บรรทัดที่แตกจาก SUBMITTED"
+                      },
+                      {
+                              "sceneId": "ailevels",
+                              "notes": "Script: ถ้าเป็นปี 3 ผมจะให้ใช้ AI แบบคุมมือ คือช่วยคิด ช่วยอธิบาย ช่วย review แต่เรายังพิมพ์เองเยอะ ปี 4 จะขยับไปแบบ agentic มากขึ้น คือให้มันช่วยวางแผน ช่วยแก้หลายไฟล์ แต่คนยังต้องคุมแผนและคุมผลลัพธ์อยู่เหมือนเดิม\nCue: เทียบปี 3 กับปี 4 ให้ชัด"
+                      },
+                      {
+                              "sceneId": "rules",
+                              "notes": "Script: กติกาหลักของคอร์สนี้คือ Review and Justify ถ้า AI เสนออะไรมา เราต้องบอกได้ว่าเราเลือกอะไร และเลือกเพราะอะไร กับดักที่ผมกันหนักที่สุดคือโค้ดที่รันได้แต่เจ้าของงานอธิบายไม่ได้ ถ้าเป็นแบบนั้นเท่ากับยังไม่ได้เรียนรู้อะไรจริง\nCue: เน้นคำว่า review และ justify"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้ใช้สรุปกติกาได้ดีเลย คือ AI อาจช่วยเขียนได้เร็วมาก แต่ความรับผิดชอบไม่ได้ย้ายไปอยู่ที่มัน คนส่งงานยังเป็นเราอยู่ เพราะงั้นสิ่งที่ต้องมีเสมอคือความเข้าใจ ไม่ใช่แค่ output\nCue: ผูกมุกกลับเข้ากติกา"
+                      },
+                      {
+                              "sceneId": "roadmap",
+                              "notes": "Script: ทั้งหมดนี้คือ roadmap 12 บทของคอร์ส จากบทแรกที่เข้าใจโจทย์ ไปจนถึงบทสุดท้ายที่เทียบการใช้ AI จริงในแล็บ ปลายทางของเราไม่ใช่สไลด์สวยๆ แต่คือระบบที่รันได้จริง และทีมที่อธิบายงานตัวเองได้จริง\nCue: กวาดภาพรวมทั้ง 12 บท"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

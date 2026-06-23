@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="th" style="--accent: #f59e0b; --accent-2: #fbbf24; --accent-soft: rgba(245,158,11,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>04 · ฐานข้อมูล & Data Model — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="75" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-database" /></svg>บทที่ 04 · ฐานข้อมูล</div>
+        <h1 class="headline">ออกแบบ <span class="hl">ฐานข้อมูล</span><br />ด้วย Prisma</h1>
+        <p class="sub">ข้อมูลเก็บที่ไหน · มีตารางอะไรบ้าง · ตารางไหนคือ<b>หัวใจ</b>ของทั้งระบบ</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">ออกแบบตารางผิดวันนี้ = ปวดหัวไปทั้งโปรเจค</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 2 · ทำไม SQLite + Prisma ════════ -->
+      <div id="whyprisma" class="scene clip" data-composition-id="whyprisma" data-start="8" data-duration="8" data-label="ทำไม Prisma">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-wrench" /></svg>เครื่องมือ</div>
+        <h1 class="headline sm">เขียน schema เป็น<span class="hl">โค้ด</span> ไม่ใช่ SQL ดิบ</h1>
+        <div class="grid2">
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-database" /></svg></div>
+            <div class="tag">SQLite</div>
+            <h3>ไฟล์เดียว เบา</h3>
+            <p>ไม่ต้องตั้ง DB server · เหมาะกับการเรียน · ขึ้น Postgres ทีหลังได้</p>
+          </div>
+          <div class="iconcard amber">
+            <div class="ichead"><svg class="ic"><use href="#ic-code" /></svg></div>
+            <div class="tag">Prisma · ORM</div>
+            <h3>schema → ตารางจริง</h3>
+            <p>นิยามตารางเป็นโค้ด · auto-complete · กันพิมพ์ผิด · migrate ให้อัตโนมัติ</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> schema.prisma คือแหล่งความจริงเดียว</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 3 · ตารางหลัก ════════ -->
+      <div id="entities" class="scene clip" data-composition-id="entities" data-start="16" data-duration="9" data-label="ตารางหลัก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>ตารางในระบบ</div>
+        <h1 class="headline sm">9 ตารางหลัก — ตัวไหนคือ<span class="hl">หัวใจ</span></h1>
+        <div class="chips">
+          <div class="chip s0"><svg class="ic"><use href="#ic-users" /></svg>users</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-book" /></svg>academic_terms</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-flag" /></svg>stages</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-layout" /></svg>projects</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-users" /></svg>project_members</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-target" /></svg>project_stages ★</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-upload" /></svg>submissions</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-chat" /></svg>feedback</div>
+          <div class="chip s0"><svg class="ic"><use href="#ic-alert" /></svg>notifications</div>
+        </div>
+        <div class="footer"><span class="dot"></span> ตัวที่ไฮไลต์ = หัวใจของระบบ</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 4 · ตารางหัวใจ ════════ -->
+      <div id="core" class="scene clip" data-composition-id="core" data-start="25" data-duration="9" data-label="ตารางหัวใจ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-target" /></svg>ตารางหัวใจ</div>
+        <h1 class="headline sm"><span class="hl">project_stages</span> = โปรเจค × ขั้น = สถานะ</h1>
+        <p class="sub">หนึ่งแถวต่อ "โปรเจคหนึ่ง ในขั้นหนึ่ง" — เก็บ status, startedAt, submittedAt, approvedAt, deadline</p>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-layout" /></svg>มีตารางนี้ → ทำ progress bar และ Kanban ได้ทันที</li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg>เปลี่ยน status ของแถวนี้ = การเดินของ state machine ทั้งระบบ</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> โปรเจค 1 อัน + 7 ขั้น = 7 แถว</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 5 · schema จริง (codewin) ════════ -->
+      <div id="schema" class="scene clip" data-composition-id="schema" data-start="34" data-duration="9" data-label="schema">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>schema.prisma</div>
+        <h1 class="headline sm">หน้าตา model <span class="hl">จริง</span> ในโปรเจค</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/prisma/schema.prisma</span>
+            <span class="lang">prisma</span>
+          </div>
+<pre><span class="row"><span class="k">model</span> <span class="ty">ProjectStage</span> {</span><span class="row">  id          <span class="ty">Int</span>       <span class="f">@id</span> <span class="f">@default</span>(<span class="f">autoincrement</span>())</span><span class="row">  projectId   <span class="ty">Int</span></span><span class="row">  stageId     <span class="ty">Int</span></span><span class="row focus">  status      <span class="ty">String</span>    <span class="f">@default</span>(<span class="s">"NOT_STARTED"</span>)  <span class="c">// 5 สถานะ</span></span><span class="row">  submittedAt <span class="ty">DateTime?</span></span><span class="row">  approvedAt  <span class="ty">DateTime?</span></span><span class="row">  deadline    <span class="ty">DateTime?</span></span><span class="row">  project     <span class="ty">Project</span> <span class="f">@relation</span>(fields<span class="op">:</span> [projectId], references<span class="op">:</span> [id])</span><span class="row">  stage       <span class="ty">Stage</span>   <span class="f">@relation</span>(fields<span class="op">:</span> [stageId], references<span class="op">:</span> [id])</span><span class="row">  <span class="f">@@unique</span>([projectId, stageId])  <span class="c">// กันขั้นซ้ำในโปรเจคเดียว</span></span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> SQLite ไม่มี enum → ใช้ String + กฎในโค้ด</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 6 · ความสัมพันธ์ ════════ -->
+      <div id="relations" class="scene clip" data-composition-id="relations" data-start="43" data-duration="8" data-label="ความสัมพันธ์">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>ความสัมพันธ์</div>
+        <h1 class="headline sm">ตารางเชื่อมกัน<span class="hl">ยังไง</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-users" /></svg>อาจารย์ 1 คน → ดูแลได้หลายโปรเจค (one-to-many)</li>
+          <li><svg class="ic"><use href="#ic-layout" /></svg>โปรเจค 1 อัน → มีหลายสมาชิก ผ่าน project_members · รองรับกลุ่ม</li>
+          <li><svg class="ic"><use href="#ic-branch" /></svg>โปรเจค × stage → หลาย project_stages (many-to-many ผ่านตารางกลาง)</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> Prisma จัดการ foreign key ให้อัตโนมัติ</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 7 · MEME · ลืมเขียน WHERE ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="51" data-duration="7" data-label="มีม: ลืม WHERE">
+        <div class="memetag">// เรื่องจริงของชาว DB</div>
+        <img class="memeimg" alt="หน้าซึมเพราะรัน query ลืมใส่ WHERE แล้วโดนทั้งตาราง" data-meme="ซึมเพราะลืมเขียน where.jpg" />
+        <div class="memecap">relations ออกแบบสวยแค่ไหน ก็แพ้ query ที่ลืม WHERE <span class="tag">เขียน where ก่อนรันเสมอ</span></div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 8 · migrate & seed ════════ -->
+      <div id="migrate" class="scene clip" data-composition-id="migrate" data-start="58" data-duration="9" data-label="migrate & seed">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-server" /></svg>จาก schema สู่ DB จริง</div>
+        <h1 class="headline sm">2 คำสั่ง แล้วมี<span class="hl">ข้อมูลตัวอย่าง</span></h1>
+        <div class="flow">
+          <div class="node">เขียน schema</div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s1">prisma migrate dev<small>สร้างตารางจริง</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">npm run db:seed<small>ใส่ข้อมูลตัวอย่าง</small></div>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">seed มีอะไร</div><div class="body">อาจารย์ 1, นักศึกษา 3, โปรเจคตัวอย่าง 2, stages ครบ 7 — <b>พร้อมทดสอบทันที</b></div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> migrate = เวอร์ชันคุมโครงสร้าง DB</div>
+        <div class="pageno">04</div>
+      </div>
+
+      <!-- ════════ 9 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="67" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-database" /></svg>SQLite + Prisma → เขียน schema เป็นโค้ด แล้ว migrate</li>
+          <li><svg class="ic"><use href="#ic-target" /></svg>project_stages คือตารางหัวใจ — 1 แถว = สถานะของ 1 ขั้น</li>
+          <li><svg class="ic"><use href="#ic-lock" /></svg>@@unique กันข้อมูลซ้ำ — กฎสำคัญอยู่ใน schema</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 05 Auth &amp; Security</div>
+        <div class="quip">ตารางดี โค้ดที่เหลือง่ายขึ้นครึ่งหนึ่ง 🗄️</div>
+        <div class="pageno">04</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค บทนี้คือพิมพ์เขียวข้อมูลของทั้งระบบ ถ้า data model ออกแบบดี เราจะ query ง่าย เขียนกฎง่าย และลด bug จากข้อมูลซ้ำหรือข้อมูลไม่ครบได้ตั้งแต่ต้น\nCue: เน้นคำว่า blueprint"
+                      },
+                      {
+                              "sceneId": "whyprisma",
+                              "notes": "Script: เราใช้ SQLite เพราะเบาและเหมาะกับงานสอน ไม่ต้องตั้ง database server เพิ่ม ส่วน Prisma ช่วยให้เราเขียน schema เป็นโค้ดชัดๆ แล้ว generate migration ได้ ลดการพิมพ์ SQL แบบเสี่ยงพลาดในช่วงเริ่มต้น\nCue: เทียบ SQLite กับ Prisma ว่าตอบโจทย์คนละชั้น"
+                      },
+                      {
+                              "sceneId": "entities",
+                              "notes": "Script: ในระบบนี้มีหลายตาราง แต่ไม่ต้องจำทุกตัวพร้อมกัน ให้มองว่ามันมี users, projects, members, stages และตารางที่เชื่อมทุกอย่างเข้าด้วยกันคือ project_stages ตรงนี้ก็คือหัวใจของระบบติดตามความคืบหน้า\nCue: หยุดสายตาที่ `project_stages`"
+                      },
+                      {
+                              "sceneId": "core",
+                              "notes": "Script: แนวคิดสำคัญคือหนึ่งแถวใน project_stages แทนโปรเจคหนึ่งตัวใน stage หนึ่งขั้น พอ status ของแถวนั้นเปลี่ยน ระบบก็รู้ว่าความคืบหน้าของโปรเจคเปลี่ยน ไม่ต้องสร้างโครงข้อมูลซับซ้อนเกินกว่านี้\nCue: ย้ำ one row = one project in one stage"
+                      },
+                      {
+                              "sceneId": "schema",
+                              "notes": "Script: เวลาเปิด schema จริง อยากให้ลองดูสองอย่างเป็นพิเศษ คือ field `status` ที่เก็บ state ปัจจุบัน และ `@@unique` ที่กันไม่ให้โปรเจคเดียวมี stage เดียวกันซ้ำหลายแถว ข้อจำกัดแบบนี้ทำให้ฐานข้อมูลช่วยกัน bug ให้เราตั้งแต่ชั้นล่าง\nCue: ชี้ `status` กับ `@@unique`"
+                      },
+                      {
+                              "sceneId": "relations",
+                              "notes": "Script: ความสัมพันธ์หลักมีสามชุด คือ advisor หนึ่งคนดูหลายโปรเจค โปรเจคหนึ่งมีหลายสมาชิก และโปรเจคเชื่อมกับหลาย stage ผ่านตารางกลาง ถ้าเห็น relation สามชุดนี้ชัด เวลาจะ query รายงานหรือดึง dashboard จะเริ่มเดาทางออกถูก\nCue: ไล่ relation จากคนไปงาน"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ลืมเขียน WHERE เป็นคำเตือนคลาสสิกของคนทำฐานข้อมูลว่า query ผิดคำเดียวผลเสียอาจกว้างมาก เพราะงั้นก่อนพูดถึง migration หรือ seed เราต้องเคารพข้อมูลและระวังการแก้ทั้งชุด\nCue: ใช้มุกเตือนเรื่อง query discipline"
+                      },
+                      {
+                              "sceneId": "migrate",
+                              "notes": "Script: หลังจากออกแบบ schema แล้ว เราจะใช้ `prisma migrate dev` สร้างตารางจริง และใช้ seed เติมข้อมูลตัวอย่างเพื่อให้เริ่มทดสอบระบบได้เร็ว ขั้นตอนนี้สำคัญมากในงานกลุ่ม เพราะมันทำให้ทุกคนเริ่มจากฐานข้อมูลมุมมองเดียวกัน\nCue: ชี้สองคำสั่งหลัก"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ บทนี้คือเราใช้ Prisma กับ SQLite เพื่อให้เริ่มง่าย ตารางหัวใจคือ project_stages และข้อจำกัดอย่าง `@@unique` ช่วยรักษาความถูกต้องของข้อมูล จากนี้พอมีคนใช้งานระบบแล้ว เราต้องรู้ว่าเขาเป็นใครและทำอะไรได้บ้าง\nCue: โยงเข้าสู่ auth"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

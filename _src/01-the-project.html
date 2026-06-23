@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="th" style="--accent: #22d3ee; --accent-2: #38bdf8; --accent-soft: rgba(34,211,238,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>01 · รู้จัก Tracker — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="81" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>บทที่ 01 · รู้จักระบบ</div>
+        <h1 class="headline">รู้จัก <span class="hl">Student Project Tracker</span></h1>
+        <p class="sub">ระบบนี้คืออะไร · ใครใช้บ้าง · โครงงานเดินเป็น<b>ลำดับขั้น</b>ยังไง</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">ระบบทั้งคอร์สสรุปได้ใน 1 ประโยค: "กลุ่มไหนถึงไหนแล้ว"</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 2 · ปัญหา ════════ -->
+      <div id="problem" class="scene clip" data-composition-id="problem" data-start="8" data-duration="9" data-label="ปัญหา">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-alert" /></svg>ปัญหา</div>
+        <h1 class="headline">อาจารย์ไม่รู้ว่าแต่ละกลุ่ม<br /><span class="hl">"ตอนนี้ถึงไหนแล้ว"</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-users" /></svg>หลายกลุ่มพร้อมกัน — จำไม่ไหวว่าใครติดตรงไหน</li>
+          <li><svg class="ic"><use href="#ic-upload" /></svg>งานส่งกระจัดกระจาย ไลน์ อีเมล ไดรฟ์ ตามยาก</li>
+          <li><svg class="ic"><use href="#ic-layout" /></svg>ไม่มีที่เดียวที่เห็น "ภาพรวมความคืบหน้า" ทั้งหมด</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ทำไมต้องมีระบบนี้</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 3 · MEME · ทำเสร็จแต่ไม่ตอบโจทย์ ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="17" data-duration="7" data-label="มีม: ทำเสร็จแต่ไม่ตอบโจทย์">
+        <div class="memetag">// สร้างไปทำไม</div>
+        <img class="memeimg" alt="จ้างทำเว็บขายของแต่สุดท้ายขายไม่ได้ — สร้างเสร็จแต่ไม่ตอบโจทย์" data-meme="จ้างทำเว็ปขายของ แต่ขายไม่ได้.jpg" />
+        <div class="memecap">ระบบสวยแค่ไหน ถ้าไม่ตอบ "กลุ่มไหนถึงไหน" ก็เปล่าประโยชน์ <span class="tag">เริ่มจากโจทย์เสมอ</span></div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 4 · ทางแก้ ════════ -->
+      <div id="solution" class="scene clip" data-composition-id="solution" data-start="24" data-duration="8" data-label="ทางแก้">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-target" /></svg>ทางแก้</div>
+        <h1 class="headline sm">ที่เดียว เห็นทุกกลุ่ม ว่าอยู่ <span class="hl">stage</span> ไหน</h1>
+        <p class="sub">โครงงานเดินเป็นลำดับขั้น (<b>linear pipeline</b>) · แต่ละกลุ่มมีสถานะปัจจุบันเสมอ · อาจารย์ตรวจและอนุมัติทีละขั้น</p>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-flag" /></svg>โครงงาน 1 อัน = ชุดของ stage ที่เดินทีละขั้น</li>
+          <li><svg class="ic"><use href="#ic-check" /></svg>ผ่านขั้นนี้ → เลื่อนไปขั้นถัดไปอัตโนมัติ</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> แนวคิดหลัก: stage pipeline</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 5 · บทบาท 4 แบบ ════════ -->
+      <div id="roles" class="scene clip" data-composition-id="roles" data-start="32" data-duration="9" data-label="บทบาท">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-users" /></svg>ผู้ใช้ 4 บทบาท</div>
+        <h1 class="headline sm">ใครทำอะไรได้บ้าง</h1>
+        <div class="grid2">
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-cap" /></svg></div>
+            <div class="tag">Advisor · อาจารย์</div>
+            <h3>ตรวจ &amp; อนุมัติ</h3>
+            <p>เห็นทุกโปรเจคที่ดูแล · ตรวจงานแต่ละ stage · ผ่าน/ตีกลับ + เขียน feedback · ตั้ง deadline</p>
+          </div>
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-upload" /></svg></div>
+            <div class="tag">Student · นักศึกษา</div>
+            <h3>ส่ง &amp; อัปเดต</h3>
+            <p>เห็น stage ปัจจุบันของตัวเอง · ส่งงาน/แนบไฟล์ · อ่าน feedback · เห็น deadline</p>
+          </div>
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-users" /></svg></div>
+            <div class="tag">Group · กลุ่ม</div>
+            <h3>ทำงานร่วมกัน</h3>
+            <p>หลายคน = 1 โปรเจค ผ่าน project_members · แชร์ stage และ deadline เดียวกัน</p>
+          </div>
+          <div class="iconcard amber">
+            <div class="ichead"><svg class="ic"><use href="#ic-wrench" /></svg></div>
+            <div class="tag">Admin</div>
+            <h3>จัดการระบบ</h3>
+            <p>จัดการ user · ภาคเรียน · stage template · จับคู่อาจารย์–นักศึกษา</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> Role-based access — บท 05</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 6 · 7 stages (chips) ════════ -->
+      <div id="stages7" class="scene clip" data-composition-id="stages7" data-start="41" data-duration="9" data-label="7 ขั้น">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>Stage template เริ่มต้น</div>
+        <h1 class="headline sm">โครงงานเดิน <span class="hl">7 ขั้น</span> เป็นลำดับ</h1>
+        <div class="chips">
+          <div class="chip s1"><svg class="ic"><use href="#ic-bulb" /></svg>1 · เสนอหัวข้อ</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-book" /></svg>2 · ทบทวนวรรณกรรม</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-layout" /></svg>3 · วิเคราะห์และออกแบบ</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-code" /></svg>4 · พัฒนาระบบ</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-check" /></svg>5 · ทดสอบระบบ</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-book" /></svg>6 · จัดทำรายงาน</div>
+          <div class="chip s3"><svg class="ic"><use href="#ic-cap" /></svg>7 · นำเสนอ / สอบป้องกัน ★</div>
+        </div>
+        <p class="sub">นี่คือ <b>template เริ่มต้น</b> — Admin แก้ลำดับ/จำนวนขั้นได้ตามหลักสูตร</p>
+        <div class="footer"><span class="dot"></span> Proposal → Defense · เดินทีละขั้น</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 7 · pipeline สถานะ (flow) ════════ -->
+      <div id="statusflow" class="scene clip" data-composition-id="statusflow" data-start="50" data-duration="8" data-label="สถานะ pipeline">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>แต่ละ stage มีสถานะ</div>
+        <h1 class="headline sm">นักศึกษาทำ → ส่ง → อาจารย์ตัดสิน</h1>
+        <div class="flow">
+          <div class="node">NOT_STARTED<small>ยังไม่เริ่ม</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s1">IN_PROGRESS<small>กำลังทำ</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s2">SUBMITTED<small>ส่งแล้ว รอตรวจ</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">APPROVED<small>ผ่าน เลื่อนขั้น</small></div>
+        </div>
+        <p class="sub">ถ้ายังไม่ผ่าน → <span style="color:var(--red)">NEEDS_REVISION</span> กลับไปแก้แล้วส่งใหม่ · APPROVED แล้วเลื่อนไป stage ถัดไปอัตโนมัติ</p>
+        <div class="footer"><span class="dot"></span> State machine เต็มๆ — บท 06</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 8 · ใครเห็นอะไร ════════ -->
+      <div id="whosees" class="scene clip" data-composition-id="whosees" data-start="58" data-duration="8" data-label="ใครเห็นอะไร">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>มุมมองต่างกันตามบทบาท</div>
+        <h1 class="headline sm">เปิดมาแล้วเห็นสิ่งที่<span class="hl">ต่างกัน</span></h1>
+        <div class="grid2">
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-layout" /></svg></div>
+            <div class="tag">หน้าอาจารย์</div>
+            <h3>Kanban ภาพรวม</h3>
+            <p>คอลัมน์ = stage, การ์ด = โปรเจค · เห็นทีเดียวรู้ว่าใครติดตรงไหน · กดเข้าไปตรวจได้</p>
+          </div>
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-clock" /></svg></div>
+            <div class="tag">หน้านักศึกษา</div>
+            <h3>Timeline ของฉัน</h3>
+            <p>เห็น stage ปัจจุบัน · เหลือกี่ขั้น · deadline · ปุ่มส่งงาน · feedback ที่ได้รับ</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> หน้าจอเหล่านี้ = สิ่งที่เราจะสร้างทั้งคอร์ส</div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 9 · MEME · ของอยู่ไหน ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="66" data-duration="7" data-label="มีม: ของอยู่ไหน">
+        <div class="memetag">// แล้วงานอยู่ไหน</div>
+        <img class="memeimg" alt="ตามหาเกมไม่เจอว่าอยู่ไหน — เปรียบกับตามหาว่างานกลุ่มไหนถึงไหน" data-meme="เกมส์อยู่ไหนน.jpg" />
+        <div class="memecap">ไม่มีระบบ = ตามหาว่า "กลุ่มไหนถึงไหน" แบบนี้แหละ <span class="tag">Tracker มาช่วยตรงนี้</span></div>
+        <div class="pageno">01</div>
+      </div>
+
+      <!-- ════════ 10 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="73" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-target" /></svg>ระบบตอบคำถามเดียว: แต่ละกลุ่ม "อยู่ stage ไหน"</li>
+          <li><svg class="ic"><use href="#ic-users" /></svg>4 บทบาท: Advisor ตรวจ · Student ส่ง · Group ทำร่วมกัน · Admin จัดการ</li>
+          <li><svg class="ic"><use href="#ic-flag" /></svg>7 stage เดินเป็นลำดับ · แต่ละขั้นไหลตาม pipeline NOT_STARTED → APPROVED</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 02 ติดตั้งเครื่องมือ</div>
+        <div class="quip">รู้จักโจทย์แล้ว — เดี๋ยวเราลงมือสร้างมันจริงๆ 🚀</div>
+        <div class="pageno">01</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: โอเค บทนี้เราจะทำความรู้จักโปรเจคหลักของทั้งคอร์สก่อน ถ้าสรุประบบนี้ให้เหลือประโยคเดียว มันคือระบบที่ตอบคำถามว่าแต่ละกลุ่มตอนนี้อยู่ตรงไหนของโปรเจค\nCue: เน้นชื่อโปรเจคและประโยคสรุป"
+                      },
+                      {
+                              "sceneId": "problem",
+                              "notes": "Script: ลองนึกภาพตามนะเวลามีหลายกลุ่มส่งงานพร้อมกัน อาจารย์ต้องเปิดหลายแชต หลายไฟล์ หลายเวอร์ชัน แล้วพยายามจำว่าใครส่งอะไรไปแล้ว ปัญหาจริงเลยไม่ได้มีแค่เก็บไฟล์ แต่คือการมองภาพรวมไม่ออก\nCue: ไล่ pain point ทีละข้อ"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: สไลด์นี้เตือนว่าอย่าเริ่มจากสร้างระบบเพราะอยากสร้าง แต่ต้องเริ่มจากปัญหาก่อน เหมือนทำเว็บขายของแต่สุดท้ายขายไม่ได้ แปลว่าของที่สร้างอาจทำงานได้ แต่ไม่ตอบโจทย์คนใช้จริง\nCue: ใช้มุกเป็นสะพานกลับไปคำว่า problem-first"
+                      },
+                      {
+                              "sceneId": "solution",
+                              "notes": "Script: ทางแก้ของเราคือ stage pipeline ให้ทุกโปรเจคเดินเป็นลำดับขั้นเหมือนกัน ผ่านขั้นนี้แล้วค่อยไปขั้นถัดไป แบบนี้แหละทั้งนักศึกษาและอาจารย์จะเห็นตรงกันว่าตอนนี้งานอยู่จุดไหน และขั้นต่อไปคืออะไร\nCue: ชี้คำว่า pipeline"
+                      },
+                      {
+                              "sceneId": "roles",
+                              "notes": "Script: ในระบบนี้มี 4 บทบาทหลัก คือ advisor, student, group และ admin แต่บทบาทที่เป็นศูนย์กลางที่สุดคือ advisor เพราะเป็นคนตรวจ อนุมัติ หรือขอแก้งาน ส่วน student คือคนส่งงาน และ admin คือคนดูแลโครงสร้างระบบ\nCue: ไล่บทบาททีละตัว"
+                      },
+                      {
+                              "sceneId": "stages7",
+                              "notes": "Script: เราเริ่มต้นด้วย 7 stage ตั้งแต่ proposal ไปจนถึง defense เพื่อให้มีโครงมาตรฐานก่อน แต่จุดสำคัญคือ stage เหล่านี้ไม่ได้ศักดิ์สิทธิ์ตายตัว Admin ปรับได้ถ้าหลักสูตรหรือภาควิชาต้องการ flow ต่างออกไป\nCue: นับ stage และย้ำว่าเป็น template"
+                      },
+                      {
+                              "sceneId": "statusflow",
+                              "notes": "Script: ทีนี้นอกจากมี stage แล้ว แต่ละ stage ยังมี status ภายในอีกชั้นหนึ่ง เช่นยังไม่เริ่ม กำลังทำ ส่งแล้ว ผ่าน หรือขอแก้ ตรงสถานะนี้แหละที่มันทำให้ระบบติดตามความคืบหน้าได้ละเอียดกว่าการรู้แค่ว่าอยู่ stage ไหน\nCue: เน้นลูกศร NEEDS_REVISION วนกลับ"
+                      },
+                      {
+                              "sceneId": "whosees",
+                              "notes": "Script: จริงๆ แล้ว advisor กับ student ไม่ต้องเห็นข้อมูลมุมมองเดียวกัน Advisor ต้องเห็นภาพรวมแบบ Kanban ว่าทุกกลุ่มกองอยู่ตรงไหน ส่วน student ต้องเห็น timeline ของกลุ่มตัวเองชัดๆ ว่าต้องทำอะไรต่อ นี่คือแนวคิดของ UX ที่เราจะสร้างต่อในบท frontend\nCue: เทียบมุมมอง advisor กับ student"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้ตามหาเกมไม่เจอในสไลด์นี้ใช้แทนภาพอาจารย์ตามหาว่ากลุ่มไหนถึงไหนตอนยังไม่มีระบบ พอหัวเราะจบให้จำเลยว่าถ้าต้องตามหางานด้วยความจำหรือแชต แปลว่าระบบติดตามยังไม่ดีพอ\nCue: เชื่อมมุกกลับเข้าคำว่า tracker"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆ บทนี้มี 3 เรื่อง คือระบบนี้ตอบคำถามเดียวให้ชัด มี 4 บทบาทหลัก และใช้ 7 stage ควบคู่กับ status pipeline เพื่อบอกความคืบหน้า เมื่อเข้าใจภาพโปรเจคแล้ว บทถัดไปเราจะติดตั้งเครื่องมือให้พร้อมเริ่มทำจริง\nCue: สรุป 3 ข้อให้ห้องจำ"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

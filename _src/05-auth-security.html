@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th" style="--accent: #f43f5e; --accent-2: #fb7185; --accent-soft: rgba(244,63,94,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>05 · Auth &amp; Security — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="82" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="8" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>บทที่ 05 · Auth &amp; Security</div>
+        <h1 class="headline">ใครเป็นใคร · <span class="hl">ใครทำอะไรได้</span></h1>
+        <p class="sub"><b>Authentication</b> = รู้ว่าคุณคือใคร · <b>Authorization</b> = คุณมีสิทธิ์ทำอะไร — คนละเรื่องกัน</p>
+        <div class="footer"><span class="dot"></span> Student Project Tracker</div>
+        <div class="quip">เปิดประตูให้ถูกคน แล้วยังต้องดูว่าเข้าได้กี่ห้อง</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 2 · ห้ามเก็บรหัสผ่านตรงๆ ════════ -->
+      <div id="whyhash" class="scene clip" data-composition-id="whyhash" data-start="8" data-duration="8" data-label="ทำไม hash">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-lock" /></svg>กฎข้อแรก</div>
+        <h1 class="headline sm">ห้ามเก็บรหัสผ่าน<span class="hl">เป็นตัวอักษรตรงๆ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-alert" /></svg>ถ้า DB หลุด = รหัสผ่านทุกคนหลุดทันที</li>
+          <li><svg class="ic"><use href="#ic-lock" /></svg>เก็บเป็น <b>hash</b> แทน — แปลงทางเดียว ย้อนกลับไม่ได้</li>
+          <li><svg class="ic"><use href="#ic-check" /></svg>ตอน login: hash สิ่งที่กรอก แล้วเทียบกับ hash ที่เก็บไว้</li>
+        </ul>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">กับดักยอดฮิต</div><div class="body">เก็บ password เป็น plain text หรือ "เข้ารหัสแบบถอดกลับได้" — ทั้งคู่ <b>ผิด</b> ใช้ bcrypt</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> hash ≠ encrypt — hash ย้อนกลับไม่ได้</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 3 · bcrypt (real code) ════════ -->
+      <div id="bcrypt" class="scene clip" data-composition-id="bcrypt" data-start="16" data-duration="9" data-label="bcrypt">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-code" /></svg>การ hash · โค้ดจริง</div>
+        <h1 class="headline sm">bcrypt — สมัครก็ <span class="hl">hash</span> · login ก็ compare</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/src/controllers/auth.controller.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="c">// ตอนสมัคร — hash ก่อนเก็บลง DB</span></span><span class="row focus"><span class="k">const</span> passwordHash = <span class="k">await</span> bcrypt.<span class="f">hash</span>(data.password, <span class="n">10</span>)</span><span class="row"><span class="k">await</span> prisma.user.<span class="f">create</span>({ data<span class="op">:</span> { <span class="op">...</span>, passwordHash } })</span><span class="row"></span><span class="row"><span class="c">// ตอน login — compare ไม่ใช่ decrypt</span></span><span class="row"><span class="k">const</span> ok = <span class="k">await</span> bcrypt.<span class="f">compare</span>(data.password, user.passwordHash)</span><span class="row"><span class="k">if</span> (<span class="op">!</span>ok) <span class="k">throw</span> <span class="k">new</span> <span class="ty">HttpError</span>(<span class="n">401</span>, <span class="s">"Invalid email or password"</span>)</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> เลข 10 = cost factor — ยิ่งสูงยิ่งช้า ยิ่งเดายาก</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 4 · MEME · local pass แต่ fail บน prod ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="25" data-duration="7" data-label="มีม: local pass prod fail">
+        <div class="memetag">// เรื่องจริงของชาว deploy</div>
+        <img class="memeimg" alt="ในเครื่องตัวเองผ่านหมด แต่พอขึ้น prod กลับพัง" data-meme="local pass but faild on prod.jpg" />
+        <div class="memecap">JWT_SECRET ในเครื่องกับบน prod คนละค่า → token ใช้ไม่ได้ <span class="tag">env ต้องตรงกัน</span></div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 5 · JWT คืออะไร (real code) ════════ -->
+      <div id="jwt" class="scene clip" data-composition-id="jwt" data-start="32" data-duration="9" data-label="JWT">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>หลัง login แล้วไง</div>
+        <h1 class="headline sm">JWT = <span class="hl">บัตรผ่าน</span>ที่เซิร์ฟเวอร์เซ็นชื่อ</h1>
+        <p class="sub">login สำเร็จ → server เซ็น token ให้ · client แนบไปทุก request เป็นบัตรยืนยันตัว · server แค่<b>ตรวจลายเซ็น</b> ไม่ต้องจำ session</p>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/src/lib/jwt.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="k">const</span> SECRET = process.env.<span class="ty">JWT_SECRET</span> <span class="op">||</span> <span class="s">"change-me-in-production"</span></span><span class="row"><span class="k">const</span> EXPIRES_IN = process.env.<span class="ty">JWT_EXPIRES_IN</span> <span class="op">||</span> <span class="s">"7d"</span></span><span class="row"></span><span class="row focus"><span class="k">export function</span> <span class="f">signToken</span>(payload) {</span><span class="row">  <span class="k">return</span> jwt.<span class="f">sign</span>(payload, SECRET, { expiresIn<span class="op">:</span> EXPIRES_IN })</span><span class="row">}</span><span class="row"><span class="k">export function</span> <span class="f">verifyToken</span>(token) {</span><span class="row">  <span class="k">return</span> jwt.<span class="f">verify</span>(token, SECRET)</span><span class="row">}</span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> token มีวันหมดอายุ — ที่นี่ตั้งไว้ 7 วัน</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 6 · JWT flow ════════ -->
+      <div id="jwtflow" class="scene clip" data-composition-id="jwtflow" data-start="41" data-duration="9" data-label="JWT flow">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-branch" /></svg>วงจร token</div>
+        <h1 class="headline sm">4 ขั้นของการ<span class="hl">ยืนยันตัว</span></h1>
+        <div class="flow">
+          <div class="node">ส่ง email + password<small>POST /api/auth/login</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s1">server ตอบ token<small>{ user, token }</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s2">แนบทุก request<small>Authorization: Bearer</small></div>
+          <span class="arrow"><svg class="ic ic-32"><use href="#ic-arrow" /></svg></span>
+          <div class="node s3">middleware รู้ req.user<small>เป็นใคร</small></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ไม่มี token หรือ token เพี้ยน = 401 Unauthorized</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 7 · auth middleware (real code) ════════ -->
+      <div id="authmw" class="scene clip" data-composition-id="authmw" data-start="50" data-duration="9" data-label="middleware ตรวจ token">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-server" /></svg>middleware · โค้ดจริง</div>
+        <h1 class="headline sm">ดึง token จาก header แล้ว<span class="hl">ตรวจ</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">backend/src/middleware/auth.js</span>
+            <span class="lang">js</span>
+          </div>
+<pre><span class="row"><span class="k">const</span> header = req.headers.authorization <span class="op">||</span> <span class="s">""</span></span><span class="row focus"><span class="k">const</span> token = header.<span class="f">startsWith</span>(<span class="s">"Bearer "</span>) ? header.<span class="f">slice</span>(<span class="n">7</span>) <span class="op">:</span> <span class="k">null</span></span><span class="row"><span class="k">if</span> (<span class="op">!</span>token) <span class="k">return</span> res.<span class="f">status</span>(<span class="n">401</span>).<span class="f">json</span>({ error<span class="op">:</span> <span class="s">"Missing token"</span> })</span><span class="row"></span><span class="row"><span class="k">const</span> payload = <span class="f">verifyToken</span>(token)</span><span class="row">req.user = <span class="k">await</span> prisma.user.<span class="f">findUnique</span>({ where<span class="op">:</span> { id<span class="op">:</span> payload.sub } })</span><span class="row"><span class="f">next</span>()  <span class="c">// ผ่านด่าน → ทุก route ถัดไปรู้ว่า req.user คือใคร</span></span></pre>
+        </div>
+        <div class="footer"><span class="dot"></span> "Bearer " มี 7 ตัวอักษร → slice(7) ตัดเอาเฉพาะ token</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 8 · RBAC ════════ -->
+      <div id="rbac" class="scene clip" data-composition-id="rbac" data-start="59" data-duration="8" data-label="RBAC">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-users" /></svg>Authorization</div>
+        <h1 class="headline sm">รู้ว่าเป็นใครแล้ว — <span class="hl">ทำอะไรได้</span>บ้าง?</h1>
+        <div class="grid3">
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-shield" /></svg></div>
+            <div class="tag">admin</div>
+            <h3>ทุกอย่าง</h3>
+            <p>จัดการ user · ภาคเรียน · เห็นทุกโปรเจค</p>
+          </div>
+          <div class="iconcard indigo">
+            <div class="ichead"><svg class="ic"><use href="#ic-cap" /></svg></div>
+            <div class="tag">advisor</div>
+            <h3>โปรเจคที่ดูแล</h3>
+            <p>ตรวจ / อนุมัติ stage ของโปรเจคตัวเอง</p>
+          </div>
+          <div class="iconcard cyan">
+            <div class="ichead"><svg class="ic"><use href="#ic-users" /></svg></div>
+            <div class="tag">student</div>
+            <h3>โปรเจคตัวเอง</h3>
+            <p>ส่งงาน · อ่าน feedback · แก้คนอื่นไม่ได้</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> role เก็บในตาราง users — ฝังอยู่ใน token ด้วย</div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 9 · MEME · แก้ error แต่ลืมเซฟ ════════ -->
+      <div id="meme2" class="scene clip memeslide" data-composition-id="meme2" data-start="67" data-duration="7" data-label="มีม: แก้ error ลืมเซฟ">
+        <div class="memetag">// security ก็แบบนี้</div>
+        <img class="memeimg" alt="แก้ error เสร็จแล้วแต่ลืมกดเซฟไฟล์" data-meme="แก้ error แต่ลืมเซฟไฟล์.jpg" />
+        <div class="memecap">ใส่ requireRole ครบทุก route แต่ลืม authRequired ก่อนหน้า = ด่านเปล่า <span class="tag">เช็คให้ครบ</span></div>
+        <div class="pageno">05</div>
+      </div>
+
+      <!-- ════════ 10 · สรุป ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="74" data-duration="8" data-label="สรุป">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>สรุปบทนี้</div>
+        <h1 class="headline sm">จำ 3 อย่างนี้ก็<span class="hl">พอ</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-lock" /></svg>รหัสผ่าน hash ด้วย bcrypt เสมอ — ไม่เก็บตรงๆ ไม่ decrypt</li>
+          <li><svg class="ic"><use href="#ic-shield" /></svg>JWT = บัตรผ่าน แนบทุก request เป็น <b>Bearer token</b></li>
+          <li><svg class="ic"><use href="#ic-users" /></svg>role-based: ตรวจสิทธิ์ที่ <b>backend</b> ทุกครั้ง ไม่เชื่อ frontend</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ต่อไป: บท 06 Backend API</div>
+        <div class="quip">รู้ว่าใคร แล้วยังต้องรู้ว่าได้แค่ไหน 🔐</div>
+        <div class="pageno">05</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: ก่อนอื่นเลยแยกให้ชัดว่า authentication คือการพิสูจน์ว่าเป็นใคร ส่วน authorization คือการตัดสินว่าคนนั้นทำอะไรได้ หลายคนชอบพูดรวมกัน แต่เวลาออกแบบระบบเราต้องแยกสองเรื่องนี้ชัดมาก\nCue: วงคำว่า authentication กับ authorization"
+                      },
+                      {
+                              "sceneId": "whyhash",
+                              "notes": "Script: ลองคิดภาพว่าถ้าฐานข้อมูลหลุด สิ่งแรกที่ต้องไม่หลุดแบบอ่านออกทันทีคือรหัสผ่าน เราเลยไม่เก็บ plain text และก็ไม่ใช้การเข้ารหัสแบบถอดกลับได้ แต่ใช้ hash ที่ออกแบบมาเพื่อเก็บรหัสผ่านโดยเฉพาะ\nCue: ย้ำว่า plain text ผิด"
+                      },
+                      {
+                              "sceneId": "bcrypt",
+                              "notes": "Script: ถ้าดูในโค้ดจริง ตอนสมัครสมาชิกเราทำ `bcrypt.hash(password, 10)` ส่วนตอน login เราใช้ `bcrypt.compare` เพื่อเช็กว่ารหัสที่userพิมพ์ตรงกับ hash เดิมไหม จุดที่อยากให้ลองจำคือไม่มีขั้นตอน decrypt เพราะรหัสผ่านไม่ได้ถูกเก็บแบบถอดกลับ\nCue: ชี้ `hash` และ `compare`"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้ local ผ่านแต่ prod พังเหมาะมากกับเรื่อง JWT secret เพราะเครื่องเราอาจตั้งค่า env ตัวหนึ่ง แต่บน production เป็นอีกตัวหนึ่ง พอ secret ไม่ตรง token ที่ sign มาแล้วก็ verify ไม่ผ่านทันที\nCue: เน้นคำว่า env ต้องตรงกัน"
+                      },
+                      {
+                              "sceneId": "jwt",
+                              "notes": "Script: ลองนึกว่า JWT เป็นบัตรผ่านที่ server ออกให้และเซ็นชื่อไว้ พอuser login สำเร็จ server จะสร้าง token แล้วส่งกลับไป หลังแล้วจากนั้น backend ไม่ต้องจำ session ทีละคน แต่ตรวจลายเซ็นของ token ทุกครั้งแทน\nCue: ชี้ `signToken` และ `verifyToken`"
+                      },
+                      {
+                              "sceneId": "jwtflow",
+                              "notes": "Script: flow นี้มีอยู่สี่ขั้นง่ายๆ คือส่ง email กับ password ไป login แล้วได้ token กลับมา แล้วจากนั้นทุก request ที่ต้องยืนยันตัวตนจะแนบ `Authorization: Bearer ...` ไปด้วย ถ้าไม่มี token หรือ token ไม่ถูกต้อง backend ก็ตอบ 401\nCue: ไล่ลูกศรทีละขั้น"
+                      },
+                      {
+                              "sceneId": "authmw",
+                              "notes": "Script: ตัว middleware auth ทำหน้าที่ดึง Bearer token ออกจาก header แล้วตรวจสอบด้วย `verifyToken` ถ้าผ่านก็เอาข้อมูลuserไปแปะใน `req.user` เพื่อให้ route หรือ controller ตัวถัดไปใช้ต่อได้ ตรงนี้ก็คือประตูเข้า backend\nCue: ชี้บรรทัด `slice(7)` และ `req.user`"
+                      },
+                      {
+                              "sceneId": "rbac",
+                              "notes": "Script: พอเรารู้แล้วว่าเป็นใคร ขั้นต่อไปคือดูสิทธิ์ว่า role นี้ทำอะไรได้ เช่น admin ทำได้ทั้งหมด advisor ทำเฉพาะโปรเจคที่ดูแล และ student ทำได้เฉพาะงานของตัวเอง นี่คือ role-based access control หรือ RBAC\nCue: เทียบสิทธิ์สาม role"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้แก้ error แต่ลืมเซฟเอามาโยงได้ดีกับการวาง middleware ผิดลำดับ ต่อให้มี `requireRole` อยู่ ถ้าไม่ได้ผ่าน `authRequired` มาก่อน เราก็ยังไม่รู้เลยว่าuserเป็นใคร เพราะงั้นลำดับการต่อ middleware สำคัญจริง\nCue: ย้ำว่า order matters"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: โอเค บทนี้ต้องจำสามอย่าง คือรหัสผ่านต้อง hash ด้วย bcrypt, JWT ใช้เป็นบัตรผ่านแนบทุก request, และการตัดสินสิทธิ์ต้องอยู่ backend ไม่ใช่เชื่อจากหน้าจอเพียงอย่างเดียว จากนี้เราจะเอา auth ไปผูกกับ API จริง\nCue: สรุป 3 เรื่องหลัก"
+                      }
+              ]
+      }
+    </script>
+  </body>
+</html>

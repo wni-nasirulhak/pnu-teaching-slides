@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="th" style="--accent: #a855f7; --accent-2: #c084fc; --accent-soft: rgba(168,85,247,0.16);">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>11 · Lab Workshop — Student Project Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <!-- build.mjs inlines the shared kit (deck.css, deck.js, controller.js) here.
+         Accent palette is set on the root element above so it wins over kit defaults. -->
+  </head>
+  <body>
+    <div id="root" data-composition-id="root" data-start="0" data-duration="112" data-width="1920" data-height="1080">
+
+      <!-- ════════ 1 · Cover ════════ -->
+      <div id="cover" class="scene clip" data-composition-id="cover" data-start="0" data-duration="9" data-label="ปก">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-flag" /></svg>บทที่ 11 · Lab Workshop</div>
+        <h1 class="headline">ลงมือจริง — เติมช่องว่าง<br /><span class="hl">Student Project Tracker</span></h1>
+        <p class="sub">Workshop · ระบบ<b>เกือบเสร็จแล้ว</b> — หน้าที่คุณคือเติม 6 จุดให้ครบ scope แล้วต่อยอดแข่งกัน</p>
+        <div class="footer"><span class="dot"></span> โค้ดจริง · รันได้จริง · อธิบายได้จริง</div>
+        <div class="quip">อย่าเพิ่งรื้อของเดิม — แค่เติมช่องว่างที่ทำเครื่องหมายไว้ 🙏</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 2 · หลักการ ════════ -->
+      <div id="howitworks" class="scene clip" data-composition-id="howitworks" data-start="9" data-duration="10" data-label="หลักการ">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-bulb" /></svg>หลักการเวิร์กช็อป</div>
+        <h1 class="headline sm">ระบบ<span class="hl">เกือบเสร็จ</span> — คุณแค่เติมช่องว่าง</h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-layers" /></svg>ไม่ได้สร้างจากศูนย์ — แค่เติมจุดที่ทำเครื่องหมาย <b>TODO(G)</b> ไว้</li>
+          <li><svg class="ic"><use href="#ic-shield" /></svg>เติมไม่ทันก็ไม่พัง — ทุกช่องว่างมี <b>fallback</b> ระบบยังรัน + ส่งมอบได้เสมอ</li>
+          <li><svg class="ic"><use href="#ic-sparkles" /></svg>เห็นผลทันที — ทุกงานเปลี่ยนของบนจอ (การ์ด / เลข / แถบ / ป้าย)</li>
+          <li><svg class="ic"><use href="#ic-terminal" /></svg>Codespaces — เปิด browser ก็โค้ดได้ ไม่ต้องลงอะไรในเครื่อง</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> โจทย์คือ "เติม" ไม่ใช่ "รื้อ"</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 3 · Setup ════════ -->
+      <div id="setup" class="scene clip" data-composition-id="setup" data-start="19" data-duration="10" data-label="Setup">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>เริ่มยังไง</div>
+        <h1 class="headline sm">เปิด Codespace แล้ว <span class="hl">รัน 2 เทอร์มินัล</span></h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">เปิด 2 terminal ใน Codespace</span>
+            <span class="lang">bash</span>
+          </div>
+<pre><span class="row"><span class="c"># Terminal 1 — backend</span></span><span class="row">cd backend <span class="op">&amp;&amp;</span> npm run dev      <span class="c"># API → :4000</span></span><span class="row"> </span><span class="row"><span class="c"># Terminal 2 — frontend</span></span><span class="row">cd frontend <span class="op">&amp;&amp;</span> npm run dev     <span class="c"># Web → :5173</span></span></pre>
+        </div>
+        <div class="chips">
+          <div class="chip s2"><svg class="ic"><use href="#ic-lock" /></svg>admin@pnu.ac.th</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-users" /></svg>advisor@pnu.ac.th</div>
+          <div class="chip s3"><svg class="ic"><use href="#ic-cap" /></svg>student1–3@pnu.ac.th</div>
+        </div>
+        <div class="footer"><span class="dot"></span> รหัสผ่านทุกคน: <b>password123</b> · Codespace ลง deps + setup ให้แล้ว</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 4 · Part A overview ════════ -->
+      <div id="partA" class="scene clip" data-composition-id="partA" data-start="29" data-duration="8" data-label="Part A">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-code" /></svg>Part A · Required</div>
+        <h1 class="headline sm">6 จุดที่ต้อง<span class="hl">เติมให้ครบ</span> scope</h1>
+        <div class="chips">
+          <div class="chip s1"><svg class="ic"><use href="#ic-layout" /></svg>G1 · Kanban</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-upload" /></svg>G2 · อัปโหลดไฟล์</div>
+          <div class="chip s4"><svg class="ic"><use href="#ic-chat" /></svg>G3 · Comment</div>
+          <div class="chip s2"><svg class="ic"><use href="#ic-alert" /></svg>G4 · กระดิ่ง</div>
+          <div class="chip s3"><svg class="ic"><use href="#ic-loader" /></svg>G5 · Progress</div>
+          <div class="chip s1"><svg class="ic"><use href="#ic-book" /></svg>G6 · รายงาน %</div>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">วิธีหางาน</div><div class="body">ค้นหาคำว่า <b>TODO(G</b> ในโค้ด · แต่ละกลุ่มแตะไฟล์เดียว ไม่ชนกัน · ไม่เติม = ขึ้น 0/ว่าง ไม่ error</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> backend แก้แค่ 1 บรรทัด (G2, G6)</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 5 · Part A · G1–G3 ════════ -->
+      <div id="partA1" class="scene clip" data-composition-id="partA1" data-start="37" data-duration="10" data-label="G1–G3">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-layout" /></svg>Part A · จุดที่ 1–3</div>
+        <h1 class="headline sm"><span class="hl">G1–G3</span> · เห็นผลทันทีบนจอ</h1>
+        <div class="grid3">
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-layout" /></svg></div>
+            <div class="tag">G1 · AdvisorDashboard.jsx</div>
+            <h3>Kanban อาจารย์</h3>
+            <p><b>filter</b> โปรเจคให้ลงคอลัมน์ตาม currentStageId · เทส: login advisor → การ์ดโผล่ถูกคอลัมน์</p>
+          </div>
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-upload" /></svg></div>
+            <div class="tag">G2 · projectStages.controller.js</div>
+            <h3>อัปโหลดไฟล์</h3>
+            <p>เก็บ path: <b>fileUrl = "/uploads/" + req.file.filename</b> · เทส: แนบ PDF ส่ง → มีลิงก์ 📎</p>
+          </div>
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-chat" /></svg></div>
+            <div class="tag">G3 · FeedbackThread.jsx</div>
+            <h3>Comment thread</h3>
+            <p>โชว์ <b>ชื่อผู้เขียน + ป้ายสี</b>ตาม decision · เทส: คอมเมนต์เห็นชื่อ + ป้าย เขียว/แดง</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> เปลี่ยนของบนจอได้ = ผ่าน</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 6 · Part A · G4–G6 ════════ -->
+      <div id="partA2" class="scene clip" data-composition-id="partA2" data-start="47" data-duration="10" data-label="G4–G6">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-loader" /></svg>Part A · จุดที่ 4–6</div>
+        <h1 class="headline sm"><span class="hl">G4–G6</span> · ตัวเลข &amp; แถบให้ถูก</h1>
+        <div class="grid3">
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-alert" /></svg></div>
+            <div class="tag">G4 · NotificationBell.jsx</div>
+            <h3>กระดิ่งแจ้งเตือน</h3>
+            <p>นับ unread: <b>items.filter(n =&gt; !n.isRead).length</b> · เทส: ส่งงาน → กระดิ่งมีเลขแดง</p>
+          </div>
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-loader" /></svg></div>
+            <div class="tag">G5 · StudentHome.jsx</div>
+            <h3>Progress bar</h3>
+            <p><b>Math.round(approved / total * 100)</b> · เทส: login student3 → แถบเขียวเต็มตาม %</p>
+          </div>
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-book" /></svg></div>
+            <div class="tag">G6 · reports.controller.js</div>
+            <h3>รายงาน % เสร็จ</h3>
+            <p>completionRate = <b>Math.round(completed / total * 100)</b> · เทส: หน้ารายงานขึ้น %</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> G2 &amp; G6 = backend · ที่เหลือ = frontend</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 7 · ตัวอย่างการเติม (codewin) ════════ -->
+      <div id="codeexample" class="scene clip" data-composition-id="codeexample" data-start="57" data-duration="10" data-label="ตัวอย่างเติม">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-terminal" /></svg>ตัวอย่างการเติม</div>
+        <h1 class="headline sm">เติม <span class="hl">TODO(G1)</span> = filter บรรทัดเดียว</h1>
+        <div class="codewin">
+          <div class="titlebar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="fname">frontend/src/pages/advisor/AdvisorDashboard.jsx</span>
+            <span class="lang">jsx</span>
+          </div>
+<pre><span class="row"><span class="k">function</span> <span class="f">projectsInStage</span>(stageId) {</span><span class="row">  <span class="c">// TODO(G1): คืนเฉพาะโปรเจคที่อยู่ stage นี้</span></span><span class="row focus">  <span class="k">return</span> projects.<span class="f">filter</span>(</span><span class="row">    (p) <span class="op">=&gt;</span> p.currentStageId <span class="op">===</span> stageId</span><span class="row">  )                      <span class="c">// เดิมคือ return []</span></span><span class="row">}</span></pre>
+        </div>
+        <div class="try">
+          <svg class="ic"><use href="#ic-bulb" /></svg>
+          <div><div class="lbl">ลองเอง</div><div class="body">เปลี่ยน <b>return []</b> เป็น filter → กลับไปดู Kanban การ์ดโผล่ทันที (Codespace reload เอง)</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> ทุก TODO(G) ทำแนวเดียวกัน — เติมนิดเดียว เห็นผลเลย</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 8 · MEME ════════ -->
+      <div id="meme1" class="scene clip memeslide" data-composition-id="meme1" data-start="67" data-duration="7" data-label="มีม: แก้เองเร็วกว่า">
+        <div class="memetag">// บางทีก็...</div>
+        <img class="memeimg" alt="บางครั้งแก้โค้ดเองเร็วกว่ารอ AI ร่ายยาว" data-meme="แก้เองเร็วกว่า.jpg" />
+        <div class="memecap">เติม TODO เองนิดเดียว บางทีเร็วกว่ารอ prompt AI ร่ายยาว <span class="tag">รู้จักเลือกใช้</span></div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 9 · Part B Extensions ════════ -->
+      <div id="partB" class="scene clip" data-composition-id="partB" data-start="74" data-duration="10" data-label="Part B">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-rocket" /></svg>Part B · Extensions · แข่ง</div>
+        <h1 class="headline sm">ต่อยอด — เลือกจาก<span class="hl">เมนู feature</span></h1>
+        <div class="grid3">
+          <div class="iconcard green">
+            <div class="ichead"><svg class="ic"><use href="#ic-bulb" /></svg></div>
+            <div class="tag">★ Easy · 5–10</div>
+            <h3>ทำเร็ว เห็นผล</h3>
+            <p>Dark mode · Countdown deadline · Confirm dialog · Loading skeleton · ค้นหา/กรอง Kanban</p>
+          </div>
+          <div class="iconcard amber">
+            <div class="ichead"><svg class="ic"><use href="#ic-layers" /></svg></div>
+            <div class="tag">★★ Medium · 10–20</div>
+            <h3>เพิ่มของจริง</h3>
+            <p>Profile + เปลี่ยนรหัส · Edit/delete comment · หลายไฟล์/ลบไฟล์ · UI สร้างโปรเจค · self-register</p>
+          </div>
+          <div class="iconcard">
+            <div class="ichead"><svg class="ic"><use href="#ic-rocket" /></svg></div>
+            <div class="tag">★★★ Hard · 20–30</div>
+            <h3>ท้าทาย</h3>
+            <p>Realtime (SSE/WebSocket) · Drag-drop Kanban · Export PDF · @mention · เขียน tests (vitest)</p>
+          </div>
+        </div>
+        <div class="footer"><span class="dot"></span> cap 30 คะแนน · คูณตัวประกอบคุณภาพ (ครบ + สวย + อธิบายได้ = เต็ม)</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 10 · กติกา AI ════════ -->
+      <div id="aiethics" class="scene clip" data-composition-id="aiethics" data-start="84" data-duration="10" data-label="กติกา AI">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-shield" /></svg>กติกา AI</div>
+        <h1 class="headline sm">ใช้ AI ได้เต็มที่ — แต่ต้อง<span class="hl">อธิบายได้ทุกบรรทัด</span></h1>
+        <div class="promptcard">
+          <svg class="ic"><use href="#ic-chat" /></svg>
+          <div><div class="lbl">AI Usage Note (ทุก PR · 3 บรรทัด)</div><div class="body">ใช้อะไร — AI ช่วย draft อะไร · ตัดสินใจอะไรเอง · AI เสนออะไรที่เราปฏิเสธ + เพราะอะไร</div></div>
+        </div>
+        <div class="trap">
+          <svg class="ic"><use href="#ic-alert" /></svg>
+          <div><div class="lbl">บททดสอบเดียว</div><div class="body">อาจารย์สุ่มชี้โค้ดถาม "ทำไมเขียนแบบนี้" — <b>ตอบได้ = ผ่าน</b> · copy ลอยๆ อธิบายไม่ได้ = 0</div></div>
+        </div>
+        <div class="footer"><span class="dot"></span> AI เป็นเครื่องมือช่วยคิด ไม่ใช่คนทำแทน</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 11 · ให้คะแนน ════════ -->
+      <div id="grading" class="scene clip" data-composition-id="grading" data-start="94" data-duration="9" data-label="ให้คะแนน">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-cap" /></svg>ให้คะแนน</div>
+        <h1 class="headline sm"><span class="hl">100 คะแนน</span> · แบ่งยังไง</h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-check" /></svg><b>Required /40</b> — login 3 roles · G1–G6 ครบ · flow ครบวงจร · admin</li>
+          <li><svg class="ic"><use href="#ic-rocket" /></svg><b>Extensions /30</b> — ตาม tier × ตัวประกอบคุณภาพ (cap 30)</li>
+          <li><svg class="ic"><use href="#ic-code" /></svg><b>Code quality /10</b> — ตาม pattern repo · reuse design-system · ไม่ทำของเดิมพัง</li>
+          <li><svg class="ic"><use href="#ic-chat" /></svg><b>Demo + AI ethics /20</b> — อธิบายโค้ดตัวเองได้ · มี AI usage note</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> เกณฑ์เต็มจาก scoring-sheet.md ของโปรเจคจริง</div>
+        <div class="pageno">11</div>
+      </div>
+
+      <!-- ════════ 12 · เช็กลิสต์ก่อนลงสนาม ════════ -->
+      <div id="recap" class="scene clip" data-composition-id="recap" data-start="103" data-duration="9" data-label="เช็กลิสต์">
+        <div class="kicker"><svg class="ic ic-24"><use href="#ic-check" /></svg>พร้อมเริ่ม</div>
+        <h1 class="headline sm">เช็กลิสต์ก่อน<span class="hl">ลงสนาม</span></h1>
+        <ul class="bullets">
+          <li><svg class="ic"><use href="#ic-terminal" /></svg>เปิด Codespace · npm run dev ครบ 2 เทอร์มินัล · login ได้ทั้ง 3 roles</li>
+          <li><svg class="ic"><use href="#ic-code" /></svg>Part A: เติม TODO(G1–G6) ให้เห็นผลบนจอ</li>
+          <li><svg class="ic"><use href="#ic-rocket" /></svg>Part B: หยิบ extension ตามที่ทีมไหว</li>
+          <li><svg class="ic"><use href="#ic-shield" /></svg>ทุก PR แนบ AI Usage Note · เตรียมอธิบายโค้ดตัวเอง</li>
+        </ul>
+        <div class="footer"><span class="dot"></span> ปิดคอร์ส — ขอให้สนุกกับการแข่ง</div>
+        <div class="quip">เติมให้ครบ · อธิบายให้ได้ · แล้วค่อยอวด extension 🏆</div>
+        <div class="pageno">11</div>
+      </div>
+    </div>
+
+    <script type="application/hyperframes-slideshow+json">
+      {
+        "slides": [
+          { "sceneId": "cover", "notes": "เปิด lab. ย้ำ: ระบบเกือบเสร็จแล้ว นศ. เติมช่องว่าง 6 จุด ไม่ได้สร้างจากศูนย์." },
+          { "sceneId": "howitworks", "notes": "4 หลักการ: เติมไม่ใช่รื้อ · มี fallback ไม่พัง · เห็นผลบนจอทันที · Codespaces ไม่ต้องลงเครื่อง." },
+          { "sceneId": "setup", "notes": "เปิด 2 terminal: backend npm run dev (:4000), frontend (:5173). login ด้วย account ทดสอบ รหัส password123." },
+          { "sceneId": "partA", "notes": "Part A = 6 TODO(G1-G6) required. ค้นหา TODO(G ในโค้ด. แต่ละกลุ่มแตะไฟล์เดียว. ไม่เติม = 0/ว่าง ไม่ error." },
+          { "sceneId": "partA1", "notes": "G1 Kanban (filter ตาม stage) · G2 upload (เก็บ fileUrl) · G3 comment (โชว์ชื่อ+ป้ายสี). บอกไฟล์ + วิธีเทสแต่ละจุด." },
+          { "sceneId": "partA2", "notes": "G4 กระดิ่ง (นับ unread) · G5 progress (% approved/total) · G6 รายงาน (completionRate). G2/G6 อยู่ backend." },
+          { "sceneId": "codeexample", "notes": "โชว์ตัวอย่างเติม TODO(G1): เปลี่ยน return [] เป็น filter. ชี้บรรทัด focus. ย้ำว่าทุก TODO ทำแนวเดียวกัน." },
+          { "sceneId": "meme1", "notes": "พักอารมณ์. มุก: บางทีแก้เองเร็วกว่ารอ AI — สอนให้รู้จักเลือกว่าเมื่อไหร่ใช้ AI เมื่อไหร่ทำเอง." },
+          { "sceneId": "partB", "notes": "Part B extensions แข่ง: Easy 5-10 / Medium 10-20 / Hard 20-30. cap 30 + คูณคุณภาพ. เลือกตามทีมไหว." },
+          { "sceneId": "aiethics", "notes": "กติกา AI: เขียน AI Usage Note ทุก PR (3 บรรทัด). บททดสอบ: สุ่มชี้โค้ดถามทำไม ตอบได้=ผ่าน, copy ลอยๆ=0." },
+          { "sceneId": "grading", "notes": "คะแนน 100: Required 40 + Extensions 30 + Code quality 10 + Demo/AI ethics 20. จาก scoring-sheet.md จริง." },
+          { "sceneId": "recap", "notes": "เช็กลิสต์ก่อนเริ่ม: setup ครบ, เติม G1-G6, หยิบ extension, แนบ AI note + เตรียมอธิบาย. ปิดคอร์ส เริ่มแข่ง." }
+        ]
+      }
+    </script>
+  </body>
+</html>

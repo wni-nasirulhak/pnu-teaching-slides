@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>09 · จริยธรรม AI — นำเสนอ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/hyperframes-player.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/player@0.6.121/dist/slideshow/hyperframes-slideshow.global.js"></script>
+    <style>
+      :root { --accent: #10b981; --accent-2: #6ee7b7; }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1020; font-family: "Leelawadee UI","Tahoma",system-ui,sans-serif; }
+      .hubbar { position: fixed; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #0e1326; border-bottom: 1px solid rgba(148,163,184,.18); z-index: 10; }
+      .hubbar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .hubbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(148,163,184,.22); transition: background .15s, color .15s, border-color .15s; }
+      .hubbar a:hover { background: rgba(99,102,241,.16); color: #fff; border-color: var(--accent); }
+      .hubbar .title { color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+      .hubbar .title .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+      .hubbar .spacer { flex: 1; }
+      .hubbar .muted { color: #475569; font-size: 14px; padding: 7px 13px; }
+      .prog { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+      .prog .track { position: relative; flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,.18); overflow: hidden; }
+      .prog .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+      .prog .count { font-size: 13px; font-weight: 700; color: #94a3b8; font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+      .stage { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; }
+      hyperframes-slideshow { display: block; position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="hubbar">
+      <a href="../">☰ ทุกบท</a>
+      <span class="title"><span class="d"></span>09 · จริยธรรม AI</span>
+      <div class="prog">
+        <div class="track"><div class="bar" id="pbar"></div></div>
+        <div class="count" id="pcount">1 / 10</div>
+      </div>
+      <span class="spacer"></span>
+      <a href="../08-ai-prompting/present">‹ ก่อนหน้า</a>
+      <a href="../10-workflow/present">ถัดไป ›</a>
+    </div>
+    <div class="stage">
+      <hyperframes-slideshow tabindex="0">
+        <hyperframes-player interactive style="position: absolute; inset: 0" src="index.html"></hyperframes-player>
+        <script type="application/hyperframes-slideshow+json">
+{
+              "slides": [
+                      {
+                              "sceneId": "cover",
+                              "notes": "Script: ประโยคสำคัญของบทนี้ของบทนี้คือ ใช้ AI ได้เต็มที่ แต่ต้องเข้าใจและอธิบายงานของตัวเองได้ เส้นแบ่งจริยธรรมของคอร์สนี้ไม่ได้อยู่ที่ใช้หรือไม่ใช้ แต่อยู่ที่โปร่งใสและเข้าใจสิ่งที่ส่ง\nCue: เน้นคำว่าเข้าใจและอธิบายได้"
+                      },
+                      {
+                              "sceneId": "greenred",
+                              "notes": "Script: ฝั่งที่โอเคคือใช้ AI ช่วย debug ช่วยอธิบาย concept ช่วย review หรือช่วยร่างแล้วเราแก้ต่อจนเข้าใจ ส่วนฝั่งที่ไม่โอเคคือก๊อปมาส่งโดยไม่เข้าใจ ปั่นทั้งโปรเจคให้มันทำแทน หรือปิดบังว่าใช้ AI ทั้งที่จริงใช้เยอะมาก\nCue: เทียบ try กับ trap แบบชัดๆ"
+                      },
+                      {
+                              "sceneId": "levels",
+                              "notes": "Script: แนว scaffold-first หมายถึงอาจารย์ให้ starter repo หรือโครงหลักมาก่อน แล้วนักศึกษาใช้ AI ช่วยต่อยอดบน feature branch ของตัวเอง วิธีนี้มันทำให้ focus อยู่ที่การเรียนรู้ทีละส่วน และกันปัญหาสั่งให้ AI ปั่นระบบทั้งก้อนโดยไม่เข้าใจ\nCue: ไล่ Starter Repo → Feature Branch → Review"
+                      },
+                      {
+                              "sceneId": "justify",
+                              "notes": "Script: ก่อน merge ทุกครั้ง ผมต้องการคำตอบสามข้อ คือ AI เสนออะไรมา เราเลือกหรือไม่เลือกอะไร และทำไมถึงตัดสินแบบนั้น เขียนสั้นๆ ก็พอ แต่ต้องทำ เพราะนี่คือหลักฐานว่าคนในทีมได้คิด ไม่ได้แค่รับ output มาแปะ\nCue: วงสามคำถาม"
+                      },
+                      {
+                              "sceneId": "meme1",
+                              "notes": "Script: มุกในสไลด์นี้แก้โค้ดมั่วแต่ตรง requirement เตือนว่าความตรง spec อย่างเดียวไม่พอ ถ้าอาจารย์ถามว่าทำไมเขียนแบบนี้แหละ แล้วตอบไม่ได้ งานนั้นยังไม่ถือว่าสมบูรณ์ในเชิงการเรียนรู้\nCue: ดึงคำว่า 'ตรง req ไม่พอ'"
+                      },
+                      {
+                              "sceneId": "disclosure",
+                              "notes": "Script: การบอกตรงๆ ว่าใช้เครื่องมืออะไร ช่วยส่วนไหน ไม่ได้มันทำให้คะแนนตก ตรงกันข้าม มันสะท้อนความเป็นมืออาชีพ สิ่งที่ผิดจริงคือการปิดบัง เพราะมันทำให้เราประเมินทั้งความเข้าใจและ contribution ของคนทำงานไม่ได้\nCue: ย้ำว่าใช้ AI ไม่ผิด ปิดบังผิด"
+                      },
+                      {
+                              "sceneId": "grading",
+                              "notes": "Script: สุดท้ายตอนให้คะแนนจะวัดความเข้าใจ ไม่ได้มีแค่ว่าโค้ดรันได้ อาจารย์อาจชี้บรรทัดไหนก็ได้แล้วถามว่าทำไมเขียนแบบนี้แหละ หรือถ้าพังต้องเริ่มแก้จากตรงไหน ถ้าตอบได้แปลว่าเข้าใจ ถ้าตอบไม่ได้แปลว่ายังพึ่งพา output มากเกินไป\nCue: ชี้คำว่า explainability"
+                      },
+                      {
+                              "sceneId": "learn",
+                              "notes": "Script: วิธีใช้ AI ที่คุ้มจริงๆ ที่คุ้มที่สุดคือใช้เป็นติวเตอร์ เช่นให้มันอธิบายโค้ดทีละบรรทัด แล้วถามกลับเพื่อเช็กว่าเราเข้าใจจริงหรือไม่ ถ้ามีส่วนไหนอธิบายไม่ได้เอง แปลว่าส่วนนั้นยังไม่ควร merge\nCue: ชี้ prompt แบบ teach-back"
+                      },
+                      {
+                              "sceneId": "meme2",
+                              "notes": "Script: มุกในสไลด์นี้อยากได้โค้ดไม่มีบัคแต่ไม่อยาก test เตือนว่า AI ช่วยสร้างได้ แต่การ verify ยังเป็นหน้าที่คนเสมอ เราโอนความรับผิดชอบเรื่องความถูกต้องไปให้โมเดลไม่ได้\nCue: ย้ำ verify เอง"
+                      },
+                      {
+                              "sceneId": "recap",
+                              "notes": "Script: สรุปง่ายๆคือใช้ AI ได้เต็มที่ ห้ามส่งงานที่อธิบายไม่ได้ ต้องมี Review and Justify และต้องโปร่งใสเรื่องการใช้เครื่องมือ ถ้าห้องจำสามอย่างนี้ได้ ผมถือว่าเข้าใจจริยธรรมการใช้ AI ในวิชาแล้ว\nCue: โยงไป workflow การส่งงาน"
+                      }
+              ]
+      }
+        </script>
+      </hyperframes-slideshow>
+    </div>
+    <script>
+      function focusDeck(){ var s=document.querySelector('hyperframes-slideshow'); if(s) s.focus(); }
+      setTimeout(focusDeck, 700);
+      document.querySelector('.stage').addEventListener('click', focusDeck);
+      (function(){
+        var N = 10, i = 0;
+        var bar = document.getElementById('pbar'), cnt = document.getElementById('pcount');
+        function render(){ bar.style.width = ((i+1)/N*100) + '%'; cnt.textContent = (i+1) + ' / ' + N; }
+        var NEXT = { 'ArrowRight':1, ' ':1, 'Spacebar':1, 'PageDown':1 };
+        var PREV = { 'ArrowLeft':1, 'Backspace':1, 'PageUp':1 };
+        window.addEventListener('keydown', function(e){
+          if (NEXT[e.key]) { i = Math.min(N-1, i+1); render(); }
+          else if (PREV[e.key]) { i = Math.max(0, i-1); render(); }
+          else if (e.key === 'Home') { i = 0; render(); }
+          else if (e.key === 'End') { i = N-1; render(); }
+        }, true);
+        render();
+      })();
+    </script>
+  </body>
+</html>
